@@ -5,10 +5,10 @@ Application Android pour suivre les aliments, limiter les oublis et proposer des
 ## Etat au 21 novembre 2026
 
 Le projet Android initial a ete lance sur l'emulateur par l'utilisateur.
-Le premier inventaire avec formulaire est implemente, compile et installe sur Pixel 6.
-Trois tests unitaires passent. Inventaire vide et formulaire verifies visuellement.
-Lint reste a executer avec ses dependances disponibles ; ajout manuel complet et rotation restent a verifier.
-Les produits restent en memoire : la persistance Room n'est pas encore implementee.
+Le premier inventaire et son formulaire utilisent maintenant Room 3 pour la persistance locale.
+Quatre tests unitaires et un test de persistance sur Pixel 6 passent ; lint et compilation reussis.
+L'utilisateur a valide l'ajout, la rotation et les champs invalides avant le passage a Room.
+La nouvelle version est installee et ouverte sur Pixel 6 ; le test manuel d'ajout et relance reste a confirmer.
 Le pitch retrouve dans Downloads doit encore etre confirme comme la version remise.
 
 ## Fonctionnalites prevues
@@ -63,4 +63,8 @@ Les bonus viennent apres la stabilite du perimetre principal. Ne pas inventer d'
 - Presentation PDF et video de secours pour la demonstration.
 
 Commandes de verification : `gradlew.bat assembleDebug`, `gradlew.bat testDebugUnitTest`, `gradlew.bat lintDebug`.
-Derniere execution : assembleDebug et testDebugUnitTest reussis en mode hors ligne ; lint bloque par une dependance absente du cache.
+Derniere execution : assembleDebug, testDebugUnitTest et lintDebug reussis.
+Test sur appareil : `gradlew.bat connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=fr.paris8.frigoflow.FoodPersistenceTest`.
+Ce test utilise une base temporaire distincte et verifie la conservation des produits apres fermeture/reouverture de la base, ainsi que le tri et les dates.
+
+Room : https://developer.android.com/jetpack/androidx/releases/room3

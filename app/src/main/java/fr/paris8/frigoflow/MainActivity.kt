@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FrigoFlowTheme {
-                InventoryRoute()
+                InventoryRoute((application as FrigoFlowApplication).foodRepository)
             }
         }
     }

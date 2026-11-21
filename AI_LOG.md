@@ -27,3 +27,18 @@ Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif s
 - Lint non valide : lint-gradle:32.5.2 absent du cache hors ligne ; tentative en ligne interrompue apres attente sans progression.
 - APK installe et lance sur Pixel 6 via adb. Captures examinees : inventaire vide et formulaire lisibles, sans chevauchement observe. Ajout interactif complet et rotation restent a tester.
 - Retrait du suivi Git des fichiers app/.idea crees lors de l'ouverture accidentelle du module seul ; fichiers locaux conserves.
+
+## 2026-11-21 - Persistance Room
+
+- Verification utilisateur avant cette etape : ajout, rotation et refus des saisies invalides fonctionnent.
+- Objectif : conserver les produits apres fermeture, avec Room 3 et KSP conformement au cours 6.
+- Methode : dictionnaire docs/donnees.md redige et committe avant les entites et DAO ; cinq colonnes, date sans heure stockee en jours depuis 1970.
+- Choix : Room 3.0.3, SQLite 2.7.1 et KSP 2.3.13 comme dans le cours ; versions centralisees dans le catalogue Gradle.
+- Implementation : base unique dans Application, repository injectable, DAO asynchrone, UI avec chargement et erreurs de lecture/ecriture.
+- Test ajoute : insertion dans une base de test sur fichier, fermeture, reouverture, verification du contenu et du tri ; ne touche pas a frigoflow.db.
+- Les erreurs et resultats de verification seront consignes apres execution. Les produits de l'ancien stockage en memoire ne sont pas recuperables apres arret.
+- Resultats : assembleDebug, testDebugUnitTest (4 tests) et lintDebug reussis. Le probleme de dependance lint de l'etape precedente est resolu.
+- Test instrumente FoodPersistenceTest : 1 test, 0 echec, 0 erreur ; fermeture/reouverture de la base, dates et tri verifies.
+- Schema exporte compare au dictionnaire : cinq colonnes, types et nullabilite conformes. Schema ajoute au depot.
+- APK reinstalle et lance apres les tests ; inventaire vide verifie par capture, fichier frigoflow.db cree, aucune erreur AndroidRuntime observee.
+- Verification manuelle utilisateur de l'ajout puis arret/relance de cette nouvelle version : encore attendue.

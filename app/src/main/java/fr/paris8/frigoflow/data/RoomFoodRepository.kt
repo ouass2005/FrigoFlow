@@ -1,0 +1,18 @@
+package fr.paris8.frigoflow.data
+
+import fr.paris8.frigoflow.data.local.FoodDao
+import fr.paris8.frigoflow.data.local.FoodEntity
+import java.time.LocalDate
+import kotlinx.coroutines.flow.map
+
+class RoomFoodRepository(private val dao: FoodDao) : FoodRepository {
+    override val foods = dao.observeAll().map { rows ->
+        rows.map { row ->
+            Food(row.id, row.name, row.category, row.quantity, LocalDate.ofEpochDay(row.expiryEpochDay))
+        }
+    }
+
+    override suspend fun add(food: Food) {
+        dao.insert(FoodEntity(food.id, food.name, food.category, food.quantity, food.expiry.toEpochDay()))
+    }
+}

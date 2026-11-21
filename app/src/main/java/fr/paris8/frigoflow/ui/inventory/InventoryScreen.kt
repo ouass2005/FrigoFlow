@@ -17,21 +17,30 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import fr.paris8.frigoflow.R
 import fr.paris8.frigoflow.data.Food
+import fr.paris8.frigoflow.data.FoodRepository
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-fun InventoryRoute(vm: InventoryViewModel = viewModel()) {
-    val foods by vm.foods.collectAsStateWithLifecycle()
-    InventoryScreen(foods, vm::add)
+fun InventoryRoute(repository: FoodRepository) {
+    val factory = remember(repository) { viewModelFactory { initializer { InventoryViewModel(repository) } } }
+    val vm: InventoryViewModel = viewModel(factory = factory)
+    var retry by remember { mutableIntStateOf(0) }
+    key(retry) {
+        val state by vm.state.collectAsStateWithLifecycle(initialValue = InventoryState.Loading)
+        InventoryScreen(state, vm::add, onRetry = { retry++ })
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun InventoryScreen(foods: List<Food>, onAdd: (String, String, String, String) -> Boolean) {
+fun InventoryScreen(state: InventoryState, onAdd: suspend (String, String, String, String) -> SaveResult, onRetry: () -> Unit) {
     var adding by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
@@ -44,7 +53,14 @@ fun InventoryScreen(foods: List<Food>, onAdd: (String, String, String, String) -
         Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 20.dp)) {
             Text(stringResource(R.string.my_fridge), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(8.dp))
-            if (foods.isEmpty()) {
+            if (state is InventoryState.Loading) {
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            } else if (state is InventoryState.ReadError) {
+                Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center) {
+                    Text(stringResource(R.string.read_error))
+                    TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+                }
+            } else if (state is InventoryState.Ready && state.foods.isEmpty()) {
                 Column(
                     Modifier.weight(1f).fillMaxWidth(),
                     verticalArrangement = Arrangement.Center,
@@ -56,12 +72,12 @@ fun InventoryScreen(foods: List<Food>, onAdd: (String, String, String, String) -
                     Spacer(Modifier.height(24.dp))
                     FilledTonalButton(onClick = { adding = true }) { Text(stringResource(R.string.add_food)) }
                 }
-            } else {
+            } else if (state is InventoryState.Ready) {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
                 ) {
-                    items(foods, key = { it.id }) { food ->
+                    items(state.foods, key = { it.id }) { food ->
                         OutlinedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp)) {
                                 Text(food.name, style = MaterialTheme.typography.titleMedium)
@@ -78,15 +94,17 @@ fun InventoryScreen(foods: List<Food>, onAdd: (String, String, String, String) -
 }
 
 @Composable
-private fun FoodDialog(onDismiss: () -> Unit, onAdd: (String, String, String, String) -> Boolean) {
+private fun FoodDialog(onDismiss: () -> Unit, onAdd: suspend (String, String, String, String) -> SaveResult) {
     var name by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf("") }
     var quantity by rememberSaveable { mutableStateOf("1") }
     var expiry by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
-    var invalid by rememberSaveable { mutableStateOf(false) }
+    var result by remember { mutableStateOf<SaveResult?>(null) }
+    var saving by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val context = LocalContext.current
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!saving) onDismiss() },
         title = { Text(stringResource(R.string.add_food)) },
         text = {
             androidx.compose.foundation.rememberScrollState().let { scroll ->
@@ -105,16 +123,23 @@ private fun FoodDialog(onDismiss: () -> Unit, onAdd: (String, String, String, St
                     }, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.expiry_summary, LocalDate.parse(expiry).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))))
                     }
-                    if (invalid) Text(stringResource(R.string.invalid_food), color = MaterialTheme.colorScheme.error)
+                    if (result == SaveResult.INVALID) Text(stringResource(R.string.invalid_food), color = MaterialTheme.colorScheme.error)
+                    if (result == SaveResult.STORAGE_ERROR) Text(stringResource(R.string.save_error), color = MaterialTheme.colorScheme.error)
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = {
-                if (onAdd(name, category, quantity, expiry)) onDismiss() else invalid = true
-            }) { Text(stringResource(R.string.save)) }
+            TextButton(enabled = !saving, onClick = {
+                saving = true
+                scope.launch {
+                    try {
+                        result = onAdd(name, category, quantity, expiry)
+                        if (result == SaveResult.SAVED) onDismiss()
+                    } finally { saving = false }
+                }
+            }) { Text(stringResource(if (saving) R.string.saving else R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { TextButton(enabled = !saving, onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
