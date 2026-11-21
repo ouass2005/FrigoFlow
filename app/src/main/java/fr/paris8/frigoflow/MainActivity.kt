@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import fr.paris8.frigoflow.ui.inventory.InventoryRoute
+import fr.paris8.frigoflow.navigation.AppNavigation
 import fr.paris8.frigoflow.ui.theme.FrigoFlowTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +13,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FrigoFlowTheme {
-                InventoryRoute((application as FrigoFlowApplication).foodRepository)
+                val app = application as FrigoFlowApplication
+                AppNavigation(app.foodRepository, app.productLookupRepository)
             }
         }
     }

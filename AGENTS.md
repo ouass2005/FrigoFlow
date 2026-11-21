@@ -16,3 +16,12 @@
 - Documenter les decisions, erreurs constatees et verifications reelles dans AI_LOG.md.
 - Ne jamais declarer un build, un test ou un scenario manuel reussi sans execution.
 - Une fois le wrapper cree : compiler avec gradlew.bat assembleDebug, tester avec gradlew.bat testDebugUnitTest et verifier gradlew.bat lintDebug.
+
+## Scan et API
+
+- CameraX et ML Kit avec modele embarque ; ne jamais envoyer les images a l'API.
+- Camera facultative et liee au cycle de vie. Toujours conserver le repli par code saisi ou ajout manuel.
+- Les vues Android d'apercu doivent etre clippees a leurs dimensions Compose ; verifier une capture une fois le flux video actif, pas uniquement pendant son chargement.
+- Une recherche explicite par code ; jamais d'appels reseau repetes pour chaque frame. Delais limites, User-Agent et attribution Open Food Facts.
+- Cache JSON prive via AtomicFile, acces hors du thread principal. Le schema Room de l'inventaire ne change pas pour ce cache reconstructible.
+- Pour les tests sur l'emulateur de l'utilisateur, installer les APK avec adb install -r puis am instrument. Ne pas effacer ses donnees ; les tests utilisent des bases et des caches temporaires distincts.

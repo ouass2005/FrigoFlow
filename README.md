@@ -8,7 +8,8 @@ Le projet Android initial a ete lance sur l'emulateur par l'utilisateur.
 Le premier inventaire et son formulaire utilisent maintenant Room 3 pour la persistance locale.
 Modification au clic sur un produit ; suppression avec confirmation. Les operations restent enregistrees dans Room.
 Priorites affichees : date depassee, urgent (J0 a J+2), bientot (J+3 a J+5), plus tard (J+6 et plus), avec un repere relatif.
-Neuf tests unitaires et quatre tests instrumentes sur Pixel 6 passent ; lint et compilation reussis.
+Scan CameraX/ML Kit, recherche Open Food Facts, cache local et pre-remplissage du formulaire. Navigation 3 separe inventaire et scan ; saisie manuelle en secours.
+Treize tests unitaires et huit tests instrumentes ont passe ; compilation et lint reussis. Camera virtuelle et recherche API reelle verifiees.
 L'utilisateur a valide l'ajout, la rotation et les champs invalides avant le passage a Room.
 L'arret force et la relance de l'inventaire ont ete verifies via adb. Le lait de l'utilisateur est conserve lors des mises a jour.
 Le pitch retrouve dans Downloads doit encore etre confirme comme la version remise.
@@ -70,6 +71,13 @@ Test sur appareil : `gradlew.bat connectedDebugAndroidTest -Pandroid.testInstrum
 Les tests de persistance utilisent des bases temporaires distinctes et verifient ajout, modification, suppression, tri et dates apres reouverture.
 InventoryEditingTest verifie le parcours Compose, dont l'annulation de suppression avant confirmation.
 InventoryPriorityTest verifie les quatre libelles et les dates relatives. Les seuils et l'actualisation quotidienne sont decrits dans docs/priorites.md et testes separement.
+ProductScannerTest verifie le decodeur ML Kit sur un EAN genere et le cache apres recreation. ScanNavigationTest verifie le pre-remplissage sans insertion automatique et le repli manuel en cas d'erreur.
+
+## Recherche produit
+
+Le bouton Scanner ouvre la camera facultative et la saisie de code. Exemple public verifie : 3017620422003 renvoie Nutella. Utiliser ce produit pre-remplit seulement le nom ; la categorie, la quantite et la date restent a confirmer.
+Le scan d'un emballage sur une vraie camera reste a tester sur un appareil physique. Sur l'emulateur, la camera affiche sa scene virtuelle ; la saisie du code permet de tester la recherche.
+Les details du cache et de la transmission du code sont dans docs/scan.md.
 Attention : une execution Gradle des tests sur appareil peut desinstaller l'application. Pour conserver les donnees de demonstration, installer les deux APK avec `adb install -r` et lancer les tests via `adb shell am instrument -w -e class fr.paris8.frigoflow.FoodPersistenceTest,fr.paris8.frigoflow.InventoryEditingTest fr.paris8.frigoflow.test/androidx.test.runner.AndroidJUnitRunner`.
 
 Room : https://developer.android.com/jetpack/androidx/releases/room3

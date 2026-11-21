@@ -35,13 +35,13 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-fun InventoryRoute(repository: FoodRepository) {
+fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}) {
     val factory = remember(repository) { viewModelFactory { initializer { InventoryViewModel(repository) } } }
     val vm: InventoryViewModel = viewModel(factory = factory)
     var retry by remember { mutableIntStateOf(0) }
     key(retry) {
         val state by vm.state.collectAsStateWithLifecycle(initialValue = InventoryState.Loading)
-        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ })
+        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed)
     }
 }
 
@@ -53,11 +53,17 @@ fun InventoryScreen(
     onUpdate: suspend (String, String, String, String, String) -> SaveResult,
     onDelete: suspend (String) -> SaveResult,
     onRetry: () -> Unit,
+    onScan: (() -> Unit)? = null,
+    prefillName: String? = null,
+    onPrefillConsumed: () -> Unit = {},
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(prefillName) { if (prefillName != null) adding = true }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }, actions = {
+            if (onScan != null) TextButton(onClick = onScan) { Text(stringResource(R.string.scan_product)) }
+        }) },
         floatingActionButton = {
             ExtendedFloatingActionButton(onClick = { adding = true }) {
                 Text(stringResource(R.string.add_food))
@@ -106,7 +112,7 @@ fun InventoryScreen(
             }
         }
     }
-    if (adding) FoodDialog(onDismiss = { adding = false }, onSave = onAdd)
+    if (adding) FoodDialog(onDismiss = { adding = false; onPrefillConsumed() }, onSave = onAdd, prefillName = prefillName)
     val selected = (state as? InventoryState.Ready)?.foods?.find { it.id == editingId }
     if (selected != null) {
         key(selected.id) {
@@ -151,8 +157,9 @@ private fun FoodDialog(
     onSave: suspend (String, String, String, String) -> SaveResult,
     initialFood: Food? = null,
     onDelete: (suspend () -> SaveResult)? = null,
+    prefillName: String? = null,
 ) {
-    var name by rememberSaveable { mutableStateOf(initialFood?.name.orEmpty()) }
+    var name by rememberSaveable { mutableStateOf(initialFood?.name ?: prefillName.orEmpty()) }
     var category by rememberSaveable { mutableStateOf(initialFood?.category.orEmpty()) }
     var quantity by rememberSaveable { mutableStateOf(initialFood?.quantity?.toString() ?: "1") }
     var expiry by rememberSaveable { mutableStateOf((initialFood?.expiry ?: LocalDate.now()).toString()) }

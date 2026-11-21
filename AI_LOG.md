@@ -71,3 +71,21 @@ Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif s
 - Resultats : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest et lintDebug reussis ; neuf tests unitaires et quatre tests instrumentes passent.
 - Inspection de la capture et de la hierarchie UI : le lait existant affiche Plus tard / dans 9 jours, quantite 1 et date du 30 novembre. Aucun produit utilisateur modifie.
 - Schema et dependances inchanges ; actualisation du jour verifiee en injectant un flux de dates dans le ViewModel, sans toucher a l'horloge du telephone.
+
+## 2026-11-21 - Scan et API produit
+
+- Objectif : scan CameraX/ML Kit, recherche Open Food Facts et pre-remplissage du formulaire, avec repli manuel.
+- Architecture : Navigation 3 pour inventaire et scan ; repository de recherche, client HTTPS, cache JSON atomique prive, ScanViewModel et SavedStateHandle. Inventaire Room et son schema inchanges.
+- Dependances annoncees : Navigation 3 1.2.0, serialization 1.9.0, CameraX 1.7.0, ML Kit barcode 17.3.0, icones Material core ; ZXing 3.5.3 uniquement pour generer des images de test.
+- Source et decisions : docs/scan.md ; camera optionnelle, permission sur action, modele embarque, nom uniquement pre-rempli. Aucune image envoyee au serveur ; date toujours a choisir dans le formulaire.
+- Erreur detectee par compilation : Android AtomicFile n'expose pas exists() ; lecture atomique avec traitement du fichier absent/corrompu utilisee a la place.
+- Premiere requete de verification depuis PowerShell : erreur TLS dans l'environnement hote ; aucune desactivation de validation des certificats. Verification depuis l'app encore a faire.
+- Tests ajoutes : cache hors ligne et parsing, erreurs de recherche, navigation avec pre-remplissage et repli manuel, decodeur ML Kit sur image EAN generee par ZXing.
+- Verification depuis l'app : Open Food Facts retourne Nutella / Ferrero pour 3017620422003 ; seconde recherche issue du cache, signalee comme locale. L'erreur TLS de PowerShell ne concerne pas ce parcours Android.
+- Permission camera refusee volontairement sur l'emulateur : message adapte, recherche et saisie manuelle toujours accessibles. Relecture du parcours : resultat precedent efface lors d'une autorisation accordee pour permettre le demarrage de l'apercu.
+- Premiere suite appareil : 8 tests passes. Apres correction du callback permission : les 4 tests scan/cache/navigation concernes repassent.
+- Camera virtuelle confirmee dans l'AVD (virtualscene, pas webcam PC). Capture apres demarrage du flux : debordement de PreviewView observe ; ajout d'un clip natif et Compose, et d'un indicateur de chargement. Nouvelle verification en cours.
+- Derniere compilation : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (13 tests) et lintDebug reussis apres correction du cadrage. Un import de membre BoxScope incorrect, signale par compilation, a ete retire avant cette reexecution.
+- Capture du flux actif apres correction : zone camera delimitee en 4:3, image non vide, boutons sous l'apercu sans chevauchement. Camera liberee au retour a l'inventaire.
+- Suite instrumentee complete : 8 tests passes ; 4 tests scan/cache/navigation reexecutes avec succes apres correction du callback de permission. Pas d'effacement des donnees utilisateur.
+- Limite : reconnaissance sur image EAN testee et apercu virtuel verifie ; scan d'un emballage physique a verifier sur un telephone reel.
