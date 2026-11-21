@@ -15,4 +15,9 @@ class RoomFoodRepository(private val dao: FoodDao) : FoodRepository {
     override suspend fun add(food: Food) {
         dao.insert(FoodEntity(food.id, food.name, food.category, food.quantity, food.expiry.toEpochDay()))
     }
+
+    override suspend fun update(food: Food): Boolean =
+        dao.update(FoodEntity(food.id, food.name, food.category, food.quantity, food.expiry.toEpochDay())) == 1
+
+    override suspend fun delete(id: String): Boolean = dao.deleteById(id) == 1
 }

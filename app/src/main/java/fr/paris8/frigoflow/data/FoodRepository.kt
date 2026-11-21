@@ -15,4 +15,6 @@ data class Food(
 interface FoodRepository {
     val foods: Flow<List<Food>>
     suspend fun add(food: Food)
+    suspend fun update(food: Food): Boolean
+    suspend fun delete(id: String): Boolean
 }

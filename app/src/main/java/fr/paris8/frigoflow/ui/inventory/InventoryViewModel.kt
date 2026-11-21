@@ -16,7 +16,7 @@ sealed interface InventoryState {
     data object ReadError : InventoryState
 }
 
-enum class SaveResult { SAVED, INVALID, STORAGE_ERROR }
+enum class SaveResult { SAVED, INVALID, STORAGE_ERROR, NOT_FOUND }
 
 class InventoryViewModel(
     private val repository: FoodRepository,
@@ -26,17 +26,36 @@ class InventoryViewModel(
         .onStart { emit(InventoryState.Loading) }
         .catch { emit(InventoryState.ReadError) }
 
-    suspend fun add(name: String, category: String, quantity: String, expiry: String): SaveResult {
+    suspend fun add(name: String, category: String, quantity: String, expiry: String): SaveResult =
+        save(null, name, category, quantity, expiry)
+
+    suspend fun update(id: String, name: String, category: String, quantity: String, expiry: String): SaveResult =
+        if (id.isBlank()) SaveResult.INVALID else save(id, name, category, quantity, expiry)
+
+    suspend fun delete(id: String): SaveResult =
+        if (id.isBlank()) SaveResult.INVALID else storageOperation { repository.delete(id) }
+
+    private suspend fun save(id: String?, name: String, category: String, quantity: String, expiry: String): SaveResult {
         val count = quantity.toIntOrNull() ?: return SaveResult.INVALID
         val date = runCatching { LocalDate.parse(expiry) }.getOrNull() ?: return SaveResult.INVALID
         if (name.isBlank() || category.isBlank() || count !in 1..999) return SaveResult.INVALID
-        return try {
-            repository.add(Food(name = name.trim(), category = category.trim(), quantity = count, expiry = date))
-            SaveResult.SAVED
+        val food = Food(name = name.trim(), category = category.trim(), quantity = count, expiry = date)
+        return storageOperation {
+            if (id == null) {
+                repository.add(food)
+                true
+            } else {
+                repository.update(food.copy(id = id))
+            }
+        }
+    }
+
+    private suspend fun storageOperation(operation: suspend () -> Boolean): SaveResult =
+        try {
+            if (operation()) SaveResult.SAVED else SaveResult.NOT_FOUND
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             SaveResult.STORAGE_ERROR
         }
-    }
 }

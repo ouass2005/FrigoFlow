@@ -34,14 +34,21 @@ fun InventoryRoute(repository: FoodRepository) {
     var retry by remember { mutableIntStateOf(0) }
     key(retry) {
         val state by vm.state.collectAsStateWithLifecycle(initialValue = InventoryState.Loading)
-        InventoryScreen(state, vm::add, onRetry = { retry++ })
+        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ })
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun InventoryScreen(state: InventoryState, onAdd: suspend (String, String, String, String) -> SaveResult, onRetry: () -> Unit) {
+fun InventoryScreen(
+    state: InventoryState,
+    onAdd: suspend (String, String, String, String) -> SaveResult,
+    onUpdate: suspend (String, String, String, String, String) -> SaveResult,
+    onDelete: suspend (String) -> SaveResult,
+    onRetry: () -> Unit,
+) {
     var adding by rememberSaveable { mutableStateOf(false) }
+    var editingId by rememberSaveable { mutableStateOf<String?>(null) }
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
         floatingActionButton = {
@@ -78,7 +85,7 @@ fun InventoryScreen(state: InventoryState, onAdd: suspend (String, String, Strin
                     contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
                 ) {
                     items(state.foods, key = { it.id }) { food ->
-                        OutlinedCard(Modifier.fillMaxWidth()) {
+                        OutlinedCard(onClick = { editingId = food.id }, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp)) {
                                 Text(food.name, style = MaterialTheme.typography.titleMedium)
                                 Text(stringResource(R.string.food_summary, food.category, food.quantity))
@@ -90,22 +97,72 @@ fun InventoryScreen(state: InventoryState, onAdd: suspend (String, String, Strin
             }
         }
     }
-    if (adding) FoodDialog(onDismiss = { adding = false }, onAdd = onAdd)
+    if (adding) FoodDialog(onDismiss = { adding = false }, onSave = onAdd)
+    val selected = (state as? InventoryState.Ready)?.foods?.find { it.id == editingId }
+    if (selected != null) {
+        key(selected.id) {
+            FoodDialog(
+                initialFood = selected,
+                onDismiss = { editingId = null },
+                onSave = { name, category, quantity, expiry -> onUpdate(selected.id, name, category, quantity, expiry) },
+                onDelete = { onDelete(selected.id) },
+            )
+        }
+    }
 }
 
 @Composable
-private fun FoodDialog(onDismiss: () -> Unit, onAdd: suspend (String, String, String, String) -> SaveResult) {
-    var name by rememberSaveable { mutableStateOf("") }
-    var category by rememberSaveable { mutableStateOf("") }
-    var quantity by rememberSaveable { mutableStateOf("1") }
-    var expiry by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
+private fun FoodDialog(
+    onDismiss: () -> Unit,
+    onSave: suspend (String, String, String, String) -> SaveResult,
+    initialFood: Food? = null,
+    onDelete: (suspend () -> SaveResult)? = null,
+) {
+    var name by rememberSaveable { mutableStateOf(initialFood?.name.orEmpty()) }
+    var category by rememberSaveable { mutableStateOf(initialFood?.category.orEmpty()) }
+    var quantity by rememberSaveable { mutableStateOf(initialFood?.quantity?.toString() ?: "1") }
+    var expiry by rememberSaveable { mutableStateOf((initialFood?.expiry ?: LocalDate.now()).toString()) }
+    var confirmingDelete by rememberSaveable { mutableStateOf(false) }
     var result by remember { mutableStateOf<SaveResult?>(null) }
     var saving by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    if (confirmingDelete && initialFood != null && onDelete != null) {
+        AlertDialog(
+            onDismissRequest = {
+                if (!saving) {
+                    confirmingDelete = false
+                    result = null
+                }
+            },
+            title = { Text(stringResource(R.string.delete_food)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(R.string.delete_confirmation, initialFood.name))
+                    if (result == SaveResult.STORAGE_ERROR) Text(stringResource(R.string.delete_error), color = MaterialTheme.colorScheme.error)
+                    if (result == SaveResult.NOT_FOUND) Text(stringResource(R.string.food_not_found), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = !saving, onClick = {
+                    saving = true
+                    scope.launch {
+                        try {
+                            result = onDelete()
+                            if (result == SaveResult.SAVED) onDismiss()
+                        } finally { saving = false }
+                    }
+                }) { Text(stringResource(if (saving) R.string.deleting else R.string.delete), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = {
+                TextButton(enabled = !saving, onClick = { confirmingDelete = false; result = null }) { Text(stringResource(R.string.cancel)) }
+            },
+        )
+        return
+    }
     AlertDialog(
         onDismissRequest = { if (!saving) onDismiss() },
-        title = { Text(stringResource(R.string.add_food)) },
+        title = { Text(stringResource(if (initialFood == null) R.string.add_food else R.string.edit_food)) },
         text = {
             androidx.compose.foundation.rememberScrollState().let { scroll ->
                 Column(
@@ -125,6 +182,12 @@ private fun FoodDialog(onDismiss: () -> Unit, onAdd: suspend (String, String, St
                     }
                     if (result == SaveResult.INVALID) Text(stringResource(R.string.invalid_food), color = MaterialTheme.colorScheme.error)
                     if (result == SaveResult.STORAGE_ERROR) Text(stringResource(R.string.save_error), color = MaterialTheme.colorScheme.error)
+                    if (result == SaveResult.NOT_FOUND) Text(stringResource(R.string.food_not_found), color = MaterialTheme.colorScheme.error)
+                    if (onDelete != null) {
+                        TextButton(enabled = !saving, onClick = { result = null; confirmingDelete = true }) {
+                            Text(stringResource(R.string.delete_food), color = MaterialTheme.colorScheme.error)
+                        }
+                    }
                 }
             }
         },
@@ -133,7 +196,7 @@ private fun FoodDialog(onDismiss: () -> Unit, onAdd: suspend (String, String, St
                 saving = true
                 scope.launch {
                     try {
-                        result = onAdd(name, category, quantity, expiry)
+                        result = onSave(name, category, quantity, expiry)
                         if (result == SaveResult.SAVED) onDismiss()
                     } finally { saving = false }
                 }

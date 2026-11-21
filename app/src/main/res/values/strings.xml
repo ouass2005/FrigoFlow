@@ -16,4 +16,11 @@
     <string name="save_error">Impossible d’enregistrer le produit. Réessayez.</string>
     <string name="read_error">Impossible de charger les produits enregistrés.</string>
     <string name="retry">Réessayer</string>
+    <string name="edit_food">Modifier le produit</string>
+    <string name="delete_food">Supprimer le produit</string>
+    <string name="delete_confirmation">Supprimer « %1$s » de votre frigo ? Cette action est définitive.</string>
+    <string name="delete">Supprimer</string>
+    <string name="deleting">Suppression…</string>
+    <string name="delete_error">Impossible de supprimer ce produit. Réessayez.</string>
+    <string name="food_not_found">Ce produit n’existe plus dans votre frigo.</string>
 </resources>

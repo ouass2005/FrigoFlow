@@ -42,3 +42,19 @@ Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif s
 - Schema exporte compare au dictionnaire : cinq colonnes, types et nullabilite conformes. Schema ajoute au depot.
 - APK reinstalle et lance apres les tests ; inventaire vide verifie par capture, fichier frigoflow.db cree, aucune erreur AndroidRuntime observee.
 - Verification manuelle utilisateur de l'ajout puis arret/relance de cette nouvelle version : encore attendue.
+
+## 2026-11-21 - Modification et suppression
+
+- Verification de l'etape precedente : arret force et relance realises via adb ; le lait, sa quantite 1 et sa date du 30 novembre restent affiches.
+- Demande : modifier un produit en cliquant dessus, puis le supprimer apres confirmation, avec persistance.
+- Dictionnaire complete et committe avant le code ; aucune nouvelle colonne, schema 1 conserve.
+- Ajout : mise a jour et suppression par id, controle du nombre de lignes affectees, formulaire pre-rempli et confirmation explicite. Une modification ne cree jamais un produit absent.
+- Tests prevus : validation de modification, conservation de l'id, absence de resurrection d'un produit absent, suppression ciblee ; persistance apres reouverture ; parcours Compose avec annulation de suppression.
+- Erreur detectee a la compilation : import assertDoesNotExist incorrect dans le test Compose ; c'est une methode du noeud de test, pas un import a ajouter. Import retire, puis compilation relancee.
+- Les tests instrumentes seront lances directement via adb avec des bases distinctes et un faux repository pour l'UI afin de conserver l'inventaire de l'utilisateur.
+- Premier passage appareil : les deux tests Room passent ; test Compose bloque avant interaction par NoSuchMethodException InputManager.getInstance avec Espresso 3.5.1. Notes officielles AndroidX Test consultees ; passage a Espresso 3.7.0 et AndroidX Test JUnit 1.3.0 pour corriger l'outillage de test. Aucun changement des dependances de production.
+- Resultat apres correction : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest et lintDebug reussis ; six tests unitaires et trois tests instrumentes passent (OK, 3 tests).
+- Test Compose : clic sur produit, quantite modifiee, demande de suppression annulee sans perte de saisie ni modification de la base, enregistrement puis suppression confirmee.
+- Tests Room : reouverture apres modification et suppression, ordre des produits, refus des ids absents et preservation de l'autre produit verifies.
+- Verification visuelle du formulaire pre-rempli : textes et boutons lisibles. Inventaire reel inchange : lait, quantite 1, date du 30 novembre. Aucun produit utilisateur supprime.
+- Reference de la correction Espresso : https://developer.android.com/jetpack/androidx/releases/test

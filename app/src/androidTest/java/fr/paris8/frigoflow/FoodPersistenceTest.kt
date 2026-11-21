@@ -10,9 +10,44 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FoodPersistenceTest {
+    @Test
+    fun updateAndDeletePersistWithoutChangingOtherProducts() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val filename = "crud-${UUID.randomUUID()}.db"
+        val milk = Food("milk", "Lait", "Frais", 1, LocalDate.of(2026, 12, 1))
+        val salad = Food("salad", "Salade", "Legumes", 1, LocalDate.of(2026, 11, 22))
+        val updated = milk.copy(name = "Lait entier", quantity = 3, expiry = LocalDate.of(2026, 11, 21))
+        try {
+            val database = FrigoFlowDatabase.create(context, filename)
+            try {
+                val repo = RoomFoodRepository(database.foodDao())
+                repo.add(milk)
+                repo.add(salad)
+                assertTrue(repo.update(updated))
+                assertEquals(listOf(updated, salad), withTimeout(10_000) { repo.foods.first() })
+                assertFalse(repo.update(milk.copy(id = "missing")))
+            } finally { database.close() }
+
+            val reopened = FrigoFlowDatabase.create(context, filename)
+            try {
+                val repo = RoomFoodRepository(reopened.foodDao())
+                assertEquals(listOf(updated, salad), withTimeout(10_000) { repo.foods.first() })
+                assertTrue(repo.delete(milk.id))
+                assertFalse(repo.delete(milk.id))
+            } finally { reopened.close() }
+
+            val afterDeletion = FrigoFlowDatabase.create(context, filename)
+            try {
+                assertEquals(listOf(salad), withTimeout(10_000) { RoomFoodRepository(afterDeletion.foodDao()).foods.first() })
+            } finally { afterDeletion.close() }
+        } finally { context.deleteDatabase(filename) }
+    }
+
     @Test
     fun foodsSurviveClosingDatabaseAndKeepExpiryOrder() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext

@@ -17,6 +17,16 @@ class InventoryViewModelTest {
     private class FakeRepository : FoodRepository {
         override val foods = MutableStateFlow<List<Food>>(emptyList())
         override suspend fun add(food: Food) { foods.value += food }
+        override suspend fun update(food: Food): Boolean {
+            if (foods.value.none { it.id == food.id }) return false
+            foods.value = foods.value.map { if (it.id == food.id) food else it }
+            return true
+        }
+        override suspend fun delete(id: String): Boolean {
+            val exists = foods.value.any { it.id == id }
+            foods.value = foods.value.filterNot { it.id == id }
+            return exists
+        }
     }
 
     @Test
@@ -47,9 +57,43 @@ class InventoryViewModelTest {
         val repo = object : FoodRepository {
             override val foods: Flow<List<Food>> = flow { error("read failed") }
             override suspend fun add(food: Food) { error("write failed") }
+            override suspend fun update(food: Food): Boolean = error("update failed")
+            override suspend fun delete(id: String): Boolean = error("delete failed")
         }
         val vm = InventoryViewModel(repo)
         assertEquals(SaveResult.STORAGE_ERROR, vm.add("Lait", "Frais", "1", "2026-12-01"))
+        assertEquals(SaveResult.STORAGE_ERROR, vm.update("id", "Lait", "Frais", "2", "2026-12-01"))
+        assertEquals(SaveResult.STORAGE_ERROR, vm.delete("id"))
         assertEquals(InventoryState.ReadError, vm.state.first { it != InventoryState.Loading })
+    }
+
+    @Test
+    fun updateKeepsIdAndRejectsInvalidValues() = runBlocking {
+        val repo = FakeRepository()
+        val vm = InventoryViewModel(repo)
+        vm.add("Lait", "Frais", "1", "2026-12-01")
+        val id = repo.foods.value.single().id
+        assertEquals(SaveResult.INVALID, vm.update(id, "Lait", "Frais", "0", "2026-12-03"))
+        assertEquals(1, repo.foods.value.single().quantity)
+        assertEquals(SaveResult.SAVED, vm.update(id, " Lait entier ", " Frais ", "3", "2026-12-03"))
+        assertEquals(id, repo.foods.value.single().id)
+        assertEquals("Lait entier", repo.foods.value.single().name)
+        assertEquals(3, repo.foods.value.single().quantity)
+        assertEquals(java.time.LocalDate.of(2026, 12, 3), repo.foods.value.single().expiry)
+    }
+
+    @Test
+    fun missingIdsNeverInsertAndDeleteOnlyTargetsOneProduct() = runBlocking {
+        val repo = FakeRepository()
+        val vm = InventoryViewModel(repo)
+        assertEquals(SaveResult.NOT_FOUND, vm.update("missing", "Lait", "Frais", "1", "2026-12-01"))
+        assertTrue(repo.foods.value.isEmpty())
+        vm.add("Lait", "Frais", "1", "2026-12-01")
+        vm.add("Salade", "Legumes", "1", "2026-12-01")
+        val firstId = repo.foods.value.first().id
+        assertEquals(SaveResult.SAVED, vm.delete(firstId))
+        assertEquals(listOf("Salade"), repo.foods.value.map { it.name })
+        assertEquals(SaveResult.NOT_FOUND, vm.delete(firstId))
+        assertEquals(SaveResult.INVALID, vm.delete(""))
     }
 }

@@ -6,9 +6,10 @@ Application Android pour suivre les aliments, limiter les oublis et proposer des
 
 Le projet Android initial a ete lance sur l'emulateur par l'utilisateur.
 Le premier inventaire et son formulaire utilisent maintenant Room 3 pour la persistance locale.
-Quatre tests unitaires et un test de persistance sur Pixel 6 passent ; lint et compilation reussis.
+Modification au clic sur un produit ; suppression avec confirmation. Les operations restent enregistrees dans Room.
+Six tests unitaires et trois tests instrumentes sur Pixel 6 passent ; lint et compilation reussis.
 L'utilisateur a valide l'ajout, la rotation et les champs invalides avant le passage a Room.
-La nouvelle version est installee et ouverte sur Pixel 6 ; le test manuel d'ajout et relance reste a confirmer.
+L'arret force et la relance de l'inventaire ont ete verifies via adb. Le lait de l'utilisateur est conserve lors des mises a jour.
 Le pitch retrouve dans Downloads doit encore etre confirme comme la version remise.
 
 ## Fonctionnalites prevues
@@ -65,6 +66,8 @@ Les bonus viennent apres la stabilite du perimetre principal. Ne pas inventer d'
 Commandes de verification : `gradlew.bat assembleDebug`, `gradlew.bat testDebugUnitTest`, `gradlew.bat lintDebug`.
 Derniere execution : assembleDebug, testDebugUnitTest et lintDebug reussis.
 Test sur appareil : `gradlew.bat connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=fr.paris8.frigoflow.FoodPersistenceTest`.
-Ce test utilise une base temporaire distincte et verifie la conservation des produits apres fermeture/reouverture de la base, ainsi que le tri et les dates.
+Les tests de persistance utilisent des bases temporaires distinctes et verifient ajout, modification, suppression, tri et dates apres reouverture.
+InventoryEditingTest verifie le parcours Compose, dont l'annulation de suppression avant confirmation.
+Attention : une execution Gradle des tests sur appareil peut desinstaller l'application. Pour conserver les donnees de demonstration, installer les deux APK avec `adb install -r` et lancer les tests via `adb shell am instrument -w -e class fr.paris8.frigoflow.FoodPersistenceTest,fr.paris8.frigoflow.InventoryEditingTest fr.paris8.frigoflow.test/androidx.test.runner.AndroidJUnitRunner`.
 
 Room : https://developer.android.com/jetpack/androidx/releases/room3
