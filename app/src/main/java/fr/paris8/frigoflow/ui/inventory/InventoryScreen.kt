@@ -2,6 +2,7 @@ package fr.paris8.frigoflow.ui.inventory
 
 import android.app.DatePickerDialog
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -11,8 +12,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -22,6 +26,9 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import fr.paris8.frigoflow.R
 import fr.paris8.frigoflow.data.Food
 import fr.paris8.frigoflow.data.FoodRepository
+import fr.paris8.frigoflow.data.FoodPriority
+import fr.paris8.frigoflow.data.foodPriority
+import fr.paris8.frigoflow.data.daysUntilExpiry
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -81,6 +88,7 @@ fun InventoryScreen(
                 }
             } else if (state is InventoryState.Ready) {
                 LazyColumn(
+                    modifier = Modifier.testTag("inventory_list"),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
                 ) {
@@ -88,6 +96,7 @@ fun InventoryScreen(
                         OutlinedCard(onClick = { editingId = food.id }, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp)) {
                                 Text(food.name, style = MaterialTheme.typography.titleMedium)
+                                PriorityLabel(food.expiry, state.today)
                                 Text(stringResource(R.string.food_summary, food.category, food.quantity))
                                 Text(stringResource(R.string.expiry_summary, food.expiry.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))))
                             }
@@ -109,6 +118,31 @@ fun InventoryScreen(
             )
         }
     }
+}
+
+@Composable
+private fun PriorityLabel(expiry: LocalDate, today: LocalDate) {
+    val priority = foodPriority(expiry, today)
+    val label = stringResource(when (priority) {
+        FoodPriority.OVERDUE -> R.string.priority_overdue
+        FoodPriority.URGENT -> R.string.priority_urgent
+        FoodPriority.SOON -> R.string.priority_soon
+        FoodPriority.LATER -> R.string.priority_later
+    })
+    val days = daysUntilExpiry(expiry, today)
+    val relative = when {
+        days < 0 -> pluralStringResource(R.plurals.days_overdue, (-days).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), -days)
+        days == 0L -> stringResource(R.string.expiry_today)
+        days == 1L -> stringResource(R.string.expiry_tomorrow)
+        else -> pluralStringResource(R.plurals.days_remaining, days.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), days)
+    }
+    val dark = isSystemInDarkTheme()
+    val color = when (priority) {
+        FoodPriority.OVERDUE, FoodPriority.URGENT -> MaterialTheme.colorScheme.error
+        FoodPriority.SOON -> if (dark) Color(0xFFFFD180) else Color(0xFF765000)
+        FoodPriority.LATER -> if (dark) Color(0xFFA5D6A7) else Color(0xFF245D40)
+    }
+    Text(stringResource(R.string.priority_summary, label, relative), style = MaterialTheme.typography.labelLarge, color = color)
 }
 
 @Composable

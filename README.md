@@ -7,7 +7,8 @@ Application Android pour suivre les aliments, limiter les oublis et proposer des
 Le projet Android initial a ete lance sur l'emulateur par l'utilisateur.
 Le premier inventaire et son formulaire utilisent maintenant Room 3 pour la persistance locale.
 Modification au clic sur un produit ; suppression avec confirmation. Les operations restent enregistrees dans Room.
-Six tests unitaires et trois tests instrumentes sur Pixel 6 passent ; lint et compilation reussis.
+Priorites affichees : date depassee, urgent (J0 a J+2), bientot (J+3 a J+5), plus tard (J+6 et plus), avec un repere relatif.
+Neuf tests unitaires et quatre tests instrumentes sur Pixel 6 passent ; lint et compilation reussis.
 L'utilisateur a valide l'ajout, la rotation et les champs invalides avant le passage a Room.
 L'arret force et la relance de l'inventaire ont ete verifies via adb. Le lait de l'utilisateur est conserve lors des mises a jour.
 Le pitch retrouve dans Downloads doit encore etre confirme comme la version remise.
@@ -68,6 +69,7 @@ Derniere execution : assembleDebug, testDebugUnitTest et lintDebug reussis.
 Test sur appareil : `gradlew.bat connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=fr.paris8.frigoflow.FoodPersistenceTest`.
 Les tests de persistance utilisent des bases temporaires distinctes et verifient ajout, modification, suppression, tri et dates apres reouverture.
 InventoryEditingTest verifie le parcours Compose, dont l'annulation de suppression avant confirmation.
+InventoryPriorityTest verifie les quatre libelles et les dates relatives. Les seuils et l'actualisation quotidienne sont decrits dans docs/priorites.md et testes separement.
 Attention : une execution Gradle des tests sur appareil peut desinstaller l'application. Pour conserver les donnees de demonstration, installer les deux APK avec `adb install -r` et lancer les tests via `adb shell am instrument -w -e class fr.paris8.frigoflow.FoodPersistenceTest,fr.paris8.frigoflow.InventoryEditingTest fr.paris8.frigoflow.test/androidx.test.runner.AndroidJUnitRunner`.
 
 Room : https://developer.android.com/jetpack/androidx/releases/room3

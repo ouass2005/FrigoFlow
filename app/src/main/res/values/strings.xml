@@ -23,4 +23,19 @@
     <string name="deleting">Suppression…</string>
     <string name="delete_error">Impossible de supprimer ce produit. Réessayez.</string>
     <string name="food_not_found">Ce produit n’existe plus dans votre frigo.</string>
+    <string name="priority_overdue">Date dépassée</string>
+    <string name="priority_urgent">Urgent</string>
+    <string name="priority_soon">Bientôt</string>
+    <string name="priority_later">Plus tard</string>
+    <string name="priority_summary">%1$s · %2$s</string>
+    <string name="expiry_today">aujourd’hui</string>
+    <string name="expiry_tomorrow">demain</string>
+    <plurals name="days_remaining">
+        <item quantity="one">dans %d jour</item>
+        <item quantity="other">dans %d jours</item>
+    </plurals>
+    <plurals name="days_overdue">
+        <item quantity="one">depuis %d jour</item>
+        <item quantity="other">depuis %d jours</item>
+    </plurals>
 </resources>

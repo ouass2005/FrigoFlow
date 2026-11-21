@@ -10,10 +10,36 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import org.junit.Assert.*
 import org.junit.Test
 
 class InventoryViewModelTest {
+    @Test
+    fun refreshesDateWithoutChangingRepository() = runBlocking {
+        val today = java.time.LocalDate.of(2026, 11, 21)
+        val dates = MutableStateFlow(today)
+        val vm = InventoryViewModel(FakeRepository(), dates)
+        val firstReady = CompletableDeferred<Unit>()
+        val collected = async {
+            vm.state.filterIsInstance<InventoryState.Ready>()
+                .onEach { firstReady.complete(Unit) }
+                .take(2).toList()
+        }
+        val states = withTimeout(5_000) {
+            firstReady.await()
+            dates.value = today.plusDays(1)
+            collected.await()
+        }
+        assertEquals(listOf(today, today.plusDays(1)), states.map { it.today })
+    }
+
     private class FakeRepository : FoodRepository {
         override val foods = MutableStateFlow<List<Food>>(emptyList())
         override suspend fun add(food: Food) { foods.value += food }

@@ -5,14 +5,17 @@ import fr.paris8.frigoflow.data.Food
 import fr.paris8.frigoflow.data.FoodRepository
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onStart
 
 sealed interface InventoryState {
     data object Loading : InventoryState
-    data class Ready(val foods: List<Food>) : InventoryState
+    data class Ready(val foods: List<Food>, val today: LocalDate = LocalDate.now()) : InventoryState
     data object ReadError : InventoryState
 }
 
@@ -20,9 +23,11 @@ enum class SaveResult { SAVED, INVALID, STORAGE_ERROR, NOT_FOUND }
 
 class InventoryViewModel(
     private val repository: FoodRepository,
+    dates: Flow<LocalDate> = currentDates(),
 ) : ViewModel() {
-    val state: Flow<InventoryState> = repository.foods
-        .map<List<Food>, InventoryState> { InventoryState.Ready(it) }
+    val state: Flow<InventoryState> = combine<List<Food>, LocalDate, InventoryState>(repository.foods, dates) { foods, today ->
+        InventoryState.Ready(foods, today)
+    }
         .onStart { emit(InventoryState.Loading) }
         .catch { emit(InventoryState.ReadError) }
 
@@ -59,3 +64,11 @@ class InventoryViewModel(
             SaveResult.STORAGE_ERROR
         }
 }
+
+// Collection restarts on return to the app; an open screen refreshes within one minute.
+private fun currentDates(): Flow<LocalDate> = flow {
+    while (true) {
+        emit(LocalDate.now())
+        delay(60_000)
+    }
+}.distinctUntilChanged()

@@ -58,3 +58,16 @@ Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif s
 - Tests Room : reouverture apres modification et suppression, ordre des produits, refus des ids absents et preservation de l'autre produit verifies.
 - Verification visuelle du formulaire pre-rempli : textes et boutons lisibles. Inventaire reel inchange : lait, quantite 1, date du 30 novembre. Aucun produit utilisateur supprime.
 - Reference de la correction Espresso : https://developer.android.com/jetpack/androidx/releases/test
+
+## 2026-11-21 - Priorites anti-gaspillage
+
+- L'utilisateur confirme le bon fonctionnement de la modification et de la suppression.
+- Demande : ajouter date depassee, urgent, bientot et plus tard, avec les produits les plus proches de leur date en premier.
+- Regles : docs/priorites.md ; urgent J0 a J+2, bientot J+3 a J+5, plus tard a partir de J+6 ; toute date anterieure est depassee.
+- Implementation : fonctions metier testables sur LocalDate, libelles textuels colores et reperes relatifs ; aucune nouvelle dependance ni modification du schema Room.
+- Cycle de vie : date combinee au flux du repository, relue au retour et chaque minute pendant l'affichage ; pas de timer persistant en arriere-plan.
+- Tests ajoutes : seuils, fins d'annee, jour bissextile, actualisation du ViewModel sans modification du repository, quatre libelles affiches dans Compose.
+- Resultats a consigner apres execution.
+- Resultats : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest et lintDebug reussis ; neuf tests unitaires et quatre tests instrumentes passent.
+- Inspection de la capture et de la hierarchie UI : le lait existant affiche Plus tard / dans 9 jours, quantite 1 et date du 30 novembre. Aucun produit utilisateur modifie.
+- Schema et dependances inchanges ; actualisation du jour verifiee en injectant un flux de dates dans le ViewModel, sans toucher a l'horloge du telephone.
