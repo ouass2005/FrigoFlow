@@ -20,7 +20,10 @@ Une seule table pour cette etape. Aucun aliment de demonstration ajoute automati
 1. Observer tous les produits : Flow, ORDER BY expiryEpochDay ASC, name ASC, id ASC.
 2. Inserer un produit : suspend, conflit de cle refuse.
 
-Les operations de modification et suppression seront ajoutees dans une etape dediee.
+3. Modifier un produit par son id : suspend, toutes les valeurs metier remplacees apres validation ; renvoie le nombre de lignes modifiees. Aucun nouvel id, aucune insertion si absent.
+4. Supprimer un produit par son id : suspend, renvoie le nombre de lignes supprimees ; confirmation explicite dans l'UI avant l'appel.
+
+Ajout du 21 novembre 2026 : modification et suppression sans changement de colonnes ; le schema reste en version 1. Une ligne absente est signalee a l'utilisateur, et non recreee.
 
 ## Base et acces
 
@@ -35,5 +38,6 @@ Les operations de modification et suppression seront ajoutees dans une etape ded
 - Comparer le schema genere avec les cinq colonnes ci-dessus.
 - Inserer dans une base sur fichier, fermer, rouvrir et relire.
 - Verifier le tri par date et la conversion exacte de LocalDate.
+- Modifier et supprimer dans une base de test, puis rouvrir ; verifier aussi qu'un id absent ne cree pas de ligne.
 - Installer sans effacer les donnees, ajouter via l'UI, forcer l'arret puis relancer.
 - Les produits de la version precedente etaient seulement en memoire : ils ne peuvent pas etre recuperes apres arret du processus.
