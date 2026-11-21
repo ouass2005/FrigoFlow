@@ -1,0 +1,61 @@
+# FrigoFlow
+
+Application Android pour suivre les aliments, limiter les oublis et proposer des repas simples.
+
+## Etat au 21 novembre 2026
+
+Preparation du projet. Aucun code Android compile ou teste a ce stade.
+Le pitch retrouve dans Downloads doit encore etre confirme comme la version remise.
+
+## Fonctionnalites prevues
+
+1. Ajouter, modifier et supprimer un aliment : nom, categorie, quantite et date limite.
+2. Scanner un code-barres et rechercher le produit dans Open Food Facts ; saisie manuelle en cas d'echec.
+3. Trier les aliments par date et urgence, sans presenter un aliment perime comme sur a consommer.
+4. Recevoir des rappels facultatifs avant la date limite.
+5. Consulter des recettes integrees, classees selon les ingredients disponibles et urgents.
+
+## Installation de l'environnement
+
+1. Installer Android Studio stable depuis https://developer.android.com/studio.
+2. Lancer le Setup Wizard et installer les composants SDK proposes.
+3. Conserver le JDK fourni avec Android Studio pour Gradle.
+4. Installer Android SDK Platform-Tools et, si necessaire, Android Emulator depuis SDK Manager.
+5. Creer une Empty Activity : FrigoFlow, Kotlin, package fr.paris8.frigoflow.
+6. Utiliser API 30 comme minimum de depart, sous reserve des contraintes des dependances.
+7. Enregistrer le projet Android dans ce dossier, en conservant ces documents.
+8. Lancer le projet de base sur un telephone ou un emulateur avant les ajouts.
+
+Git est deja disponible sur le PC. Ne pas installer separement Kotlin ou Gradle : utiliser les outils du projet et son wrapper.
+
+## Organisation cible
+
+- navigation/ : pile et destinations Navigation 3.
+- ui/inventory/, ui/editor/, ui/scan/, ui/recipes/, ui/settings/ : Route, Screen et ViewModel par ecran.
+- data/ : modeles metier et contrats des repositories.
+- data/local/ : Room 3, entites, DAO, conversion et base.
+- data/remote/ : client Open Food Facts et modeles reseau.
+- notifications/ : planification des rappels et notifications Android.
+
+## Ordre de realisation
+
+1. Projet vide execute, depot Git et premier commit reel.
+2. Navigation, inventaire vide et formulaire avec validation.
+3. Dictionnaire de donnees valide, puis Room et CRUD persistant.
+4. Tri par urgence et tests de dates.
+5. Camera, scan, API et gestion des echecs.
+6. Rappels, permissions et tests sur appareil.
+7. Recettes locales et correspondance des ingredients.
+8. Tests de rotation, relance, reseau coupe et refus des permissions.
+9. Finitions, captures reelles, store listing, presentation et bilan IA.
+
+Les bonus viennent apres la stabilite du perimetre principal. Ne pas inventer d'historique Git ni de validations.
+
+## Livrables
+
+- Code, README avec installation, architecture et captures reelles.
+- AGENTS.md et AI_LOG.md avec bilan reflexif final.
+- store/ : descriptions, icone 512 x 512, au moins quatre captures reelles et politique de confidentialite.
+- Presentation PDF et video de secours pour la demonstration.
+
+La compilation, les tests et lint ne sont pas encore disponibles : le projet Gradle n'est pas cree.
