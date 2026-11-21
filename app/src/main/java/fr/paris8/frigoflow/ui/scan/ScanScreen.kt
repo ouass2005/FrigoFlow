@@ -29,10 +29,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.paris8.frigoflow.R
 import fr.paris8.frigoflow.data.LookupResult
+import fr.paris8.frigoflow.data.suggestFoodCategory
+import fr.paris8.frigoflow.ui.inventory.labelResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScanRoute(vm: ScanViewModel, onBack: () -> Unit, onUseName: (String) -> Unit) {
+fun ScanRoute(vm: ScanViewModel, onBack: () -> Unit, onUseName: (String, String?) -> Unit) {
     val state by vm.state.collectAsStateWithLifecycle()
     val code by vm.code.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -81,10 +83,12 @@ fun ScanRoute(vm: ScanViewModel, onBack: () -> Unit, onUseName: (String) -> Unit
             if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
             when (val result = state.result) {
                 is LookupResult.Found -> {
+                    val suggested = suggestFoodCategory(result.product.categoryTags)
                     Text(result.product.name, style = MaterialTheme.typography.titleLarge)
                     if (result.product.brand.isNotBlank()) Text(result.product.brand)
                     if (result.cached) Text(stringResource(R.string.cached_product))
-                    Button(onClick = { onUseName(result.product.name) }) { Text(stringResource(R.string.use_product)) }
+                    if (suggested != null) Text(stringResource(R.string.category_suggestion, stringResource(suggested.labelResource())))
+                    Button(onClick = { onUseName(result.product.name, suggested?.name) }) { Text(stringResource(R.string.use_product)) }
                     Text(stringResource(R.string.expiry_required))
                 }
                 LookupResult.NotFound -> Text(stringResource(R.string.product_not_found))
@@ -92,7 +96,7 @@ fun ScanRoute(vm: ScanViewModel, onBack: () -> Unit, onUseName: (String) -> Unit
                 LookupResult.InvalidBarcode -> Text(stringResource(R.string.invalid_barcode), color = MaterialTheme.colorScheme.error)
                 null -> Unit
             }
-            TextButton(onClick = { onUseName("") }) { Text(stringResource(R.string.manual_entry)) }
+            TextButton(onClick = { onUseName("", null) }) { Text(stringResource(R.string.manual_entry)) }
             Text(stringResource(R.string.off_attribution), style = MaterialTheme.typography.bodySmall)
         }
     }

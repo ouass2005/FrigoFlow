@@ -26,6 +26,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import fr.paris8.frigoflow.R
 import fr.paris8.frigoflow.data.Food
 import fr.paris8.frigoflow.data.FoodRepository
+import fr.paris8.frigoflow.data.FoodCategory
 import fr.paris8.frigoflow.data.FoodPriority
 import fr.paris8.frigoflow.data.foodPriority
 import fr.paris8.frigoflow.data.daysUntilExpiry
@@ -35,13 +36,13 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}) {
+fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}, prefillCategory: String? = null) {
     val factory = remember(repository) { viewModelFactory { initializer { InventoryViewModel(repository) } } }
     val vm: InventoryViewModel = viewModel(factory = factory)
     var retry by remember { mutableIntStateOf(0) }
     key(retry) {
         val state by vm.state.collectAsStateWithLifecycle(initialValue = InventoryState.Loading)
-        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed)
+        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed, prefillCategory)
     }
 }
 
@@ -56,6 +57,7 @@ fun InventoryScreen(
     onScan: (() -> Unit)? = null,
     prefillName: String? = null,
     onPrefillConsumed: () -> Unit = {},
+    prefillCategory: String? = null,
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(prefillName) { if (prefillName != null) adding = true }
@@ -112,7 +114,7 @@ fun InventoryScreen(
             }
         }
     }
-    if (adding) FoodDialog(onDismiss = { adding = false; onPrefillConsumed() }, onSave = onAdd, prefillName = prefillName)
+    if (adding) FoodDialog(onDismiss = { adding = false; onPrefillConsumed() }, onSave = onAdd, prefillName = prefillName, prefillCategory = prefillCategory)
     val selected = (state as? InventoryState.Ready)?.foods?.find { it.id == editingId }
     if (selected != null) {
         key(selected.id) {
@@ -158,9 +160,12 @@ private fun FoodDialog(
     initialFood: Food? = null,
     onDelete: (suspend () -> SaveResult)? = null,
     prefillName: String? = null,
+    prefillCategory: String? = null,
 ) {
+    val suggestedCategory = FoodCategory.entries.find { it.name == prefillCategory }
+    val suggestedLabel = suggestedCategory?.let { stringResource(it.labelResource()) }.orEmpty()
     var name by rememberSaveable { mutableStateOf(initialFood?.name ?: prefillName.orEmpty()) }
-    var category by rememberSaveable { mutableStateOf(initialFood?.category.orEmpty()) }
+    var category by rememberSaveable { mutableStateOf(initialFood?.category ?: suggestedLabel) }
     var quantity by rememberSaveable { mutableStateOf(initialFood?.quantity?.toString() ?: "1") }
     var expiry by rememberSaveable { mutableStateOf((initialFood?.expiry ?: LocalDate.now()).toString()) }
     var confirmingDelete by rememberSaveable { mutableStateOf(false) }
@@ -211,7 +216,7 @@ private fun FoodDialog(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.food_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(category, { category = it }, label = { Text(stringResource(R.string.category)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    CategoryPicker(category, onValueChange = { category = it }, enabled = !saving)
                     OutlinedTextField(quantity, { quantity = it }, label = { Text(stringResource(R.string.quantity)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth())
                     OutlinedButton(onClick = {
                         val date = LocalDate.parse(expiry)

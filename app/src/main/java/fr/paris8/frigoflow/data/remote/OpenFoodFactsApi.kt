@@ -19,6 +19,8 @@ private data class ProductFields(
     @SerialName("product_name") val name: String? = null,
     @SerialName("product_name_fr") val frenchName: String? = null,
     val brands: String? = null,
+    @SerialName("categories_hierarchy") val categoryHierarchy: List<String> = emptyList(),
+    @SerialName("categories_tags") val categoryTags: List<String> = emptyList(),
 )
 
 private val productJson = Json { ignoreUnknownKeys = true; coerceInputValues = true }
@@ -29,12 +31,13 @@ internal fun parseProductResponse(barcode: String, body: String): ProductInfo? {
     val fields = response.product ?: return null
     val name = fields.frenchName?.trim()?.takeIf { it.isNotBlank() }
         ?: fields.name?.trim()?.takeIf { it.isNotBlank() } ?: return null
-    return ProductInfo(barcode, name.take(300), fields.brands.orEmpty().trim().take(200))
+    return ProductInfo(barcode, name.take(300), fields.brands.orEmpty().trim().take(200),
+        (fields.categoryHierarchy + fields.categoryTags).distinct().take(256))
 }
 
 class OpenFoodFactsApi : ProductApi {
     override suspend fun find(barcode: String): ProductInfo? = withContext(Dispatchers.IO) {
-        val connection = URL("https://world.openfoodfacts.org/api/v2/product/$barcode.json?fields=product_name,product_name_fr,brands").openConnection() as HttpURLConnection
+        val connection = URL("https://world.openfoodfacts.org/api/v2/product/$barcode.json?fields=product_name,product_name_fr,brands,categories_hierarchy,categories_tags").openConnection() as HttpURLConnection
         try {
             connection.connectTimeout = 6_000
             connection.readTimeout = 6_000

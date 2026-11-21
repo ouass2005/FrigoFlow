@@ -89,3 +89,15 @@ Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif s
 - Capture du flux actif apres correction : zone camera delimitee en 4:3, image non vide, boutons sous l'apercu sans chevauchement. Camera liberee au retour a l'inventaire.
 - Suite instrumentee complete : 8 tests passes ; 4 tests scan/cache/navigation reexecutes avec succes apres correction du callback de permission. Pas d'effacement des donnees utilisateur.
 - Limite : reconnaissance sur image EAN testee et apercu virtuel verifie ; scan d'un emballage physique a verifier sur un telephone reel.
+
+## 2026-11-21 - Categories adaptees aux courses en France
+
+- L'utilisateur confirme la reconnaissance de deux produits puis demande une categorie plus simple et adaptee aux produits courants en France.
+- Choix : 15 familles lisibles dans une liste, sans clavier ; details dans docs/categories.md. Ce choix de presentation n'est pas une nomenclature nationale officielle.
+- Donnees API : lecture des tags canoniques categories_hierarchy/categories_tags, correspondance explicite et priorite aux familles specifiques ; aucune supposition d'apres la marque ou le nom.
+- Le resultat et le formulaire proposent la categorie, toujours modifiable. Sans correspondance, l'utilisateur choisit ; Autres est disponible.
+- Compatibilite : anciens libelles utilisateur preserves, schema Room inchange ; anciens caches JSON enrichis si possible, sinon repli sur le nom connu hors ligne.
+- Tests ajoutes : familles et exceptions, cache ancien/enrichi et parsing, transmission scan-formulaire, choix alternatif et preservation des categories personnalisees.
+- Resultats : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (18 tests) et lintDebug reussis ; suite instrumentee complete : OK, 10 tests.
+- Verification reelle : le cache historique Nutella est enrichi depuis l'API et la suggestion Epicerie sucree est affichee puis preselectionnee dans le formulaire.
+- Capture du formulaire et du menu examinee : 15 choix francais, textes lisibles, menu borne et defilable, aucun clavier requis. Inventaire utilisateur conserve ; formulaire de demonstration annule sans ajout.

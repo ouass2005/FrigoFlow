@@ -13,6 +13,7 @@ Specification du 21 novembre 2026, avant implementation Room.
 | expiryEpochDay | Long / INTEGER | Non nul | LocalDate.toEpochDay(), date sans heure ni fuseau |
 
 Le modele metier Food conserve LocalDate ; la conversion se fait dans le repository.
+Depuis l'etape categories, les nouvelles categories sont choisies dans la liste de docs/categories.md. Les textes personnalises deja enregistres sont conserves a l'edition ; le type et le schema restent inchanges.
 Une seule table pour cette etape. Aucun aliment de demonstration ajoute automatiquement.
 
 ## Requetes de cette etape

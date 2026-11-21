@@ -4,7 +4,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ProductInfo(val barcode: String, val name: String, val brand: String = "")
+data class ProductInfo(val barcode: String, val name: String, val brand: String = "", val categoryTags: List<String>? = null)
 
 sealed interface LookupResult {
     data class Found(val product: ProductInfo, val cached: Boolean) : LookupResult
@@ -35,9 +35,10 @@ class CachedProductLookupRepository(private val api: ProductApi, private val cac
         val local = try { cache.get(barcode) } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) { null }
-        if (local != null && local.barcode == barcode && local.name.isNotBlank()) return LookupResult.Found(local, cached = true)
+        val usableLocal = local?.takeIf { it.barcode == barcode && it.name.isNotBlank() }
+        if (usableLocal?.categoryTags != null) return LookupResult.Found(usableLocal, cached = true)
         return try {
-            val product = api.find(barcode) ?: return LookupResult.NotFound
+            val product = api.find(barcode) ?: return usableLocal?.let { LookupResult.Found(it, cached = true) } ?: LookupResult.NotFound
             try { cache.put(product) } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) { /* A full disk must not hide a successful lookup. */ }
@@ -45,7 +46,7 @@ class CachedProductLookupRepository(private val api: ProductApi, private val cac
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            LookupResult.NetworkError
+            usableLocal?.let { LookupResult.Found(it, cached = true) } ?: LookupResult.NetworkError
         }
     }
 }

@@ -24,6 +24,7 @@ import kotlinx.serialization.Serializable
 fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository) {
     val stack = rememberNavBackStack(InventoryDestination)
     var pendingName by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingCategory by rememberSaveable { mutableStateOf<String?>(null) }
     val factory = remember(products) { viewModelFactory { initializer { ScanViewModel(products, createSavedStateHandle()) } } }
     val scanner: ScanViewModel = viewModel(factory = factory)
     val back = { if (stack.size > 1) { stack.removeLastOrNull(); Unit } }
@@ -37,11 +38,12 @@ fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository) {
                         scanner.reset()
                         stack.add(ScanDestination)
                     }
-                }, prefillName = pendingName, onPrefillConsumed = { pendingName = null })
+                }, prefillName = pendingName, onPrefillConsumed = { pendingName = null; pendingCategory = null }, prefillCategory = pendingCategory)
             }
             entry<ScanDestination> {
-                ScanRoute(scanner, onBack = back, onUseName = { name ->
+                ScanRoute(scanner, onBack = back, onUseName = { name, category ->
                     pendingName = name
+                    pendingCategory = category
                     back()
                 })
             }

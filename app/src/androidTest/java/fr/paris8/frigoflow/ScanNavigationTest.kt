@@ -26,7 +26,7 @@ class ScanNavigationTest {
             override suspend fun lookup(barcode: String): LookupResult = when (barcode) {
                 "0000000000000" -> LookupResult.NotFound
                 "1111111111111" -> LookupResult.NetworkError
-                else -> LookupResult.Found(ProductInfo(barcode, "Produit test", "Marque"), false)
+                else -> LookupResult.Found(ProductInfo(barcode, "Produit test", "Marque", listOf("en:sweet-spreads")), false)
             }
         }
         val foods = FakeFoods()
@@ -39,8 +39,10 @@ class ScanNavigationTest {
         compose.onNodeWithText("Code-barres").performTextReplacement("3017620422003")
         compose.onNodeWithText("Rechercher le produit").performClick()
         compose.onNodeWithText("Produit test").assertIsDisplayed()
+        compose.onNodeWithText("Catégorie suggérée : Épicerie sucrée").assertIsDisplayed()
         compose.onNodeWithText("Utiliser ce produit").performClick()
         compose.onNodeWithText("Nom du produit").assertIsDisplayed()
+        compose.onNodeWithText("Épicerie sucrée").assertIsDisplayed()
         compose.onNodeWithText("Produit test").assertIsDisplayed()
         compose.onNodeWithText("Annuler").performClick()
         compose.onNodeWithText("Votre frigo est vide").assertIsDisplayed()

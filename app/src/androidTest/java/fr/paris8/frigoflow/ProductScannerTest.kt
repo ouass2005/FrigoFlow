@@ -33,7 +33,7 @@ class ProductScannerTest {
     @Test fun cachedProductSurvivesRepositoryRecreation() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val directory = File(context.cacheDir, "product-test-${UUID.randomUUID()}")
-        val product = ProductInfo("3017620422003", "Produit test", "Marque")
+        val product = ProductInfo("3017620422003", "Produit test", "Marque", listOf("en:sweet-spreads"))
         try {
             val online = CachedProductLookupRepository(ProductApi { product }, JsonProductCache(directory))
             assertEquals(LookupResult.Found(product, false), online.lookup(product.barcode))
