@@ -4,7 +4,11 @@ Application Android pour suivre les aliments, limiter les oublis et proposer des
 
 ## Etat au 21 novembre 2026
 
-Preparation du projet. Aucun code Android compile ou teste a ce stade.
+Le projet Android initial a ete lance sur l'emulateur par l'utilisateur.
+Le premier inventaire avec formulaire est implemente, compile et installe sur Pixel 6.
+Trois tests unitaires passent. Inventaire vide et formulaire verifies visuellement.
+Lint reste a executer avec ses dependances disponibles ; ajout manuel complet et rotation restent a verifier.
+Les produits restent en memoire : la persistance Room n'est pas encore implementee.
 Le pitch retrouve dans Downloads doit encore etre confirme comme la version remise.
 
 ## Fonctionnalites prevues
@@ -58,4 +62,5 @@ Les bonus viennent apres la stabilite du perimetre principal. Ne pas inventer d'
 - store/ : descriptions, icone 512 x 512, au moins quatre captures reelles et politique de confidentialite.
 - Presentation PDF et video de secours pour la demonstration.
 
-La compilation, les tests et lint ne sont pas encore disponibles : le projet Gradle n'est pas cree.
+Commandes de verification : `gradlew.bat assembleDebug`, `gradlew.bat testDebugUnitTest`, `gradlew.bat lintDebug`.
+Derniere execution : assembleDebug et testDebugUnitTest reussis en mode hors ligne ; lint bloque par une dependance absente du cache.

@@ -12,3 +12,18 @@
 - Erreur de l'outil : premiere extraction PDF interrompue par l'encodage console Windows ; corrigee en configurant explicitement la sortie UTF-8.
 
 Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif sera ecrit a partir du travail reel.
+
+## 2026-11-21 - Premier inventaire
+
+- Outil : Codex ; objectif : sauvegarder le projet initial puis remplacer Hello Android par un inventaire et un formulaire.
+- Verification utilisateur : le projet initial s'affiche sur Pixel 6 apres activation de la virtualisation.
+- Git initialise avec un premier commit reel ; aucun depot distant configure a ce stade.
+- Ajout : modele Food, repository temporaire en memoire, ViewModel et ecran Compose avec formulaire et calendrier.
+- Limite explicite : les produits survivent a une rotation via le ViewModel, mais pas a la mort du processus. Room reste a implementer.
+- Dependances : lifecycle-viewmodel-compose et lifecycle-runtime-compose, alignees sur la version Lifecycle existante.
+- Tests ajoutes : validation des champs et ordre des produits par date.
+- Premiere tentative de verification : bloquee par le reseau de l'environnement, avant compilation. Aucune reussite revendiquee.
+- Resultat final : assembleDebug et testDebugUnitTest reussis en mode hors ligne ; trois tests passes, dont deux nouveaux tests de validation et de tri.
+- Lint non valide : lint-gradle:32.5.2 absent du cache hors ligne ; tentative en ligne interrompue apres attente sans progression.
+- APK installe et lance sur Pixel 6 via adb. Captures examinees : inventaire vide et formulaire lisibles, sans chevauchement observe. Ajout interactif complet et rotation restent a tester.
+- Retrait du suivi Git des fichiers app/.idea crees lors de l'ouverture accidentelle du module seul ; fichiers locaux conserves.

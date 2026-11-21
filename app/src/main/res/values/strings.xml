@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">FrigoFlow</string>
+    <string name="my_fridge">Mon frigo</string>
+    <string name="add_food">Ajouter un produit</string>
+    <string name="empty_title">Votre frigo est vide</string>
+    <string name="empty_body">Aucun produit enregistré pour le moment.</string>
+    <string name="food_name">Nom du produit</string>
+    <string name="category">Catégorie</string>
+    <string name="quantity">Quantité (1 à 999)</string>
+    <string name="food_summary">%1$s · Quantité : %2$d</string>
+    <string name="expiry_summary">Date limite : %1$s</string>
+    <string name="invalid_food">Renseignez le nom, la catégorie et une quantité entre 1 et 999.</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
 </resources>
