@@ -18,13 +18,17 @@ import fr.paris8.frigoflow.ui.scan.ScanViewModel
 import kotlinx.serialization.Serializable
 import fr.paris8.frigoflow.notifications.ReminderController
 import fr.paris8.frigoflow.ui.reminders.ReminderRoute
+import fr.paris8.frigoflow.data.recipes.RecipeRepository
+import fr.paris8.frigoflow.ui.recipes.RecipeRoute
 
 @Serializable private data object InventoryDestination : NavKey
 @Serializable private data object ScanDestination : NavKey
 @Serializable private data object ReminderDestination : NavKey
+@Serializable private data object RecipesDestination : NavKey
+@Serializable private data class RecipeDestination(val id: String) : NavKey
 
 @Composable
-fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository, reminders: ReminderController? = null) {
+fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository, reminders: ReminderController? = null, recipes: RecipeRepository? = null) {
     val stack = rememberNavBackStack(InventoryDestination)
     var pendingName by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingCategory by rememberSaveable { mutableStateOf<String?>(null) }
@@ -42,7 +46,8 @@ fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository, remi
                         stack.add(ScanDestination)
                     }
                 }, prefillName = pendingName, onPrefillConsumed = { pendingName = null; pendingCategory = null }, prefillCategory = pendingCategory,
-                    onReminders = if (reminders != null) ({ if (stack.lastOrNull() == InventoryDestination) stack.add(ReminderDestination) }) else null)
+                    onReminders = if (reminders != null) ({ if (stack.lastOrNull() == InventoryDestination) stack.add(ReminderDestination) }) else null,
+                    onRecipes = if (recipes != null) ({ if (stack.lastOrNull() == InventoryDestination) stack.add(RecipesDestination) }) else null)
             }
             entry<ScanDestination> {
                 ScanRoute(scanner, onBack = back, onUseName = { name, category ->
@@ -53,6 +58,14 @@ fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository, remi
             }
             entry<ReminderDestination> {
                 if (reminders != null) ReminderRoute(reminders, onBack = back)
+            }
+            entry<RecipesDestination> {
+                if (recipes != null) RecipeRoute(foods, recipes, onBack = back, onRecipe = { id ->
+                    if (stack.lastOrNull() == RecipesDestination) stack.add(RecipeDestination(id))
+                })
+            }
+            entry<RecipeDestination> { destination ->
+                if (recipes != null) RecipeRoute(foods, recipes, recipeId = destination.id, onBack = back)
             }
         },
     )

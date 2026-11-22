@@ -119,3 +119,16 @@ Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif s
 - Verification CLI terminee : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (24 tests, zero echec) et lintDebug reussis avec le hook de signature local. Aucun changement du fichier Gradle du projet pour ce contournement d'environnement.
 - Suite instrumentee complete via adb install -r et am instrument : OK (17 tests), dont les cinq tests worker/preferences et deux tests UI des rappels. Bases et preferences de test isolees ; donnees utilisateur preservees.
 - Lint : zero erreur, 23 avertissements (versions disponibles, ressources du template, label redondant et suggestions KTX). Les commits SharedPreferences sont volontairement verifies pour signaler un echec d'ecriture.
+
+## 2026-11-22 - Idees de repas
+
+- L'utilisateur valide la prochaine etape : recettes locales selon les produits du frigo.
+- Catalogue original de dix preparations dans une ressource JSON Android, sans API supplementaire ni compte. Quantites, portions, durees indicatives et etapes integrees.
+- Correspondance explicite du nom normalise avec des synonymes ; aucune supposition par categorie ou marque. Dates passees exclues, ingredients distincts et quantites en unites non converties artificiellement en grammes/ml.
+- Classement par ingredients a date proche, proportion reconnue, nombre manquant puis titre/identifiant. Details dans docs/recettes.md.
+- Ecrans liste et fiche en Navigation 3, repository local, moteur pur et ViewModel ; actualisation selon Room et le jour local. Consultation sans modification de l'inventaire.
+- Six tests unitaires et trois tests instrumentes ajoutes ; verification encore en cours, aucun resultat revendique avant execution.
+- Verification CLI : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (30 tests, zero echec) et lintDebug reussis. Lint : zero erreur, 24 avertissements, dont un conseil de pluriel sur le ratio d'ingredients (les recettes actuelles ont toutes au moins trois ingredients).
+- Verification reelle : bouton present sur l'inventaire, lait utilisateur preserve ; crepes puis pain perdu classes en tete avec un ingredient reconnu. Fiche des crepes : lait reconnu, trois ingredients a prevoir, quantites et etapes affichees. Captures de liste et fiche examinees : textes lisibles et defilement disponible.
+- Suite instrumentee complete via adb install -r et am instrument : OK (20 tests), dont les trois nouveaux tests de catalogue/navigation/erreur. Aucun effacement de donnees ; 30 tests unitaires + 20 instrumentes reussis.
+- Essai hors connexion : mode avion de l'emulateur active, arret force puis relance de l'app ; catalogue recharge et correspondance du lait visibles. Mode avion desactive ensuite (etat initial), retour a l'inventaire. Aucun reglage reseau du PC modifie.

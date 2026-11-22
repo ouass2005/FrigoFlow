@@ -38,13 +38,13 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}, prefillCategory: String? = null, onReminders: (() -> Unit)? = null) {
+fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}, prefillCategory: String? = null, onReminders: (() -> Unit)? = null, onRecipes: (() -> Unit)? = null) {
     val factory = remember(repository) { viewModelFactory { initializer { InventoryViewModel(repository) } } }
     val vm: InventoryViewModel = viewModel(factory = factory)
     var retry by remember { mutableIntStateOf(0) }
     key(retry) {
         val state by vm.state.collectAsStateWithLifecycle(initialValue = InventoryState.Loading)
-        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed, prefillCategory, onReminders)
+        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed, prefillCategory, onReminders, onRecipes)
     }
 }
 
@@ -61,6 +61,7 @@ fun InventoryScreen(
     onPrefillConsumed: () -> Unit = {},
     prefillCategory: String? = null,
     onReminders: (() -> Unit)? = null,
+    onRecipes: (() -> Unit)? = null,
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(prefillName) { if (prefillName != null) adding = true }
@@ -78,6 +79,9 @@ fun InventoryScreen(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 20.dp)) {
             Text(stringResource(R.string.my_fridge), style = MaterialTheme.typography.headlineMedium)
+            if (onRecipes != null) FilledTonalButton(onClick = onRecipes, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.recipes_title))
+            }
             Spacer(Modifier.height(8.dp))
             if (state is InventoryState.Loading) {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }

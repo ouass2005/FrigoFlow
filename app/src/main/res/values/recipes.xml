@@ -1,0 +1,30 @@
+<resources>
+    <string name="recipes_title">Idées de repas</string>
+    <string name="recipe_detail_title">La recette</string>
+    <string name="recipes_intro">Des recettes simples, intégrées à FrigoFlow et disponibles hors ligne.</string>
+    <string name="recipes_empty_fridge">Votre frigo est vide. Explorez les recettes, puis ajoutez vos produits pour trouver des idées adaptées.</string>
+    <string name="recipes_no_match">Aucun ingrédient reconnu pour le moment. Vous pouvez quand même explorer toutes les recettes.</string>
+    <string name="recipes_ranking">En tête : les recettes qui utilisent vos ingrédients à date proche, puis celles qui ont le plus d’ingrédients reconnus.</string>
+    <string name="recipes_error">Impossible de charger les recettes. Réessayez.</string>
+    <string name="recipe_available_count">%1$d / %2$d ingrédients reconnus dans le frigo</string>
+    <string name="recipe_all_present">Tous les ingrédients sont reconnus. Vérifiez les quantités.</string>
+    <string name="recipe_missing_preview">À prévoir : %1$s</string>
+    <string name="recipe_not_found">Cette recette est introuvable. Revenez à la liste.</string>
+    <string name="recipe_quantities_note">Les quantités ci-dessous sont celles de la recette. La quantité de votre inventaire compte les produits, pas les grammes ou les millilitres : vérifiez ce qu’il vous reste.</string>
+    <string name="recipe_ingredients">Ingrédients</string>
+    <string name="recipe_ingredient_amount">%1$s · %2$s</string>
+    <string name="recipe_present">Reconnu : %1$s</string>
+    <string name="recipe_missing">À prévoir · aucun produit reconnu</string>
+    <string name="recipe_seasoning">Eau, sel et poivre à ajuster selon la préparation et vos goûts.</string>
+    <string name="recipe_steps">Préparation</string>
+    <string name="recipe_step">%1$d. %2$s</string>
+    <string name="recipe_inventory_note">La reconnaissance utilise une liste de noms courants. Un nom de marque peut ne pas être reconnu : vous pouvez préciser le nom du produit dans le frigo. Les produits à date dépassée sont exclus des correspondances. Consulter cette recette ne modifie pas votre inventaire.</string>
+    <plurals name="recipe_urgent_count">
+        <item quantity="one">%d ingrédient à date proche (aujourd’hui à J+2)</item>
+        <item quantity="other">%d ingrédients à date proche (aujourd’hui à J+2)</item>
+    </plurals>
+    <plurals name="recipe_meta">
+        <item quantity="one">%1$d min · %2$d personne</item>
+        <item quantity="other">%1$d min · %2$d personnes</item>
+    </plurals>
+</resources>

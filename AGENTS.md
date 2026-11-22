@@ -32,3 +32,10 @@
 - Activation volontaire, permission demandee lors de l'activation et inventaire utilisable en cas de refus.
 - WorkManager sans horaire exact promis ; relire l'inventaire a l'execution et limiter le resume a un par date locale.
 - Les tests utilisent des preferences et aliments isoles. Ne jamais modifier les produits utilisateur pour provoquer un rappel.
+
+## Recettes
+
+- Catalogue local dans res/raw, sans reseau. Conserver les ingredients, portions, quantites et etapes dans les ressources.
+- Correspondances par noms et synonymes explicites, pas par categorie ou sous-chaine ; eviter les faux positifs (lait/chocolat au lait, pommes/pommes de terre).
+- Exclure les dates passees et compter chaque ingredient une seule fois. Ne pas assimiler une quantite d'inventaire a des grammes/ml.
+- Consulter une recette ne modifie pas l'inventaire. Les tests utilisent des produits fictifs hors de la base utilisateur.

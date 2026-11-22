@@ -2,7 +2,7 @@
 
 Application Android pour suivre les aliments, limiter les oublis et proposer des repas simples.
 
-## Etat au 21 novembre 2026
+## Etat au 22 novembre 2026
 
 Le projet Android initial a ete lance sur l'emulateur par l'utilisateur.
 Le premier inventaire et son formulaire utilisent maintenant Room 3 pour la persistance locale.
@@ -10,7 +10,8 @@ Modification au clic sur un produit ; suppression avec confirmation. Les operati
 Priorites affichees : date depassee, urgent (J0 a J+2), bientot (J+3 a J+5), plus tard (J+6 et plus), avec un repere relatif.
 Scan CameraX/ML Kit, recherche Open Food Facts, cache local et pre-remplissage du formulaire. Navigation 3 separe inventaire et scan ; saisie manuelle en secours.
 Liste de 15 categories en francais, suggestion apres scan quand les tags sont reconnus, correction manuelle et conservation des anciens libelles.
-Dix-huit tests unitaires et dix tests instrumentes ont passe ; compilation et lint reussis. Camera virtuelle et recherche API reelle verifiees.
+Rappels facultatifs avec permission contextuelle et notification native verifiee. Dix recettes locales avec ingredients reconnus/manquants, quantites, etapes et classement par date proche et proportion d'ingredients disponibles.
+Les bilans de validation par fonctionnalite sont decrits ci-dessous et dans AI_LOG.md. Camera virtuelle et recherche API reelle verifiees.
 L'utilisateur a valide l'ajout, la rotation et les champs invalides avant le passage a Room.
 L'arret force et la relance de l'inventaire ont ete verifies via adb. Le lait de l'utilisateur est conserve lors des mises a jour.
 Le pitch retrouve dans Downloads doit encore etre confirme comme la version remise.
@@ -92,3 +93,11 @@ WorkManager controle les dates periodiquement et apres modification des produits
 Verification manuelle le 22 novembre : refus puis acceptation de la permission, notification native recue, clic vers l'inventaire et reglages conserves apres relance. Aucun produit utilisateur modifie pour ces essais.
 
 Validation du 22 novembre : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (24 tests) et lintDebug reussis ; suite instrumentee complete via adb : 17 tests reussis. Lint signale 23 avertissements et aucune erreur. Dans l'environnement CLI restreint, la signature des tests a utilise une copie locale du certificat de debug existant, hors depot, sans changer la configuration du projet.
+
+## Idees de repas
+
+Depuis l'inventaire, ouvrir Idees de repas puis choisir une carte. Dix recettes en francais sont integrees et disponibles hors ligne. La fiche donne les ingredients, quantites pour deux personnes et etapes ; la liste indique les ingredients reconnus et ceux a prevoir.
+
+Les recettes utilisant des produits a date proche passent en tete, puis celles ayant la plus grande proportion d'ingredients reconnus. Dates passees exclues. La reconnaissance repose sur des noms et synonymes explicites ; un nom commercial inconnu peut ne pas correspondre. Une quantite d'inventaire ne garantit pas la quantite necessaire en grammes ou ml. Consulter une recette ne modifie aucun produit. Regles detaillees : docs/recettes.md.
+
+Validation apres cet ajout : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (30 tests) et lintDebug reussis ; suite instrumentee complete via adb : OK (20 tests). Lint : aucune erreur, 24 avertissements. Liste et fiche verifiees sur l'emulateur avec le lait existant, sans modification des produits utilisateur.
