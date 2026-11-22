@@ -2,7 +2,7 @@
 
 ## Catalogue
 
-Dix preparations redigees pour le projet et embarquees dans res/raw/recipes.json. Ce catalogue local est independant d'Open Food Facts et ne necessite ni compte, ni cle API, ni connexion. Il contient les ingredients, des quantites pour deux personnes, une duree indicative et les etapes. Eau, sel et poivre sont ajustes selon la preparation ; ils ne comptent pas dans le classement.
+Trente preparations redigees pour le projet et embarquees dans res/raw/recipes.json. Ce catalogue local est independant d'Open Food Facts et ne necessite ni compte, ni cle API, ni connexion. Il contient les ingredients, des quantites pour deux personnes, une duree indicative et les etapes. Eau, sel et poivre sont ajustes selon la preparation ; ils ne comptent pas dans le classement.
 
 LocalRecipeRepository charge les recettes hors du thread principal. Aucun schema Room ajoute : l'inventaire reste la source des produits disponibles. La navigation liste/fiche utilise Navigation 3 et un identifiant stable serialisable.
 
@@ -32,3 +32,13 @@ Plusieurs produits correspondant au meme ingredient ne gonflent pas le score. Le
 Resultats : 30 tests unitaires et 20 tests instrumentes reussis sur l'ensemble du projet ; assemblage et lint reussis. Captures de la liste et de la fiche des crepes examinees avec le lait utilisateur reconnu.
 
 Ouverture du catalogue apres arret force et relance en mode avion verifiee ; recettes et correspondance du lait presentes. Mode avion restaure a son etat initial desactive apres l'essai.
+
+## Portions et quantites
+
+Le catalogue utilise des quantites numeriques positives, unites et notes distinctes. Portions de 1 a 12 personnes, reference 2 : quantite = base x personnes / portions de reference. Les fractions ne sont pas arrondies a l'unite pour les oeufs ou legumes. Affichage decimal francais, jusqu'a quatre decimales ; les temps de cuisson restent indicatifs.
+
+Le crayon permet d'ajuster un ingredient (saisie de 0,01 a 100 000, virgule ou point). Les NaN, infinis, valeurs nulles ou negatives sont refuses. Changer les portions fait aussi varier proportionnellement les ajustements manuels. Reinitialiser retire les ajustements et retrouve les quantites du catalogue pour les portions choisies.
+
+Portions et ajustements restent dans l'etat sauvegarde de la fiche lors d'une recreation ; une nouvelle consultation independante repart de la recette de base. Aucune modification de la base d'inventaire. Les etapes evitent de repeter des quantites fixes ; les temps ne sont pas multiplies automatiquement. Pour les fractions d'oeuf, l'ecran explique de battre puis prelever la part.
+
+Verification des portions : calculs et saisies en tests unitaires ; ajustement du lait de 500 a 600 ml, restauration de la fiche et reinitialisation verifies sur emulateur. Filtre rapide verifie avec une recherche specifique « gratin de courgettes » : la recherche plus large « gratin » inclut aussi les tartines gratinees de 20 minutes. Catalogue de 30 recettes charge et teste.

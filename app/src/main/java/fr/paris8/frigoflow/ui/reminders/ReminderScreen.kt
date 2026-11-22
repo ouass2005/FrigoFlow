@@ -87,6 +87,8 @@ fun ReminderScreen(
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
     }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            Text(stringResource(R.string.reminder_intro_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.reminder_intro_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (state.failed) {
                 Text(stringResource(R.string.reminder_save_error), color = MaterialTheme.colorScheme.error)

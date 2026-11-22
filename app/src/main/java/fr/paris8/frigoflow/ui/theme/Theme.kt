@@ -1,51 +1,39 @@
 package fr.paris8.frigoflow.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
+val Forest = Color(0xFF173F35)
+val Apricot = Color(0xFFF2B381)
+val Cream = Color(0xFFFAF7F0)
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = Forest, onPrimary = Color.White, primaryContainer = Color(0xFFDCE9D8), onPrimaryContainer = Forest,
+    secondary = Color(0xFF755032), onSecondary = Color.White, secondaryContainer = Color(0xFFF8DFC6), onSecondaryContainer = Color(0xFF49301D),
+    tertiary = Color(0xFF58694D), background = Cream, onBackground = Color(0xFF202C25),
+    surface = Cream, onSurface = Color(0xFF202C25), surfaceVariant = Color(0xFFECEDE3), onSurfaceVariant = Color(0xFF586359),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF4F1E8), surfaceContainer = Color(0xFFF0EDE4),
+    outline = Color(0xFF798577), outlineVariant = Color(0xFFDCE1D5), error = Color(0xFFAA3E31), errorContainer = Color(0xFFF9DFD7),
+)
+private val DarkColorScheme = darkColorScheme(
+    primary = Color(0xFFB4D3B3), onPrimary = Forest, primaryContainer = Color(0xFF294F41), onPrimaryContainer = Color(0xFFDCE9D8),
+    secondary = Apricot, onSecondary = Color(0xFF412B1D), secondaryContainer = Color(0xFF604630), onSecondaryContainer = Color(0xFFF8DFC6),
+    background = Color(0xFF111D18), onBackground = Color(0xFFE5EBDF), surface = Color(0xFF111D18), onSurface = Color(0xFFE5EBDF),
+    surfaceVariant = Color(0xFF2B3B30), onSurfaceVariant = Color(0xFFBAC6B8),
+    surfaceContainerLowest = Color(0xFF17251D), surfaceContainerLow = Color(0xFF1C2D23), surfaceContainer = Color(0xFF25372B),
+    outlineVariant = Color(0xFF415245), error = Color(0xFFFFB4A5), errorContainer = Color(0xFF66362D),
 )
 
 @Composable
 fun FrigoFlowTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
@@ -53,6 +41,7 @@ fun FrigoFlowTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = Shapes(extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(28.dp), extraLarge = RoundedCornerShape(32.dp)),
         content = content
     )
 }

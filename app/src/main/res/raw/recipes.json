@@ -1,56 +1,1318 @@
 {
   "ingredients": [
-    {"id":"egg","label":"Œufs","aliases":["œuf","œufs","oeuf","oeufs","œufs bio","oeufs bio"]},
-    {"id":"milk","label":"Lait","aliases":["lait","lait entier","lait demi-écrémé","lait écrémé","lait demi-écrémé UHT","lait entier UHT","lait UHT","lait bio"]},
-    {"id":"flour","label":"Farine de blé","aliases":["farine","farine de blé","farine de blé T55","farine T55","farine T45"]},
-    {"id":"butter","label":"Beurre","aliases":["beurre","beurre doux","beurre demi-sel"]},
-    {"id":"oil","label":"Huile d’olive","aliases":["huile d'olive","huile d’olive","huile olive","huile d'olive vierge extra"]},
-    {"id":"cheese","label":"Fromage râpé","aliases":["fromage râpé","emmental râpé","gruyère râpé"]},
-    {"id":"bread","label":"Pain","aliases":["pain","baguette","pain de mie","pain complet","pain de campagne"]},
-    {"id":"sugar","label":"Sucre","aliases":["sucre","sucre en poudre","sucre blanc","sucre roux","cassonade"]},
-    {"id":"pasta","label":"Pâtes","aliases":["pâtes","pates","spaghetti","spaghettis","penne","coquillettes","fusilli"]},
-    {"id":"tomatoSauce","label":"Coulis de tomates","aliases":["coulis de tomates","coulis de tomate","purée de tomates","passata"]},
-    {"id":"tomato","label":"Tomates","aliases":["tomate","tomates","tomates cerises","tomate cerise"]},
-    {"id":"onion","label":"Oignon","aliases":["oignon","oignons","oignon jaune","oignons jaunes","oignon rouge"]},
-    {"id":"rice","label":"Riz","aliases":["riz","riz blanc","riz basmati","riz long","riz thaï"]},
-    {"id":"carrot","label":"Carottes","aliases":["carotte","carottes","carottes bio"]},
-    {"id":"courgette","label":"Courgettes","aliases":["courgette","courgettes"]},
-    {"id":"chickpea","label":"Pois chiches cuits","aliases":["pois chiches cuits","pois chiches en conserve","pois chiches en boîte"]},
-    {"id":"lemon","label":"Citron","aliases":["citron","citrons","citron jaune"]},
-    {"id":"cream","label":"Crème fraîche","aliases":["crème fraîche","crème liquide","crème entière","crème fraîche épaisse"]},
-    {"id":"potato","label":"Pommes de terre","aliases":["pomme de terre","pommes de terre"]},
-    {"id":"apple","label":"Pommes","aliases":["pomme","pommes","pomme golden","pommes golden"]}
+    {
+      "id": "egg",
+      "label": "Œufs",
+      "aliases": [
+        "œuf",
+        "œufs",
+        "oeuf",
+        "oeufs",
+        "œufs bio",
+        "oeufs bio"
+      ]
+    },
+    {
+      "id": "milk",
+      "label": "Lait",
+      "aliases": [
+        "lait",
+        "lait entier",
+        "lait demi-écrémé",
+        "lait écrémé",
+        "lait demi-écrémé UHT",
+        "lait entier UHT",
+        "lait UHT",
+        "lait bio"
+      ]
+    },
+    {
+      "id": "flour",
+      "label": "Farine de blé",
+      "aliases": [
+        "farine",
+        "farine de blé",
+        "farine de blé T55",
+        "farine T55",
+        "farine T45"
+      ]
+    },
+    {
+      "id": "butter",
+      "label": "Beurre",
+      "aliases": [
+        "beurre",
+        "beurre doux",
+        "beurre demi-sel"
+      ]
+    },
+    {
+      "id": "oil",
+      "label": "Huile d’olive",
+      "aliases": [
+        "huile d'olive",
+        "huile d’olive",
+        "huile olive",
+        "huile d'olive vierge extra"
+      ]
+    },
+    {
+      "id": "cheese",
+      "label": "Fromage râpé",
+      "aliases": [
+        "fromage râpé",
+        "emmental râpé",
+        "gruyère râpé"
+      ]
+    },
+    {
+      "id": "bread",
+      "label": "Pain",
+      "aliases": [
+        "pain",
+        "baguette",
+        "pain de mie",
+        "pain complet",
+        "pain de campagne"
+      ]
+    },
+    {
+      "id": "sugar",
+      "label": "Sucre",
+      "aliases": [
+        "sucre",
+        "sucre en poudre",
+        "sucre blanc",
+        "sucre roux",
+        "cassonade"
+      ]
+    },
+    {
+      "id": "pasta",
+      "label": "Pâtes",
+      "aliases": [
+        "pâtes",
+        "pates",
+        "spaghetti",
+        "spaghettis",
+        "penne",
+        "coquillettes",
+        "fusilli"
+      ]
+    },
+    {
+      "id": "tomatoSauce",
+      "label": "Coulis de tomates",
+      "aliases": [
+        "coulis de tomates",
+        "coulis de tomate",
+        "purée de tomates",
+        "passata"
+      ]
+    },
+    {
+      "id": "tomato",
+      "label": "Tomates",
+      "aliases": [
+        "tomate",
+        "tomates",
+        "tomates cerises",
+        "tomate cerise"
+      ]
+    },
+    {
+      "id": "onion",
+      "label": "Oignon",
+      "aliases": [
+        "oignon",
+        "oignons",
+        "oignon jaune",
+        "oignons jaunes",
+        "oignon rouge"
+      ]
+    },
+    {
+      "id": "rice",
+      "label": "Riz",
+      "aliases": [
+        "riz",
+        "riz blanc",
+        "riz basmati",
+        "riz long",
+        "riz thaï"
+      ]
+    },
+    {
+      "id": "carrot",
+      "label": "Carottes",
+      "aliases": [
+        "carotte",
+        "carottes",
+        "carottes bio"
+      ]
+    },
+    {
+      "id": "courgette",
+      "label": "Courgettes",
+      "aliases": [
+        "courgette",
+        "courgettes"
+      ]
+    },
+    {
+      "id": "chickpea",
+      "label": "Pois chiches cuits",
+      "aliases": [
+        "pois chiches cuits",
+        "pois chiches en conserve",
+        "pois chiches en boîte"
+      ]
+    },
+    {
+      "id": "lemon",
+      "label": "Citron",
+      "aliases": [
+        "citron",
+        "citrons",
+        "citron jaune"
+      ]
+    },
+    {
+      "id": "cream",
+      "label": "Crème fraîche",
+      "aliases": [
+        "crème fraîche",
+        "crème liquide",
+        "crème entière",
+        "crème fraîche épaisse"
+      ]
+    },
+    {
+      "id": "potato",
+      "label": "Pommes de terre",
+      "aliases": [
+        "pomme de terre",
+        "pommes de terre"
+      ]
+    },
+    {
+      "id": "apple",
+      "label": "Pommes",
+      "aliases": [
+        "pomme",
+        "pommes",
+        "pomme golden",
+        "pommes golden"
+      ]
+    },
+    {
+      "id": "mushroom",
+      "label": "Champignons",
+      "aliases": [
+        "champignon",
+        "champignons",
+        "champignons de Paris"
+      ]
+    },
+    {
+      "id": "spinach",
+      "label": "Épinards",
+      "aliases": [
+        "épinards",
+        "épinards frais",
+        "épinards surgelés"
+      ]
+    },
+    {
+      "id": "tuna",
+      "label": "Thon en conserve",
+      "aliases": [
+        "thon en conserve",
+        "thon au naturel",
+        "thon en boîte"
+      ]
+    },
+    {
+      "id": "lentil",
+      "label": "Lentilles cuites",
+      "aliases": [
+        "lentilles cuites",
+        "lentilles en conserve"
+      ]
+    },
+    {
+      "id": "cucumber",
+      "label": "Concombre",
+      "aliases": [
+        "concombre",
+        "concombres"
+      ]
+    },
+    {
+      "id": "yogurt",
+      "label": "Yaourt nature",
+      "aliases": [
+        "yaourt nature",
+        "yaourts nature",
+        "yaourt nature non sucré"
+      ]
+    },
+    {
+      "id": "banana",
+      "label": "Banane",
+      "aliases": [
+        "banane",
+        "bananes"
+      ]
+    },
+    {
+      "id": "oat",
+      "label": "Flocons d’avoine",
+      "aliases": [
+        "flocons d'avoine",
+        "flocons d’avoine"
+      ]
+    },
+    {
+      "id": "chocolate",
+      "label": "Chocolat noir",
+      "aliases": [
+        "chocolat noir",
+        "chocolat noir pâtissier"
+      ]
+    },
+    {
+      "id": "semolina",
+      "label": "Semoule de couscous",
+      "aliases": [
+        "semoule de couscous",
+        "couscous moyen",
+        "semoule moyenne"
+      ]
+    },
+    {
+      "id": "feta",
+      "label": "Feta",
+      "aliases": [
+        "feta",
+        "féta"
+      ]
+    },
+    {
+      "id": "ham",
+      "label": "Jambon cuit",
+      "aliases": [
+        "jambon cuit",
+        "jambon blanc",
+        "jambon supérieur"
+      ]
+    },
+    {
+      "id": "puff",
+      "label": "Pâte feuilletée",
+      "aliases": [
+        "pâte feuilletée",
+        "pate feuilletee"
+      ]
+    },
+    {
+      "id": "peas",
+      "label": "Petits pois cuits",
+      "aliases": [
+        "petits pois cuits",
+        "petits pois en conserve"
+      ]
+    },
+    {
+      "id": "garlic",
+      "label": "Ail",
+      "aliases": [
+        "ail",
+        "gousse d'ail",
+        "gousses d'ail"
+      ]
+    }
   ],
   "recipes": [
-    {"id":"omelette","title":"Omelette au fromage","minutes":15,"servings":2,
-     "ingredients":[{"id":"egg","amount":"4"},{"id":"cheese","amount":"40 g"},{"id":"butter","amount":"10 g"}],
-     "steps":["Casser les œufs dans un bol et les battre à la fourchette. Ajouter le fromage râpé.","Faire fondre le beurre dans une poêle à feu moyen, puis verser les œufs.","Cuire en ramenant les bords vers le centre, jusqu’à ce que les œufs soient pris. Replier l’omelette et servir."]},
-    {"id":"crepes","title":"Crêpes maison","minutes":30,"servings":2,
-     "ingredients":[{"id":"flour","amount":"125 g"},{"id":"egg","amount":"2"},{"id":"milk","amount":"250 ml"},{"id":"butter","amount":"15 g"}],
-     "steps":["Verser la farine dans un saladier. Incorporer les œufs, puis le lait petit à petit en fouettant.","Faire fondre le beurre. En incorporer une partie à la pâte et garder le reste pour la poêle.","Chauffer une poêle légèrement beurrée. Verser une petite louche de pâte et l’étaler.","Cuire chaque crêpe des deux côtés jusqu’à légère coloration. Recommencer avec le reste de pâte."]},
-    {"id":"pain-perdu","title":"Pain perdu","minutes":20,"servings":2,
-     "ingredients":[{"id":"bread","amount":"4 tranches"},{"id":"milk","amount":"150 ml"},{"id":"egg","amount":"1"},{"id":"sugar","amount":"20 g"},{"id":"butter","amount":"15 g"}],
-     "steps":["Battre l’œuf avec le lait et le sucre dans une assiette creuse.","Tremper brièvement les tranches de pain dans ce mélange, sans les laisser se défaire.","Faire fondre le beurre dans une poêle. Cuire le pain à feu moyen sur les deux faces, jusqu’à ce qu’il soit doré et que le mélange aux œufs soit cuit."]},
-    {"id":"pates-tomate","title":"Pâtes à la tomate","minutes":25,"servings":2,
-     "ingredients":[{"id":"pasta","amount":"180 g"},{"id":"tomatoSauce","amount":"250 g"},{"id":"onion","amount":"1"},{"id":"oil","amount":"1 c. à soupe"}],
-     "steps":["Éplucher et émincer l’oignon. Le faire revenir dans l’huile à feu moyen.","Ajouter le coulis de tomates et laisser mijoter environ 15 minutes en remuant.","Cuire les pâtes dans une casserole d’eau selon les indications du paquet. Égoutter, mélanger à la sauce et servir."]},
-    {"id":"riz-legumes","title":"Riz aux légumes","minutes":30,"servings":2,
-     "ingredients":[{"id":"rice","amount":"150 g"},{"id":"carrot","amount":"2"},{"id":"courgette","amount":"1"},{"id":"onion","amount":"1"},{"id":"oil","amount":"1 c. à soupe"}],
-     "steps":["Rincer les légumes. Éplucher les carottes et l’oignon, puis couper tous les légumes en petits morceaux.","Cuire le riz dans l’eau selon les indications du paquet.","Faire revenir l’oignon dans l’huile. Ajouter les carottes avec un fond d’eau et cuire 8 minutes à couvert.","Ajouter la courgette et poursuivre la cuisson jusqu’à ce que les légumes soient tendres. Incorporer le riz égoutté."]},
-    {"id":"salade-pois-chiches","title":"Salade de pois chiches et tomates","minutes":15,"servings":2,
-     "ingredients":[{"id":"chickpea","amount":"250 g égouttés"},{"id":"tomato","amount":"2"},{"id":"lemon","amount":"½"},{"id":"oil","amount":"1 c. à soupe"}],
-     "steps":["Égoutter et rincer les pois chiches déjà cuits. Laver les tomates et les couper en dés.","Mélanger le jus du demi-citron avec l’huile d’olive.","Réunir les pois chiches et les tomates dans un saladier, ajouter la sauce et mélanger."]},
-    {"id":"gratin-courgettes","title":"Gratin de courgettes","minutes":40,"servings":2,
-     "ingredients":[{"id":"courgette","amount":"2"},{"id":"cream","amount":"150 ml"},{"id":"cheese","amount":"50 g"},{"id":"oil","amount":"1 c. à soupe"}],
-     "steps":["Préchauffer le four à 180 °C. Laver les courgettes et les couper en fines rondelles.","Faire revenir les rondelles dans l’huile pendant environ 8 minutes pour réduire leur eau.","Les déposer dans un plat à gratin, verser la crème puis répartir le fromage râpé.","Enfourner environ 25 minutes, jusqu’à ce que les courgettes soient tendres et le dessus doré."]},
-    {"id":"soupe-carottes","title":"Soupe de carottes","minutes":35,"servings":2,
-     "ingredients":[{"id":"carrot","amount":"4"},{"id":"potato","amount":"1"},{"id":"onion","amount":"1"},{"id":"oil","amount":"1 c. à soupe"}],
-     "steps":["Éplucher et rincer les légumes. Couper les carottes et la pomme de terre en petits morceaux, puis émincer l’oignon.","Faire revenir l’oignon dans l’huile dans une casserole. Ajouter les autres légumes et couvrir d’eau.","Laisser frémir environ 25 minutes, jusqu’à ce que les légumes soient tendres.","Mixer avec précaution. Ajouter un peu d’eau si nécessaire pour obtenir la texture souhaitée."]},
-    {"id":"tartines-tomate","title":"Tartines gratinées à la tomate","minutes":20,"servings":2,
-     "ingredients":[{"id":"bread","amount":"4 tranches"},{"id":"tomato","amount":"2"},{"id":"cheese","amount":"60 g"},{"id":"oil","amount":"1 c. à soupe"}],
-     "steps":["Préchauffer le four à 200 °C. Laver les tomates et les couper en fines tranches.","Déposer le pain sur une plaque. Répartir l’huile, les tomates et le fromage râpé.","Enfourner 10 à 12 minutes en surveillant, jusqu’à ce que le fromage soit fondu et le pain légèrement croustillant."]},
-    {"id":"pommes-poelees","title":"Pommes poêlées","minutes":15,"servings":2,
-     "ingredients":[{"id":"apple","amount":"2"},{"id":"butter","amount":"15 g"},{"id":"sugar","amount":"15 g"}],
-     "steps":["Laver et éplucher les pommes. Retirer le cœur et couper la chair en quartiers.","Faire fondre le beurre dans une poêle à feu moyen. Ajouter les pommes et cuire environ 8 minutes en les retournant.","Saupoudrer de sucre et poursuivre la cuisson 2 minutes, jusqu’à légère coloration."]}
+    {
+      "id": "omelette",
+      "title": "Omelette au fromage",
+      "minutes": 15,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "egg",
+          "quantity": 4.0,
+          "unit": ""
+        },
+        {
+          "id": "cheese",
+          "quantity": 40.0,
+          "unit": "g"
+        },
+        {
+          "id": "butter",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Casser les œufs dans un bol et les battre à la fourchette. Ajouter le fromage râpé.",
+        "Faire fondre le beurre dans une poêle à feu moyen, puis verser les œufs.",
+        "Cuire en ramenant les bords vers le centre, jusqu’à ce que les œufs soient pris. Replier l’omelette et servir."
+      ]
+    },
+    {
+      "id": "crepes",
+      "title": "Crêpes maison",
+      "minutes": 30,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "flour",
+          "quantity": 125.0,
+          "unit": "g"
+        },
+        {
+          "id": "egg",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "milk",
+          "quantity": 250.0,
+          "unit": "ml"
+        },
+        {
+          "id": "butter",
+          "quantity": 15.0,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Verser la farine dans un saladier. Incorporer les œufs, puis le lait petit à petit en fouettant.",
+        "Faire fondre le beurre. En incorporer une partie à la pâte et garder le reste pour la poêle.",
+        "Chauffer une poêle légèrement beurrée. Verser une petite louche de pâte et l’étaler.",
+        "Cuire chaque crêpe des deux côtés jusqu’à légère coloration. Recommencer avec le reste de pâte."
+      ]
+    },
+    {
+      "id": "pain-perdu",
+      "title": "Pain perdu",
+      "minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "bread",
+          "quantity": 4.0,
+          "unit": "tranches"
+        },
+        {
+          "id": "milk",
+          "quantity": 150.0,
+          "unit": "ml"
+        },
+        {
+          "id": "egg",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "sugar",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id": "butter",
+          "quantity": 15.0,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Battre l’œuf avec le lait et le sucre dans une assiette creuse.",
+        "Tremper brièvement les tranches de pain dans ce mélange, sans les laisser se défaire.",
+        "Faire fondre le beurre dans une poêle. Cuire le pain à feu moyen sur les deux faces, jusqu’à ce qu’il soit doré et que le mélange aux œufs soit cuit."
+      ]
+    },
+    {
+      "id": "pates-tomate",
+      "title": "Pâtes à la tomate",
+      "minutes": 25,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "pasta",
+          "quantity": 180.0,
+          "unit": "g"
+        },
+        {
+          "id": "tomatoSauce",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "id": "onion",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Éplucher et émincer l’oignon. Le faire revenir dans l’huile à feu moyen.",
+        "Ajouter le coulis de tomates et laisser mijoter environ 15 minutes en remuant.",
+        "Cuire les pâtes dans une casserole d’eau selon les indications du paquet. Égoutter, mélanger à la sauce et servir."
+      ]
+    },
+    {
+      "id": "riz-legumes",
+      "title": "Riz aux légumes",
+      "minutes": 30,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "rice",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id": "carrot",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "courgette",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "onion",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Rincer les légumes. Éplucher les carottes et l’oignon, puis couper tous les légumes en petits morceaux.",
+        "Cuire le riz dans l’eau selon les indications du paquet.",
+        "Faire revenir l’oignon dans l’huile. Ajouter les carottes avec un fond d’eau et cuire 8 minutes à couvert.",
+        "Ajouter la courgette et poursuivre la cuisson jusqu’à ce que les légumes soient tendres. Incorporer le riz égoutté."
+      ]
+    },
+    {
+      "id": "salade-pois-chiches",
+      "title": "Salade de pois chiches et tomates",
+      "minutes": 15,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "chickpea",
+          "quantity": 250.0,
+          "note": "égouttés",
+          "unit": "g"
+        },
+        {
+          "id": "tomato",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "lemon",
+          "quantity": 0.5,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Égoutter et rincer les pois chiches déjà cuits. Laver les tomates et les couper en dés.",
+        "Mélanger le jus de citron avec l’huile d’olive.",
+        "Réunir les pois chiches et les tomates dans un saladier, ajouter la sauce et mélanger."
+      ]
+    },
+    {
+      "id": "gratin-courgettes",
+      "title": "Gratin de courgettes",
+      "minutes": 40,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "courgette",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "cream",
+          "quantity": 150.0,
+          "unit": "ml"
+        },
+        {
+          "id": "cheese",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Préchauffer le four à 180 °C. Laver les courgettes et les couper en fines rondelles.",
+        "Faire revenir les rondelles dans l’huile pendant environ 8 minutes pour réduire leur eau.",
+        "Les déposer dans un plat à gratin, verser la crème puis répartir le fromage râpé.",
+        "Enfourner environ 25 minutes, jusqu’à ce que les courgettes soient tendres et le dessus doré."
+      ]
+    },
+    {
+      "id": "soupe-carottes",
+      "title": "Soupe de carottes",
+      "minutes": 35,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "carrot",
+          "quantity": 4.0,
+          "unit": ""
+        },
+        {
+          "id": "potato",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "onion",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Éplucher et rincer les légumes. Couper les carottes et la pomme de terre en petits morceaux, puis émincer l’oignon.",
+        "Faire revenir l’oignon dans l’huile dans une casserole. Ajouter les autres légumes et couvrir d’eau.",
+        "Laisser frémir environ 25 minutes, jusqu’à ce que les légumes soient tendres.",
+        "Mixer avec précaution. Ajouter un peu d’eau si nécessaire pour obtenir la texture souhaitée."
+      ]
+    },
+    {
+      "id": "tartines-tomate",
+      "title": "Tartines gratinées à la tomate",
+      "minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "bread",
+          "quantity": 4.0,
+          "unit": "tranches"
+        },
+        {
+          "id": "tomato",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "cheese",
+          "quantity": 60.0,
+          "unit": "g"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Préchauffer le four à 200 °C. Laver les tomates et les couper en fines tranches.",
+        "Déposer le pain sur une plaque. Répartir l’huile, les tomates et le fromage râpé.",
+        "Enfourner 10 à 12 minutes en surveillant, jusqu’à ce que le fromage soit fondu et le pain légèrement croustillant."
+      ]
+    },
+    {
+      "id": "pommes-poelees",
+      "title": "Pommes poêlées",
+      "minutes": 15,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "apple",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "butter",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id": "sugar",
+          "quantity": 15.0,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Laver et éplucher les pommes. Retirer le cœur et couper la chair en quartiers.",
+        "Faire fondre le beurre dans une poêle à feu moyen. Ajouter les pommes et cuire environ 8 minutes en les retournant.",
+        "Saupoudrer de sucre et poursuivre la cuisson 2 minutes, jusqu’à légère coloration."
+      ]
+    },
+    {
+      "id": "pates-champignons",
+      "title": "Pâtes crémeuses aux champignons",
+      "minutes": 25,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "pasta",
+          "quantity": 180.0,
+          "unit": "g"
+        },
+        {
+          "id": "mushroom",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "id": "cream",
+          "quantity": 100.0,
+          "unit": "ml"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Nettoyer et émincer les champignons, puis les faire revenir dans l’huile jusqu’à évaporation de leur eau.",
+        "Ajouter la crème et laisser frémir doucement. Cuire les pâtes selon le paquet et égoutter.",
+        "Mélanger les pâtes avec la sauce et servir."
+      ]
+    },
+    {
+      "id": "omelette-epinards",
+      "title": "Omelette aux épinards",
+      "minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "egg",
+          "quantity": 4.0,
+          "unit": ""
+        },
+        {
+          "id": "spinach",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id": "cheese",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Laver les épinards frais, ou décongeler et égoutter les épinards surgelés. Les faire revenir dans l’huile.",
+        "Battre les œufs et le fromage, puis verser sur les épinards.",
+        "Cuire à feu moyen jusqu’à ce que les œufs soient pris. Replier et servir."
+      ]
+    },
+    {
+      "id": "salade-riz-thon",
+      "title": "Salade de riz au thon",
+      "minutes": 30,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "rice",
+          "quantity": 140.0,
+          "unit": "g"
+        },
+        {
+          "id": "tuna",
+          "quantity": 140.0,
+          "unit": "g"
+        },
+        {
+          "id": "tomato",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "lemon",
+          "quantity": 0.5,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Cuire le riz selon le paquet, égoutter et laisser tiédir. Égoutter le thon.",
+        "Laver les tomates et les couper en dés. Mélanger au riz et au thon.",
+        "Ajouter le jus de citron et l’huile. Servir sans attendre ou réserver au réfrigérateur."
+      ]
+    },
+    {
+      "id": "salade-lentilles",
+      "title": "Salade de lentilles et carottes",
+      "minutes": 15,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "lentil",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id": "carrot",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "lemon",
+          "quantity": 0.5,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Rincer et égoutter les lentilles déjà cuites. Éplucher et râper les carottes.",
+        "Réunir les ingrédients dans un saladier.",
+        "Ajouter le jus de citron et l’huile puis mélanger."
+      ]
+    },
+    {
+      "id": "concombre-yaourt",
+      "title": "Concombre au yaourt",
+      "minutes": 15,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "cucumber",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "yogurt",
+          "quantity": 125.0,
+          "unit": "g"
+        },
+        {
+          "id": "lemon",
+          "quantity": 0.5,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Laver le concombre et le couper en fines rondelles.",
+        "Mélanger le yaourt et le jus de citron.",
+        "Ajouter le concombre, mélanger et servir frais."
+      ]
+    },
+    {
+      "id": "porridge-banane",
+      "title": "Porridge à la banane",
+      "minutes": 10,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "oat",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "id": "milk",
+          "quantity": 400.0,
+          "unit": "ml"
+        },
+        {
+          "id": "banana",
+          "quantity": 1.0,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Verser les flocons d’avoine et le lait dans une casserole.",
+        "Cuire à feu doux environ 5 minutes en remuant jusqu’à épaississement.",
+        "Répartir dans des bols et ajouter la banane en rondelles."
+      ]
+    },
+    {
+      "id": "pancakes-banane",
+      "title": "Pancakes à la banane",
+      "minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "banana",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "egg",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "flour",
+          "quantity": 60.0,
+          "unit": "g"
+        },
+        {
+          "id": "milk",
+          "quantity": 50.0,
+          "unit": "ml"
+        },
+        {
+          "id": "butter",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Écraser la banane. Incorporer les œufs, la farine puis le lait pour obtenir une pâte épaisse.",
+        "Chauffer une poêle légèrement beurrée à feu moyen.",
+        "Verser de petites portions de pâte. Retourner quand la surface commence à prendre et cuire l’autre face."
+      ]
+    },
+    {
+      "id": "compote-pommes",
+      "title": "Compote de pommes maison",
+      "minutes": 25,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "apple",
+          "quantity": 3.0,
+          "unit": ""
+        },
+        {
+          "id": "sugar",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Laver et éplucher les pommes, retirer le cœur et couper la chair en dés.",
+        "Cuire à couvert avec le sucre et un fond d’eau environ 20 minutes, en remuant.",
+        "Écraser à la fourchette ou mixer puis laisser tiédir."
+      ]
+    },
+    {
+      "id": "chocolat-chaud",
+      "title": "Chocolat chaud onctueux",
+      "minutes": 10,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "milk",
+          "quantity": 400.0,
+          "unit": "ml"
+        },
+        {
+          "id": "chocolate",
+          "quantity": 60.0,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Hacher le chocolat noir. Chauffer doucement le lait dans une casserole.",
+        "Ajouter le chocolat et remuer au fouet jusqu’à ce qu’il soit fondu.",
+        "Verser dans des tasses et laisser légèrement tiédir."
+      ]
+    },
+    {
+      "id": "couscous-legumes",
+      "title": "Semoule aux légumes",
+      "minutes": 25,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "semolina",
+          "quantity": 140.0,
+          "unit": "g"
+        },
+        {
+          "id": "courgette",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "carrot",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "chickpea",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Laver les légumes, éplucher les carottes puis couper le tout en petits morceaux.",
+        "Faire revenir les carottes dans l’huile avec un fond d’eau. Ajouter la courgette et cuire jusqu’à tendreté, puis réchauffer les pois chiches déjà cuits avec les légumes.",
+        "Préparer la semoule selon le paquet, égrainer puis servir avec les légumes."
+      ]
+    },
+    {
+      "id": "poelee-pommes-terre",
+      "title": "Poêlée de pommes de terre",
+      "minutes": 35,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "potato",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "id": "onion",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 2.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Éplucher et rincer les pommes de terre. Les couper en petits cubes et émincer l’oignon.",
+        "Chauffer l’huile et cuire les pommes de terre à couvert 15 minutes en remuant.",
+        "Ajouter l’oignon et poursuivre sans couvercle jusqu’à ce que le tout soit tendre et doré."
+      ]
+    },
+    {
+      "id": "oeufs-tomate",
+      "title": "Œufs à la tomate",
+      "minutes": 25,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "egg",
+          "quantity": 4.0,
+          "unit": ""
+        },
+        {
+          "id": "tomatoSauce",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id": "onion",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Émincer l’oignon et le faire revenir dans l’huile. Ajouter le coulis et laisser mijoter 10 minutes.",
+        "Former des creux dans la sauce et y casser les œufs.",
+        "Couvrir et cuire doucement jusqu’à ce que les blancs soient pris et les œufs cuits à votre convenance."
+      ]
+    },
+    {
+      "id": "salade-grecque",
+      "title": "Salade de tomates à la feta",
+      "minutes": 15,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "tomato",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "cucumber",
+          "quantity": 0.5,
+          "unit": ""
+        },
+        {
+          "id": "feta",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Laver les tomates et le concombre puis les couper en morceaux.",
+        "Déposer dans un saladier et émietter la feta par-dessus.",
+        "Ajouter l’huile et mélanger délicatement."
+      ]
+    },
+    {
+      "id": "croque-monsieur",
+      "title": "Croque-monsieur maison",
+      "minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "bread",
+          "quantity": 4.0,
+          "unit": "tranches"
+        },
+        {
+          "id": "ham",
+          "quantity": 2.0,
+          "unit": "tranches"
+        },
+        {
+          "id": "cheese",
+          "quantity": 60.0,
+          "unit": "g"
+        },
+        {
+          "id": "butter",
+          "quantity": 15.0,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Préchauffer le four à 190 °C et beurrer légèrement le pain.",
+        "Garnir la moitié des tranches de jambon et d’une partie du fromage, puis refermer avec le reste du pain.",
+        "Répartir le fromage restant dessus et cuire environ 12 minutes jusqu’à coloration."
+      ]
+    },
+    {
+      "id": "tarte-tomate",
+      "title": "Tarte fine à la tomate",
+      "minutes": 35,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "puff",
+          "quantity": 230.0,
+          "unit": "g"
+        },
+        {
+          "id": "tomato",
+          "quantity": 3.0,
+          "unit": ""
+        },
+        {
+          "id": "cheese",
+          "quantity": 60.0,
+          "unit": "g"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Préchauffer le four à 200 °C. Étaler la pâte sur une plaque et la piquer à la fourchette.",
+        "Laver et couper les tomates en fines rondelles, puis les éponger légèrement.",
+        "Répartir les tomates, le fromage et l’huile sur la pâte. Enfourner environ 25 minutes, jusqu’à cuisson de la pâte."
+      ]
+    },
+    {
+      "id": "riz-petits-pois",
+      "title": "Riz aux petits pois et œufs",
+      "minutes": 25,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "rice",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id": "peas",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id": "egg",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Cuire le riz selon le paquet et égoutter.",
+        "Battre les œufs et les cuire dans une poêle huilée en remuant pour les brouiller.",
+        "Ajouter le riz et les petits pois déjà cuits. Mélanger sur le feu jusqu’à ce que le tout soit bien chaud."
+      ]
+    },
+    {
+      "id": "veloute-courgettes",
+      "title": "Velouté de courgettes",
+      "minutes": 30,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "courgette",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "potato",
+          "quantity": 1.0,
+          "unit": ""
+        },
+        {
+          "id": "cream",
+          "quantity": 60.0,
+          "unit": "ml"
+        },
+        {
+          "id": "onion",
+          "quantity": 1.0,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Laver les courgettes, éplucher la pomme de terre et l’oignon puis couper les légumes.",
+        "Mettre dans une casserole, couvrir d’eau et laisser frémir environ 20 minutes jusqu’à tendreté.",
+        "Mixer avec précaution, incorporer la crème et réchauffer doucement."
+      ]
+    },
+    {
+      "id": "champignons-ail",
+      "title": "Champignons à l’ail sur toast",
+      "minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "mushroom",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id": "garlic",
+          "quantity": 1.0,
+          "unit": "gousse"
+        },
+        {
+          "id": "bread",
+          "quantity": 4.0,
+          "unit": "tranches"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Nettoyer et émincer les champignons. Éplucher et hacher l’ail.",
+        "Cuire les champignons dans l’huile jusqu’à évaporation de leur eau. Ajouter l’ail en fin de cuisson et remuer.",
+        "Faire griller le pain et répartir les champignons sur les tranches."
+      ]
+    },
+    {
+      "id": "pates-epinards",
+      "title": "Pâtes aux épinards et feta",
+      "minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "pasta",
+          "quantity": 180.0,
+          "unit": "g"
+        },
+        {
+          "id": "spinach",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id": "feta",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Cuire les pâtes selon le paquet et garder un peu d’eau de cuisson avant d’égoutter.",
+        "Laver les épinards frais, ou décongeler puis égoutter les surgelés. Les faire revenir dans l’huile.",
+        "Ajouter les pâtes, la feta émiettée et un peu d’eau de cuisson. Mélanger à feu doux."
+      ]
+    },
+    {
+      "id": "salade-semoule",
+      "title": "Salade de semoule au citron",
+      "minutes": 20,
+      "servings": 2,
+      "ingredients": [
+        {
+          "id": "semolina",
+          "quantity": 140.0,
+          "unit": "g"
+        },
+        {
+          "id": "tomato",
+          "quantity": 2.0,
+          "unit": ""
+        },
+        {
+          "id": "cucumber",
+          "quantity": 0.5,
+          "unit": ""
+        },
+        {
+          "id": "lemon",
+          "quantity": 0.5,
+          "unit": ""
+        },
+        {
+          "id": "oil",
+          "quantity": 1.0,
+          "unit": "c. à soupe"
+        }
+      ],
+      "steps": [
+        "Préparer la semoule selon le paquet, égrainer et laisser tiédir.",
+        "Laver et couper les tomates et le concombre en petits dés.",
+        "Réunir avec la semoule, le jus de citron et l’huile. Mélanger et servir frais."
+      ]
+    }
   ]
 }

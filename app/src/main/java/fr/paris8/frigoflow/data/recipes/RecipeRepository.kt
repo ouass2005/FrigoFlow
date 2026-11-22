@@ -27,7 +27,11 @@ class LocalRecipeRepository(context: Context) : RecipeRepository {
             Recipe(item.getString("id"), item.getString("title"), item.getInt("minutes"), item.getInt("servings"),
                 (0 until needed.length()).map {
                     val entry = needed.getJSONObject(it)
-                    ingredients.getValue(entry.getString("id")).copy(amount = entry.getString("amount"))
+                    val quantity = entry.getDouble("quantity")
+                    val unit = entry.getString("unit")
+                    val note = entry.optString("note", "")
+                    require(quantity.isFinite() && quantity > 0)
+                    ingredients.getValue(entry.getString("id")).copy(amount = formatRecipeAmount(quantity, unit, note), quantity = quantity, unit = unit, note = note)
                 }, (0 until steps.length()).map { steps.getString(it) })
                 .also { recipe ->
                     require(recipe.id.isNotBlank() && recipe.title.isNotBlank() && recipe.minutes > 0 && recipe.servings > 0)

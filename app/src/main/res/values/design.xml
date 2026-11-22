@@ -1,0 +1,39 @@
+<resources>
+    <string name="brand_eyebrow">VOTRE CUISINE AU QUOTIDIEN</string>
+    <string name="home_headline">Moins d’oublis.\nPlus d’idées.</string>
+    <string name="home_subtitle">Le bon réflexe, du frigo à l’assiette.</string>
+    <string name="home_recipes_subtitle">Des idées avec ce que vous avez.</string>
+    <string name="stat_products">Produits</string>
+    <string name="stat_soon">Dates proches</string>
+    <string name="stat_overdue">Dates dépassées</string>
+    <string name="inventory_search">Rechercher un produit</string>
+    <string name="filter_all">Tout</string>
+    <string name="filter_urgent">À utiliser vite</string>
+    <string name="filter_expired">Date dépassée</string>
+    <string name="inventory_no_results">Aucun produit pour cette recherche ou ce filtre.</string>
+    <string name="recipe_eyebrow">LA CUISINE DU QUOTIDIEN</string>
+    <string name="recipe_headline">Du frigo\nà l’assiette.</string>
+    <string name="recipe_collection_count">%d recettes à découvrir, même hors ligne.</string>
+    <string name="recipe_search">Une recette, un ingrédient…</string>
+    <string name="recipe_quick">30 min ou moins</string>
+    <string name="recipe_with_fridge">Avec mon frigo</string>
+    <string name="recipe_no_results">Aucune recette ne correspond. Essayez un autre mot ou retirez un filtre.</string>
+    <string name="recipe_minutes">%d min · durée indicative</string>
+    <string name="recipe_servings_title">À table, vous êtes combien ?</string>
+    <string name="recipe_remove_person">Retirer une personne</string>
+    <string name="recipe_add_person">Ajouter une personne</string>
+    <string name="recipe_scaling_hint">Les quantités suivent les portions. Ajustez aussi chaque ingrédient avec le crayon. Les durées de cuisson restent indicatives.</string>
+    <string name="recipe_reset_amounts">Réinitialiser</string>
+    <string name="recipe_edit_amount">Ajuster la quantité : %s</string>
+    <string name="recipe_quantity_label">Quantité</string>
+    <string name="recipe_amount_help">Une valeur entre 0,01 et 100 000. Exemple : 1,5.</string>
+    <string name="recipe_apply">Appliquer</string>
+    <plurals name="recipe_people">
+        <item quantity="one">%d personne</item>
+        <item quantity="other">%d personnes</item>
+    </plurals>
+    <string name="scan_intro_title">Un scan, un produit.</string>
+    <string name="scan_intro_body">Retrouvez les informations de l’emballage, puis confirmez sa date dans votre frigo.</string>
+    <string name="reminder_intro_title">Un petit rappel,\nun oubli en moins.</string>
+    <string name="reminder_intro_body">Choisissez quand être prévenu, à votre rythme.</string>
+</resources>

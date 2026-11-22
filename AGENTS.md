@@ -39,3 +39,10 @@
 - Correspondances par noms et synonymes explicites, pas par categorie ou sous-chaine ; eviter les faux positifs (lait/chocolat au lait, pommes/pommes de terre).
 - Exclure les dates passees et compter chaque ingredient une seule fois. Ne pas assimiler une quantite d'inventaire a des grammes/ml.
 - Consulter une recette ne modifie pas l'inventaire. Les tests utilisent des produits fictifs hors de la base utilisateur.
+
+## Identite et portions
+
+- Palette FrigoFlow fixe vert foret/creme/abricot, avec variante sombre ; ne pas laisser les couleurs dynamiques Android remplacer cette identite.
+- Garder les sources du logo vectoriel et l'icone Android coherentes. Les illustrations sont decoratives, pas des photos de plats.
+- Quantites des recettes numeriques avec unites distinctes. Ne pas arrondir les ingredients comptes a l'entier ; ne pas multiplier les temps de cuisson par le nombre de personnes.
+- Portions 1 a 12 ; ajustements manuels sauvegardes dans l'etat de la fiche, sans modification de l'inventaire. Refuser les valeurs invalides et tester la restauration d'etat.

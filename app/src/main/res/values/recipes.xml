@@ -4,13 +4,13 @@
     <string name="recipes_intro">Des recettes simples, intégrées à FrigoFlow et disponibles hors ligne.</string>
     <string name="recipes_empty_fridge">Votre frigo est vide. Explorez les recettes, puis ajoutez vos produits pour trouver des idées adaptées.</string>
     <string name="recipes_no_match">Aucun ingrédient reconnu pour le moment. Vous pouvez quand même explorer toutes les recettes.</string>
-    <string name="recipes_ranking">En tête : les recettes qui utilisent vos ingrédients à date proche, puis celles qui ont le plus d’ingrédients reconnus.</string>
+    <string name="recipes_ranking">En tête : les dates proches, puis la proportion d’ingrédients reconnus.</string>
     <string name="recipes_error">Impossible de charger les recettes. Réessayez.</string>
-    <string name="recipe_available_count">%1$d / %2$d ingrédients reconnus dans le frigo</string>
+    <string name="recipe_available_count">Avec votre frigo : %1$d / %2$d</string>
     <string name="recipe_all_present">Tous les ingrédients sont reconnus. Vérifiez les quantités.</string>
     <string name="recipe_missing_preview">À prévoir : %1$s</string>
     <string name="recipe_not_found">Cette recette est introuvable. Revenez à la liste.</string>
-    <string name="recipe_quantities_note">Les quantités ci-dessous sont celles de la recette. La quantité de votre inventaire compte les produits, pas les grammes ou les millilitres : vérifiez ce qu’il vous reste.</string>
+    <string name="recipe_quantities_note">Vérifiez les quantités restantes : l’inventaire compte les produits, pas les grammes ou les millilitres. Pour une fraction d’œuf, battez-le puis prélevez la part nécessaire. Ajuster les quantités ne modifie pas les produits du frigo.</string>
     <string name="recipe_ingredients">Ingrédients</string>
     <string name="recipe_ingredient_amount">%1$s · %2$s</string>
     <string name="recipe_present">Reconnu : %1$s</string>

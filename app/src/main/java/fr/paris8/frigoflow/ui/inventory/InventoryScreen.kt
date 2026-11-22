@@ -1,5 +1,10 @@
 package fr.paris8.frigoflow.ui.inventory
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import android.app.DatePickerDialog
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Notifications
@@ -64,57 +69,98 @@ fun InventoryScreen(
     onRecipes: (() -> Unit)? = null,
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf("all") }
     LaunchedEffect(prefillName) { if (prefillName != null) adding = true }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
+    val ready = state as? InventoryState.Ready
+    val urgent = ready?.foods?.count { daysUntilExpiry(it.expiry, ready.today) in 0L..2L } ?: 0
+    val overdue = ready?.foods?.count { it.expiry.isBefore(ready.today) } ?: 0
+    val shown = ready?.foods.orEmpty().filter { food ->
+        val normalized = fr.paris8.frigoflow.data.recipes.ingredientName(query)
+        (normalized.isBlank() || fr.paris8.frigoflow.data.recipes.ingredientName(food.name + " " + food.category).contains(normalized)) &&
+            when (filter) {
+                "urgent" -> daysUntilExpiry(food.expiry, ready!!.today) in 0L..2L
+                "expired" -> food.expiry.isBefore(ready!!.today)
+                else -> true
+            }
+    }
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }, actions = {
+        topBar = { TopAppBar(title = { fr.paris8.frigoflow.ui.theme.BrandWordmark() }, actions = {
             if (onScan != null) TextButton(onClick = onScan) { Text(stringResource(R.string.scan_product)) }
             if (onReminders != null) IconButton(onClick = onReminders) { Icon(Icons.Default.Notifications, stringResource(R.string.reminders)) }
         }) },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(onClick = { adding = true }) {
-                Text(stringResource(R.string.add_food))
-            }
-        },
+        floatingActionButton = { ExtendedFloatingActionButton(onClick = { adding = true }, containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary) {
+            Icon(Icons.Default.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.add_food))
+        } },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 20.dp)) {
-            Text(stringResource(R.string.my_fridge), style = MaterialTheme.typography.headlineMedium)
-            if (onRecipes != null) FilledTonalButton(onClick = onRecipes, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.recipes_title))
+        LazyColumn(Modifier.fillMaxSize().padding(padding).testTag("inventory_list"),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = fr.paris8.frigoflow.ui.theme.Forest), shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(stringResource(R.string.brand_eyebrow), color = fr.paris8.frigoflow.ui.theme.Apricot, style = MaterialTheme.typography.labelSmall)
+                            Text(stringResource(R.string.home_headline), color = fr.paris8.frigoflow.ui.theme.Cream, style = MaterialTheme.typography.headlineMedium)
+                            Text(stringResource(R.string.home_subtitle), color = Color(0xFFCFDBCD), style = MaterialTheme.typography.bodySmall)
+                        }
+                        fr.paris8.frigoflow.ui.theme.PlateArt(Modifier.size(92.dp), 2)
+                    }
+                }
             }
-            Spacer(Modifier.height(8.dp))
-            if (state is InventoryState.Loading) {
-                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            } else if (state is InventoryState.ReadError) {
-                Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center) {
-                    Text(stringResource(R.string.read_error))
-                    TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+            if (ready != null) item {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InventoryStat(ready.foods.size, R.string.stat_products, Modifier.weight(1f))
+                    InventoryStat(urgent, R.string.stat_soon, Modifier.weight(1f))
+                    InventoryStat(overdue, R.string.stat_overdue, Modifier.weight(1f))
                 }
-            } else if (state is InventoryState.Ready && state.foods.isEmpty()) {
-                Column(
-                    Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.titleLarge)
-                    Spacer(Modifier.height(12.dp))
-                    Text(stringResource(R.string.empty_body))
-                    Spacer(Modifier.height(24.dp))
-                    FilledTonalButton(onClick = { adding = true }) { Text(stringResource(R.string.add_food)) }
+            }
+            if (onRecipes != null) item {
+                Card(onClick = onRecipes, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.recipes_title), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.home_recipes_subtitle), style = MaterialTheme.typography.bodySmall)
+                        }
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, null)
+                    }
                 }
-            } else if (state is InventoryState.Ready) {
-                LazyColumn(
-                    modifier = Modifier.testTag("inventory_list"),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
-                ) {
-                    items(state.foods, key = { it.id }) { food ->
-                        OutlinedCard(onClick = { editingId = food.id }, modifier = Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(16.dp)) {
-                                Text(food.name, style = MaterialTheme.typography.titleMedium)
-                                PriorityLabel(food.expiry, state.today)
-                                Text(stringResource(R.string.food_summary, food.category, food.quantity))
-                                Text(stringResource(R.string.expiry_summary, food.expiry.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))))
+            }
+            item { Text(stringResource(R.string.my_fridge), style = MaterialTheme.typography.headlineSmall) }
+            if (ready != null && ready.foods.isNotEmpty()) {
+                item { OutlinedTextField(query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+                    label = { Text(stringResource(R.string.inventory_search)) }, leadingIcon = { Icon(Icons.Default.Search, null) }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp)) }
+                item {
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("all" to R.string.filter_all, "urgent" to R.string.filter_urgent, "expired" to R.string.filter_expired).forEach { (id, label) ->
+                            FilterChip(selected = filter == id, onClick = { filter = id }, label = { Text(stringResource(label)) })
+                        }
+                    }
+                }
+            }
+            when (state) {
+                InventoryState.Loading -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+                InventoryState.ReadError -> item { Text(stringResource(R.string.read_error)); TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) } }
+                is InventoryState.Ready -> {
+                    if (state.foods.isEmpty()) item {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.titleLarge)
+                            Text(stringResource(R.string.empty_body))
+                            FilledTonalButton(onClick = { adding = true }) { Text(stringResource(R.string.add_food)) }
+                        }
+                    } else if (shown.isEmpty()) item { Text(stringResource(R.string.inventory_no_results)) }
+                    items(shown, key = { it.id }) { food ->
+                        Card(onClick = { editingId = food.id }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest), modifier = Modifier.fillMaxWidth()) {
+                            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+                                    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(R.drawable.frigoflow_mark), null, Modifier.padding(7.dp).size(37.dp))
+                                }
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    Text(food.name, style = MaterialTheme.typography.titleMedium)
+                                    PriorityLabel(food.expiry, state.today)
+                                    Text(stringResource(R.string.food_summary, food.category, food.quantity), style = MaterialTheme.typography.bodySmall)
+                                    Text(stringResource(R.string.expiry_summary, food.expiry.format(DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.FRANCE))), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
                             }
                         }
                     }
@@ -123,15 +169,18 @@ fun InventoryScreen(
         }
     }
     if (adding) FoodDialog(onDismiss = { adding = false; onPrefillConsumed() }, onSave = onAdd, prefillName = prefillName, prefillCategory = prefillCategory)
-    val selected = (state as? InventoryState.Ready)?.foods?.find { it.id == editingId }
-    if (selected != null) {
-        key(selected.id) {
-            FoodDialog(
-                initialFood = selected,
-                onDismiss = { editingId = null },
-                onSave = { name, category, quantity, expiry -> onUpdate(selected.id, name, category, quantity, expiry) },
-                onDelete = { onDelete(selected.id) },
-            )
+    val selected = ready?.foods?.find { it.id == editingId }
+    if (selected != null) key(selected.id) {
+        FoodDialog(initialFood = selected, onDismiss = { editingId = null }, onSave = { name, category, quantity, expiry -> onUpdate(selected.id, name, category, quantity, expiry) }, onDelete = { onDelete(selected.id) })
+    }
+}
+
+@Composable
+private fun InventoryStat(count: Int, label: Int, modifier: Modifier) {
+    Surface(modifier, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceContainerLowest) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(count.toString(), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+            Text(stringResource(label), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -259,4 +308,3 @@ private fun FoodDialog(
         dismissButton = { TextButton(enabled = !saving, onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
-

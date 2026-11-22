@@ -10,7 +10,7 @@ Modification au clic sur un produit ; suppression avec confirmation. Les operati
 Priorites affichees : date depassee, urgent (J0 a J+2), bientot (J+3 a J+5), plus tard (J+6 et plus), avec un repere relatif.
 Scan CameraX/ML Kit, recherche Open Food Facts, cache local et pre-remplissage du formulaire. Navigation 3 separe inventaire et scan ; saisie manuelle en secours.
 Liste de 15 categories en francais, suggestion apres scan quand les tags sont reconnus, correction manuelle et conservation des anciens libelles.
-Rappels facultatifs avec permission contextuelle et notification native verifiee. Dix recettes locales avec ingredients reconnus/manquants, quantites, etapes et classement par date proche et proportion d'ingredients disponibles.
+Rappels facultatifs avec permission contextuelle et notification native verifiee. Trente recettes locales avec ingredients reconnus/manquants, quantites, etapes et classement par date proche et proportion d'ingredients disponibles.
 Les bilans de validation par fonctionnalite sont decrits ci-dessous et dans AI_LOG.md. Camera virtuelle et recherche API reelle verifiees.
 L'utilisateur a valide l'ajout, la rotation et les champs invalides avant le passage a Room.
 L'arret force et la relance de l'inventaire ont ete verifies via adb. Le lait de l'utilisateur est conserve lors des mises a jour.
@@ -96,8 +96,18 @@ Validation du 22 novembre : assembleDebug, assembleDebugAndroidTest, testDebugUn
 
 ## Idees de repas
 
-Depuis l'inventaire, ouvrir Idees de repas puis choisir une carte. Dix recettes en francais sont integrees et disponibles hors ligne. La fiche donne les ingredients, quantites pour deux personnes et etapes ; la liste indique les ingredients reconnus et ceux a prevoir.
+Depuis l'inventaire, ouvrir Idees de repas puis choisir une carte. Trente recettes en francais sont integrees et disponibles hors ligne. La fiche donne les ingredients, quantites pour deux personnes et etapes ; la liste indique les ingredients reconnus et ceux a prevoir.
 
 Les recettes utilisant des produits a date proche passent en tete, puis celles ayant la plus grande proportion d'ingredients reconnus. Dates passees exclues. La reconnaissance repose sur des noms et synonymes explicites ; un nom commercial inconnu peut ne pas correspondre. Une quantite d'inventaire ne garantit pas la quantite necessaire en grammes ou ml. Consulter une recette ne modifie aucun produit. Regles detaillees : docs/recettes.md.
 
 Validation apres cet ajout : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (30 tests) et lintDebug reussis ; suite instrumentee complete via adb : OK (20 tests). Lint : aucune erreur, 24 avertissements. Liste et fiche verifiees sur l'emulateur avec le lait existant, sans modification des produits utilisateur.
+
+## Identite visuelle et recettes adaptables
+
+Palette vert foret, creme et abricot choisie par l'utilisateur, theme sombre assorti, logo original frigo/feuille et icone Android. Sources et exports dans store/logo.svg et store/icon.png (512 x 512). Guide : docs/design.md.
+
+L'accueil propose des compteurs reels, une recherche nom/categorie et des filtres de dates. Les 30 recettes se recherchent par titre ou ingredient et se filtrent par duree (30 minutes ou moins) ou ingredients reconnus.
+
+Dans une fiche, les boutons moins/plus choisissent 1 a 12 personnes et recalculent les quantites. Le crayon ajuste un ingredient ; les ajustements suivent ensuite les portions. Reinitialiser retrouve les valeurs de la recette pour les portions choisies. L'etat est conserve lors des recreations d'ecran. Les temps de cuisson restent indicatifs ; les quantites d'inventaire restent des unites de produits et ne garantissent pas la masse ou le volume disponible.
+
+Validation de la refonte : assemblages principal et tests, 34 tests unitaires et lint reussis (0 erreur, 30 avertissements). Les 22 cas instrumentes ont ete valides apres reexecution des groupes corriges ; details des deux attentes de test corrigees dans AI_LOG.md. Captures reelles : store/screenshots/accueil.png, recettes.png, recette-portions.png et accueil-sombre.png. Le lait utilisateur est conserve.

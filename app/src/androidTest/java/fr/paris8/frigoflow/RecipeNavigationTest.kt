@@ -31,11 +31,12 @@ class RecipeNavigationTest {
 
     @Test fun bundledCatalogueHasValidUniqueIngredientsAndSteps() = runBlocking {
         val recipes = LocalRecipeRepository(context).load()
-        assertEquals(10, recipes.size)
+        assertEquals(30, recipes.size)
         recipes.forEach { recipe ->
             assertTrue(recipe.steps.all { it.isNotBlank() })
             recipe.ingredients.forEach { ingredient ->
                 assertTrue(ingredient.amount.isNotBlank())
+                assertTrue(requireNotNull(ingredient.quantity) > 0)
                 assertTrue(ingredient.aliases.isNotEmpty())
                 assertTrue(ingredient.aliases.all { it.isNotBlank() })
             }
@@ -50,7 +51,8 @@ class RecipeNavigationTest {
         val milk = Food(name = "lait", category = "Produits laitiers", quantity = 1, expiry = LocalDate.now().plusDays(1))
         foods.foods.value = listOf(milk)
         start(foods)
-        compose.waitUntil(15_000) { compose.onAllNodesWithTag("recipe_crepes").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("30 recettes à découvrir, même hors ligne.").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("recipe_crepes"))
         compose.onNodeWithTag("recipe_crepes").performClick()
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Crêpes maison").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Crêpes maison").assertIsDisplayed()
@@ -63,6 +65,7 @@ class RecipeNavigationTest {
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Préparation"))
         compose.onNodeWithText("Préparation").assertIsDisplayed()
         compose.onNodeWithContentDescription("Retour").performClick()
+        compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Votre frigo est vide. Explorez les recettes, puis ajoutez vos produits pour trouver des idées adaptées."))
         compose.onNodeWithText("Votre frigo est vide. Explorez les recettes, puis ajoutez vos produits pour trouver des idées adaptées.").assertIsDisplayed()
         compose.onNodeWithContentDescription("Retour").performClick()
         compose.onNodeWithText("Votre frigo est vide").assertIsDisplayed()
@@ -80,7 +83,8 @@ class RecipeNavigationTest {
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Impossible de charger les recettes. Réessayez.").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Impossible de charger les recettes. Réessayez.").assertIsDisplayed()
         compose.onNodeWithText("Réessayer").performClick()
-        compose.waitUntil(15_000) { compose.onAllNodesWithTag("recipe_crepes").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("30 recettes à découvrir, même hors ligne.").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("recipe_crepes"))
         compose.onNodeWithTag("recipe_crepes").assertExists()
     }
 }

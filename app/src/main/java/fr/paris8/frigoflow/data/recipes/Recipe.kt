@@ -4,8 +4,9 @@ import fr.paris8.frigoflow.data.Food
 import java.text.Normalizer
 import java.time.LocalDate
 import java.util.Locale
+import java.text.NumberFormat
 
-data class RecipeIngredient(val id: String, val label: String, val amount: String, val aliases: List<String>)
+data class RecipeIngredient(val id: String, val label: String, val amount: String, val aliases: List<String>, val quantity: Double? = null, val unit: String = "", val note: String = "")
 data class Recipe(val id: String, val title: String, val minutes: Int, val servings: Int, val ingredients: List<RecipeIngredient>, val steps: List<String>)
 data class IngredientMatch(val ingredient: RecipeIngredient, val foods: List<Food>) {
     val available get() = foods.isNotEmpty()
@@ -14,6 +15,30 @@ data class RecipeSuggestion(val recipe: Recipe, val matches: List<IngredientMatc
     val availableCount get() = matches.count { it.available }
     val missingCount get() = matches.size - availableCount
 }
+
+fun scaledQuantity(ingredient: RecipeIngredient, baseServings: Int, servings: Int): Double {
+    require(baseServings > 0 && servings in 1..12)
+    val quantity = requireNotNull(ingredient.quantity)
+    require(quantity.isFinite() && quantity > 0)
+    return quantity * servings / baseServings
+}
+
+fun formatRecipeAmount(quantity: Double, unit: String, note: String = ""): String {
+    require(quantity.isFinite() && quantity > 0)
+    val number = NumberFormat.getNumberInstance(Locale.FRANCE).apply { maximumFractionDigits = 4; isGroupingUsed = false }.format(quantity)
+    val label = when {
+        unit == "tranches" && quantity == 1.0 -> "tranche"
+        unit == "gousse" && quantity != 1.0 -> "gousses"
+        else -> unit
+    }
+    return listOf(number, label, note).filter { it.isNotBlank() }.joinToString(" ")
+}
+
+fun parseRecipeQuantity(input: String): Double? = input.trim().replace(',', '.').toDoubleOrNull()
+    ?.takeIf { it.isFinite() && it in 0.01..100_000.0 }
+
+fun recipeAmount(ingredient: RecipeIngredient, baseServings: Int, servings: Int): String =
+    if (ingredient.quantity == null) ingredient.amount else formatRecipeAmount(scaledQuantity(ingredient, baseServings, servings), ingredient.unit, ingredient.note)
 
 // Conservative name matching: categories alone never identify an ingredient.
 fun ingredientName(name: String): String = Normalizer.normalize(name.lowercase(Locale.ROOT).replace("œ", "oe"), Normalizer.Form.NFD)

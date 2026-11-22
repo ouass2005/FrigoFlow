@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.*
 import org.junit.Test
@@ -64,8 +64,7 @@ class ReminderWorkerTest {
 
     @Test fun databaseTimeoutIsRetried() = runBlocking {
         val delayed = flow<List<Food>> {
-            withTimeout(1) { delay(100) }
-            emit(emptyList())
+            withTimeout(1) { awaitCancellation() }
         }
         val engine = ReminderEngine(Store(), foods(delayed), Notifier())
         assertEquals(ListenableWorker.Result.retry(), worker(engine).doWork())

@@ -59,6 +59,8 @@ fun ScanRoute(vm: ScanViewModel, onBack: () -> Unit, onUseName: (String, String?
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
     }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(stringResource(R.string.scan_intro_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.scan_intro_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (cameraEnabled && granted && !state.loading && state.result == null && !cameraError) {
                 BarcodeCamera(Modifier.fillMaxWidth().aspectRatio(4f / 3f), onBarcode = {
                     cameraEnabled = false
