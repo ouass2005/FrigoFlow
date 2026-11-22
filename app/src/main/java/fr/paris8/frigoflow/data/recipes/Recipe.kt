@@ -7,9 +7,9 @@ import java.util.Locale
 import java.text.NumberFormat
 
 data class RecipeIngredient(val id: String, val label: String, val amount: String, val aliases: List<String>, val quantity: Double? = null, val unit: String = "", val note: String = "")
-data class Recipe(val id: String, val title: String, val minutes: Int, val servings: Int, val ingredients: List<RecipeIngredient>, val steps: List<String>)
+data class Recipe(val id: String, val title: String, val minutes: Int, val servings: Int, val ingredients: List<RecipeIngredient>, val steps: List<String>, val vegetarian: Boolean = false)
 data class IngredientMatch(val ingredient: RecipeIngredient, val foods: List<Food>) {
-    val available get() = foods.isNotEmpty()
+    val available get() = foods.any { it.stockAmount == null || it.stockAmount > 0.0 }
 }
 data class RecipeSuggestion(val recipe: Recipe, val matches: List<IngredientMatch>, val urgentCount: Int) {
     val availableCount get() = matches.count { it.available }
@@ -49,13 +49,16 @@ fun matchesIngredient(name: String, ingredient: RecipeIngredient): Boolean {
     return ingredient.aliases.any { ingredientName(it) == normalized }
 }
 
+fun matchesIngredient(food: Food, ingredient: RecipeIngredient): Boolean =
+    food.ingredientId?.let { it == ingredient.id } ?: matchesIngredient(food.name, ingredient)
+
 fun suggestRecipes(recipes: List<Recipe>, foods: List<Food>, today: LocalDate): List<RecipeSuggestion> {
     val eligible = foods.filter { !it.expiry.isBefore(today) && it.quantity > 0 }
     return recipes.map { recipe ->
         val matches = recipe.ingredients.map { ingredient ->
-            IngredientMatch(ingredient, eligible.filter { matchesIngredient(it.name, ingredient) }.sortedBy { it.expiry })
+            IngredientMatch(ingredient, eligible.filter { matchesIngredient(it, ingredient) }.sortedBy { it.expiry })
         }
-        val urgent = matches.count { match -> match.foods.any { !it.expiry.isAfter(today.plusDays(2)) } }
+        val urgent = matches.count { match -> match.foods.any { (it.stockAmount == null || it.stockAmount > 0.0) && !it.expiry.isAfter(today.plusDays(2)) } }
         RecipeSuggestion(recipe, matches, urgent)
     }.sortedWith(compareByDescending<RecipeSuggestion> { it.urgentCount }
         .thenByDescending { it.availableCount.toDouble() / it.matches.size.coerceAtLeast(1) }

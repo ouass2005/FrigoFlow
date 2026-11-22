@@ -10,6 +10,9 @@ data class Food(
     val category: String,
     val quantity: Int,
     val expiry: LocalDate,
+    val ingredientId: String? = null,
+    val stockAmount: Double? = null,
+    val stockUnit: String? = null,
 )
 
 interface FoodRepository {

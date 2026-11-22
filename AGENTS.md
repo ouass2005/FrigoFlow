@@ -46,3 +46,12 @@
 - Garder les sources du logo vectoriel et l'icone Android coherentes. Les illustrations sont decoratives, pas des photos de plats.
 - Quantites des recettes numeriques avec unites distinctes. Ne pas arrondir les ingredients comptes a l'entier ; ne pas multiplier les temps de cuisson par le nombre de personnes.
 - Portions 1 a 12 ; ajustements manuels sauvegardes dans l'etat de la fiche, sans modification de l'inventaire. Refuser les valeurs invalides et tester la restauration d'etat.
+
+## Stocks et courses
+
+- Conserver le nombre d'emballages et les mesures restantes comme deux informations distinctes. Une ancienne ligne ne devient jamais une masse ou un volume estime.
+- Toute evolution Room conserve un schema exporte et un test de migration sur fichier ancien. Ne pas effacer la base utilisateur pour installer ou tester.
+- Les associations explicites priment sur les noms ; aucune conversion de densite g/ml/cuilleres. Les stocks inconnus ne doivent pas donner une fausse garantie de suffisance.
+- Agreger les besoins de plusieurs recettes avant soustraction du stock. Remplacer un projet de meme recette, ne pas le doubler. Les coches ne modifient pas le frigo.
+- Favoris et courses : AtomicFile, acces IO et mutex ; une lecture corrompue doit signaler une erreur et preserver le fichier.
+- Les etiquettes vegetariennes sont explicites et verifiees selon les ingredients du catalogue ; ne pas les deviner d'apres le titre.

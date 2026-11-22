@@ -8,17 +8,17 @@ import kotlinx.coroutines.flow.map
 class RoomFoodRepository(private val dao: FoodDao, private val onChanged: () -> Unit = {}) : FoodRepository {
     override val foods = dao.observeAll().map { rows ->
         rows.map { row ->
-            Food(row.id, row.name, row.category, row.quantity, LocalDate.ofEpochDay(row.expiryEpochDay))
+            Food(row.id, row.name, row.category, row.quantity, LocalDate.ofEpochDay(row.expiryEpochDay), row.ingredientId, row.stockAmount, row.stockUnit)
         }
     }
 
     override suspend fun add(food: Food) {
-        dao.insert(FoodEntity(food.id, food.name, food.category, food.quantity, food.expiry.toEpochDay()))
+        dao.insert(food.entity())
         onChanged()
     }
 
     override suspend fun update(food: Food): Boolean {
-        val changed = dao.update(FoodEntity(food.id, food.name, food.category, food.quantity, food.expiry.toEpochDay())) == 1
+        val changed = dao.update(food.entity()) == 1
         if (changed) onChanged()
         return changed
     }
@@ -29,3 +29,5 @@ class RoomFoodRepository(private val dao: FoodDao, private val onChanged: () -> 
         return changed
     }
 }
+
+private fun Food.entity() = FoodEntity(id, name, category, quantity, expiry.toEpochDay(), ingredientId, stockAmount, stockUnit)

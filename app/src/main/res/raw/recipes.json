@@ -360,7 +360,8 @@
         "Casser les œufs dans un bol et les battre à la fourchette. Ajouter le fromage râpé.",
         "Faire fondre le beurre dans une poêle à feu moyen, puis verser les œufs.",
         "Cuire en ramenant les bords vers le centre, jusqu’à ce que les œufs soient pris. Replier l’omelette et servir."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "crepes",
@@ -394,7 +395,8 @@
         "Faire fondre le beurre. En incorporer une partie à la pâte et garder le reste pour la poêle.",
         "Chauffer une poêle légèrement beurrée. Verser une petite louche de pâte et l’étaler.",
         "Cuire chaque crêpe des deux côtés jusqu’à légère coloration. Recommencer avec le reste de pâte."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "pain-perdu",
@@ -432,7 +434,8 @@
         "Battre l’œuf avec le lait et le sucre dans une assiette creuse.",
         "Tremper brièvement les tranches de pain dans ce mélange, sans les laisser se défaire.",
         "Faire fondre le beurre dans une poêle. Cuire le pain à feu moyen sur les deux faces, jusqu’à ce qu’il soit doré et que le mélange aux œufs soit cuit."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "pates-tomate",
@@ -465,7 +468,8 @@
         "Éplucher et émincer l’oignon. Le faire revenir dans l’huile à feu moyen.",
         "Ajouter le coulis de tomates et laisser mijoter environ 15 minutes en remuant.",
         "Cuire les pâtes dans une casserole d’eau selon les indications du paquet. Égoutter, mélanger à la sauce et servir."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "riz-legumes",
@@ -504,7 +508,8 @@
         "Cuire le riz dans l’eau selon les indications du paquet.",
         "Faire revenir l’oignon dans l’huile. Ajouter les carottes avec un fond d’eau et cuire 8 minutes à couvert.",
         "Ajouter la courgette et poursuivre la cuisson jusqu’à ce que les légumes soient tendres. Incorporer le riz égoutté."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "salade-pois-chiches",
@@ -538,7 +543,8 @@
         "Égoutter et rincer les pois chiches déjà cuits. Laver les tomates et les couper en dés.",
         "Mélanger le jus de citron avec l’huile d’olive.",
         "Réunir les pois chiches et les tomates dans un saladier, ajouter la sauce et mélanger."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "gratin-courgettes",
@@ -572,7 +578,8 @@
         "Faire revenir les rondelles dans l’huile pendant environ 8 minutes pour réduire leur eau.",
         "Les déposer dans un plat à gratin, verser la crème puis répartir le fromage râpé.",
         "Enfourner environ 25 minutes, jusqu’à ce que les courgettes soient tendres et le dessus doré."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "soupe-carottes",
@@ -606,7 +613,8 @@
         "Faire revenir l’oignon dans l’huile dans une casserole. Ajouter les autres légumes et couvrir d’eau.",
         "Laisser frémir environ 25 minutes, jusqu’à ce que les légumes soient tendres.",
         "Mixer avec précaution. Ajouter un peu d’eau si nécessaire pour obtenir la texture souhaitée."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "tartines-tomate",
@@ -639,7 +647,8 @@
         "Préchauffer le four à 200 °C. Laver les tomates et les couper en fines tranches.",
         "Déposer le pain sur une plaque. Répartir l’huile, les tomates et le fromage râpé.",
         "Enfourner 10 à 12 minutes en surveillant, jusqu’à ce que le fromage soit fondu et le pain légèrement croustillant."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "pommes-poelees",
@@ -667,7 +676,8 @@
         "Laver et éplucher les pommes. Retirer le cœur et couper la chair en quartiers.",
         "Faire fondre le beurre dans une poêle à feu moyen. Ajouter les pommes et cuire environ 8 minutes en les retournant.",
         "Saupoudrer de sucre et poursuivre la cuisson 2 minutes, jusqu’à légère coloration."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "pates-champignons",
@@ -700,7 +710,8 @@
         "Nettoyer et émincer les champignons, puis les faire revenir dans l’huile jusqu’à évaporation de leur eau.",
         "Ajouter la crème et laisser frémir doucement. Cuire les pâtes selon le paquet et égoutter.",
         "Mélanger les pâtes avec la sauce et servir."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "omelette-epinards",
@@ -733,7 +744,8 @@
         "Laver les épinards frais, ou décongeler et égoutter les épinards surgelés. Les faire revenir dans l’huile.",
         "Battre les œufs et le fromage, puis verser sur les épinards.",
         "Cuire à feu moyen jusqu’à ce que les œufs soient pris. Replier et servir."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "salade-riz-thon",
@@ -771,7 +783,8 @@
         "Cuire le riz selon le paquet, égoutter et laisser tiédir. Égoutter le thon.",
         "Laver les tomates et les couper en dés. Mélanger au riz et au thon.",
         "Ajouter le jus de citron et l’huile. Servir sans attendre ou réserver au réfrigérateur."
-      ]
+      ],
+      "vegetarian": false
     },
     {
       "id": "salade-lentilles",
@@ -804,7 +817,8 @@
         "Rincer et égoutter les lentilles déjà cuites. Éplucher et râper les carottes.",
         "Réunir les ingrédients dans un saladier.",
         "Ajouter le jus de citron et l’huile puis mélanger."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "concombre-yaourt",
@@ -832,7 +846,8 @@
         "Laver le concombre et le couper en fines rondelles.",
         "Mélanger le yaourt et le jus de citron.",
         "Ajouter le concombre, mélanger et servir frais."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "porridge-banane",
@@ -860,7 +875,8 @@
         "Verser les flocons d’avoine et le lait dans une casserole.",
         "Cuire à feu doux environ 5 minutes en remuant jusqu’à épaississement.",
         "Répartir dans des bols et ajouter la banane en rondelles."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "pancakes-banane",
@@ -898,7 +914,8 @@
         "Écraser la banane. Incorporer les œufs, la farine puis le lait pour obtenir une pâte épaisse.",
         "Chauffer une poêle légèrement beurrée à feu moyen.",
         "Verser de petites portions de pâte. Retourner quand la surface commence à prendre et cuire l’autre face."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "compote-pommes",
@@ -921,7 +938,8 @@
         "Laver et éplucher les pommes, retirer le cœur et couper la chair en dés.",
         "Cuire à couvert avec le sucre et un fond d’eau environ 20 minutes, en remuant.",
         "Écraser à la fourchette ou mixer puis laisser tiédir."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "chocolat-chaud",
@@ -944,7 +962,8 @@
         "Hacher le chocolat noir. Chauffer doucement le lait dans une casserole.",
         "Ajouter le chocolat et remuer au fouet jusqu’à ce qu’il soit fondu.",
         "Verser dans des tasses et laisser légèrement tiédir."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "couscous-legumes",
@@ -982,7 +1001,8 @@
         "Laver les légumes, éplucher les carottes puis couper le tout en petits morceaux.",
         "Faire revenir les carottes dans l’huile avec un fond d’eau. Ajouter la courgette et cuire jusqu’à tendreté, puis réchauffer les pois chiches déjà cuits avec les légumes.",
         "Préparer la semoule selon le paquet, égrainer puis servir avec les légumes."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "poelee-pommes-terre",
@@ -1010,7 +1030,8 @@
         "Éplucher et rincer les pommes de terre. Les couper en petits cubes et émincer l’oignon.",
         "Chauffer l’huile et cuire les pommes de terre à couvert 15 minutes en remuant.",
         "Ajouter l’oignon et poursuivre sans couvercle jusqu’à ce que le tout soit tendre et doré."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "oeufs-tomate",
@@ -1043,7 +1064,8 @@
         "Émincer l’oignon et le faire revenir dans l’huile. Ajouter le coulis et laisser mijoter 10 minutes.",
         "Former des creux dans la sauce et y casser les œufs.",
         "Couvrir et cuire doucement jusqu’à ce que les blancs soient pris et les œufs cuits à votre convenance."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "salade-grecque",
@@ -1076,7 +1098,8 @@
         "Laver les tomates et le concombre puis les couper en morceaux.",
         "Déposer dans un saladier et émietter la feta par-dessus.",
         "Ajouter l’huile et mélanger délicatement."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "croque-monsieur",
@@ -1109,7 +1132,8 @@
         "Préchauffer le four à 190 °C et beurrer légèrement le pain.",
         "Garnir la moitié des tranches de jambon et d’une partie du fromage, puis refermer avec le reste du pain.",
         "Répartir le fromage restant dessus et cuire environ 12 minutes jusqu’à coloration."
-      ]
+      ],
+      "vegetarian": false
     },
     {
       "id": "tarte-tomate",
@@ -1142,7 +1166,8 @@
         "Préchauffer le four à 200 °C. Étaler la pâte sur une plaque et la piquer à la fourchette.",
         "Laver et couper les tomates en fines rondelles, puis les éponger légèrement.",
         "Répartir les tomates, le fromage et l’huile sur la pâte. Enfourner environ 25 minutes, jusqu’à cuisson de la pâte."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "riz-petits-pois",
@@ -1175,7 +1200,8 @@
         "Cuire le riz selon le paquet et égoutter.",
         "Battre les œufs et les cuire dans une poêle huilée en remuant pour les brouiller.",
         "Ajouter le riz et les petits pois déjà cuits. Mélanger sur le feu jusqu’à ce que le tout soit bien chaud."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "veloute-courgettes",
@@ -1208,7 +1234,8 @@
         "Laver les courgettes, éplucher la pomme de terre et l’oignon puis couper les légumes.",
         "Mettre dans une casserole, couvrir d’eau et laisser frémir environ 20 minutes jusqu’à tendreté.",
         "Mixer avec précaution, incorporer la crème et réchauffer doucement."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "champignons-ail",
@@ -1241,7 +1268,8 @@
         "Nettoyer et émincer les champignons. Éplucher et hacher l’ail.",
         "Cuire les champignons dans l’huile jusqu’à évaporation de leur eau. Ajouter l’ail en fin de cuisson et remuer.",
         "Faire griller le pain et répartir les champignons sur les tranches."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "pates-epinards",
@@ -1274,7 +1302,8 @@
         "Cuire les pâtes selon le paquet et garder un peu d’eau de cuisson avant d’égoutter.",
         "Laver les épinards frais, ou décongeler puis égoutter les surgelés. Les faire revenir dans l’huile.",
         "Ajouter les pâtes, la feta émiettée et un peu d’eau de cuisson. Mélanger à feu doux."
-      ]
+      ],
+      "vegetarian": true
     },
     {
       "id": "salade-semoule",
@@ -1312,7 +1341,8 @@
         "Préparer la semoule selon le paquet, égrainer et laisser tiédir.",
         "Laver et couper les tomates et le concombre en petits dés.",
         "Réunir avec la semoule, le jus de citron et l’huile. Mélanger et servir frais."
-      ]
+      ],
+      "vegetarian": true
     }
   ]
 }

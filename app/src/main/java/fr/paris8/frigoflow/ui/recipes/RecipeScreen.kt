@@ -31,19 +31,22 @@ import fr.paris8.frigoflow.data.FoodRepository
 import fr.paris8.frigoflow.data.recipes.*
 
 @Composable
-fun RecipeRoute(foods: FoodRepository, recipes: RecipeRepository, recipeId: String? = null, onBack: () -> Unit, onRecipe: (String) -> Unit = {}) {
-    val factory = remember(foods, recipes) { viewModelFactory { initializer { RecipeViewModel(foods, recipes) } } }
+fun RecipeRoute(foods: FoodRepository, recipes: RecipeRepository, recipeId: String? = null, onBack: () -> Unit, onRecipe: (String) -> Unit = {}, cooking: CookingRepository? = null, onShopping: (() -> Unit)? = null) {
+    val factory = remember(foods, recipes, cooking) { viewModelFactory { initializer { RecipeViewModel(foods, recipes, cooking = cooking) } } }
     val vm: RecipeViewModel = viewModel(factory = factory)
     val state by vm.state.collectAsStateWithLifecycle()
-    RecipeScreen(state, recipeId, onBack, onRecipe, vm::retry)
+    val action by vm.action.collectAsStateWithLifecycle()
+    RecipeScreen(state, recipeId, onBack, onRecipe, vm::retry, if (cooking != null) vm::favorite else null, if (cooking != null) vm::plan else null, onShopping, action)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RecipeScreen(state: RecipeState, recipeId: String?, onBack: () -> Unit, onRecipe: (String) -> Unit, onRetry: () -> Unit) {
+fun RecipeScreen(state: RecipeState, recipeId: String?, onBack: () -> Unit, onRecipe: (String) -> Unit, onRetry: () -> Unit, onFavorite: ((String) -> Unit)? = null, onPlan: ((ShoppingPlan) -> Unit)? = null, onShopping: (() -> Unit)? = null, action: CookingAction = CookingAction()) {
     val selected = (state as? RecipeState.Ready)?.suggestions?.find { it.recipe.id == recipeId }
     var query by rememberSaveable { mutableStateOf("") }
     var quick by rememberSaveable { mutableStateOf(false) }
+    var vegetarian by rememberSaveable { mutableStateOf(false) }
+    var favoritesOnly by rememberSaveable { mutableStateOf(false) }
     var matched by rememberSaveable { mutableStateOf(false) }
     var servings by rememberSaveable(recipeId) { mutableIntStateOf(2) }
     var overrides by rememberSaveable(recipeId) { mutableStateOf(hashMapOf<String, Double>()) }
@@ -57,8 +60,13 @@ fun RecipeScreen(state: RecipeState, recipeId: String?, onBack: () -> Unit, onRe
         }
     }
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(if (recipeId == null) R.string.recipes_title else R.string.recipe_detail_title), style = MaterialTheme.typography.titleLarge) },
-        navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } }) }) { padding ->
+        navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } }, actions = {
+            if (onShopping != null) IconButton(onClick = onShopping) { Icon(Icons.Default.ShoppingCart, stringResource(R.string.shopping_title)) }
+        }) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding).testTag("recipes_list"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (action.busy) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+            if (action.failed) item { Text(stringResource(R.string.cooking_save_error), color = colors.error) }
+            if (action.saved) item { Text(stringResource(R.string.shopping_added), color = colors.primary) }
             when (state) {
                 RecipeState.Loading -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
                 RecipeState.ReadError -> item { Text(stringResource(R.string.recipes_error)); TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) } }
@@ -78,6 +86,8 @@ fun RecipeScreen(state: RecipeState, recipeId: String?, onBack: () -> Unit, onRe
                             leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp))
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilterChip(quick, onClick = { quick = !quick }, label = { Text(stringResource(R.string.recipe_quick)) })
+                            FilterChip(vegetarian, onClick = { vegetarian = !vegetarian }, label = { Text(stringResource(R.string.recipe_vegetarian)) })
+                            if (onFavorite != null) FilterChip(favoritesOnly, onClick = { favoritesOnly = !favoritesOnly }, label = { Text(stringResource(R.string.recipe_favorites)) })
                             FilterChip(matched, onClick = { matched = !matched }, label = { Text(stringResource(R.string.recipe_with_fridge)) })
                         }
                     }
@@ -86,8 +96,9 @@ fun RecipeScreen(state: RecipeState, recipeId: String?, onBack: () -> Unit, onRe
                         state.suggestions.none { it.availableCount > 0 } -> R.string.recipes_no_match
                         else -> R.string.recipes_ranking
                     }), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant) }
+                    if (vegetarian) item { Text(stringResource(R.string.recipe_vegetarian_hint), style = MaterialTheme.typography.bodySmall) }
                     val shown = state.suggestions.filter { suggestion ->
-                        (!quick || suggestion.recipe.minutes <= 30) && (!matched || suggestion.availableCount > 0) &&
+                        (!vegetarian || suggestion.recipe.vegetarian) && (!favoritesOnly || suggestion.recipe.id in state.favorites) && (!quick || suggestion.recipe.minutes <= 30) && (!matched || suggestion.availableCount > 0) &&
                             (query.isBlank() || ingredientName(suggestion.recipe.title + " " + suggestion.recipe.ingredients.joinToString(" ") { it.label }).contains(ingredientName(query)))
                     }
                     if (shown.isEmpty()) item { Text(stringResource(R.string.recipe_no_results)) }
@@ -97,6 +108,9 @@ fun RecipeScreen(state: RecipeState, recipeId: String?, onBack: () -> Unit, onRe
                                 Surface(shape = RoundedCornerShape(20.dp), color = colors.secondaryContainer) { PlateArt(Modifier.size(76.dp), suggestion.recipe.id.hashCode().mod(9)) }
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Text(suggestion.recipe.title, style = MaterialTheme.typography.titleMedium)
+                                    if (onFavorite != null) IconButton(onClick = { onFavorite(suggestion.recipe.id) }, enabled = !action.busy) {
+                                        Icon(if (suggestion.recipe.id in state.favorites) Icons.Default.Favorite else Icons.Default.FavoriteBorder, stringResource(if (suggestion.recipe.id in state.favorites) R.string.favorite_remove else R.string.favorite_add, suggestion.recipe.title))
+                                    }
                                     RecipeMeta(suggestion.recipe)
                                     Text(stringResource(R.string.recipe_available_count, suggestion.availableCount, suggestion.matches.size), style = MaterialTheme.typography.bodySmall, color = colors.primary)
                                     if (suggestion.urgentCount > 0) Text(pluralStringResource(R.plurals.recipe_urgent_count, suggestion.urgentCount, suggestion.urgentCount), style = MaterialTheme.typography.labelSmall, color = colors.secondary)
@@ -107,6 +121,7 @@ fun RecipeScreen(state: RecipeState, recipeId: String?, onBack: () -> Unit, onRe
                 } else if (selected == null) {
                     item { Text(stringResource(R.string.recipe_not_found)) }
                 } else {
+                    if (onFavorite != null) item { OutlinedButton(onClick = { onFavorite(selected.recipe.id) }, enabled = !action.busy) { Text(stringResource(if (selected.recipe.id in state.favorites) R.string.favorite_remove else R.string.favorite_add, selected.recipe.title)) } }
                     item {
                         Surface(shape = RoundedCornerShape(28.dp), color = colors.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
                             Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -148,10 +163,19 @@ fun RecipeScreen(state: RecipeState, recipeId: String?, onBack: () -> Unit, onRe
                                     Text(stringResource(R.string.recipe_ingredient_amount, ingredient.label, amount), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                                     if (quantity != null) IconButton(onClick = { editing = ingredient.id; draft = quantity.toString() }) { Icon(Icons.Default.Edit, stringResource(R.string.recipe_edit_amount, ingredient.label), Modifier.size(19.dp)) }
                                 }
+                                if (quantity != null) {
+                                    val balance = stockBalance(match, quantity)
+                                    Text(when {
+                                        balance.sufficient -> stringResource(R.string.stock_sufficient)
+                                        !balance.canQuantifyMissing -> stringResource(R.string.stock_unknown)
+                                        else -> stringResource(R.string.stock_missing, formatRecipeAmount(balance.missing, balance.required.unit))
+                                    }, style = MaterialTheme.typography.bodySmall, color = if (balance.sufficient) colors.primary else colors.secondary)
+                                }
                                 Text(if (match.available) stringResource(R.string.recipe_present, match.foods.joinToString(", ") { it.name }) else stringResource(R.string.recipe_missing), style = MaterialTheme.typography.bodySmall, color = if (match.available) colors.primary else colors.onSurfaceVariant)
                             }
                         }
                     }
+                    if (onPlan != null) item { Button(onClick = { onPlan(makeShoppingPlan(selected.recipe, servings, overrides)) }, enabled = !action.busy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.shopping_add_recipe)) } }
                     item { Text(stringResource(R.string.recipe_quantities_note), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant) }
                     item { Text(stringResource(R.string.recipe_steps), style = MaterialTheme.typography.headlineSmall) }
                     items(selected.recipe.steps.size) { index ->

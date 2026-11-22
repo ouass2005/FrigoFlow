@@ -15,6 +15,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 class FrigoFlowApplication : Application() {
+    val cookingRepository by lazy { fr.paris8.frigoflow.data.recipes.LocalCookingRepository(File(filesDir, "cooking.json")) }
     val recipeRepository by lazy { fr.paris8.frigoflow.data.recipes.LocalRecipeRepository(this) }
     private val database by lazy { FrigoFlowDatabase.create(this) }
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

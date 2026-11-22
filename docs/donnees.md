@@ -42,3 +42,13 @@ Ajout du 21 novembre 2026 : modification et suppression sans changement de colon
 - Modifier et supprimer dans une base de test, puis rouvrir ; verifier aussi qu'un id absent ne cree pas de ligne.
 - Installer sans effacer les donnees, ajouter via l'UI, forcer l'arret puis relancer.
 - Les produits de la version precedente etaient seulement en memoire : ils ne peuvent pas etre recuperes apres arret du processus.
+
+## Evolution version 2 - specification avant implementation (22 novembre)
+
+Ajout nullable a foods : ingredientId TEXT (association explicite a une definition de recette), stockAmount REAL (quantite restante totale de cette ligne, non negative), stockUnit TEXT (g/kg/ml/l/piece/tranche/gousse/cuillere). Les trois colonnes sont nulles pour les lignes existantes : aucune inference de volume/masse a partir de quantity. quantity garde son sens de nombre de produits/emballages.
+
+Migration automatique additive 1 vers 2 ; aucune suppression ni reconstruction destructive. Test sur fichier version 1 avec un produit existant, puis reouverture en version 2. Validation atomique des champs au meme enregistrement que les donnees historiques ; stockAmount/stockUnit fournis ensemble.
+
+Favoris et projets de courses : fichier JSON prive versionne, ecriture AtomicFile sous mutex, publication reactive apres ecriture reussie. Les projets sont identifies par recette : un nouvel ajout de la meme recette remplace ses portions au lieu de doubler les besoins. Les besoins compatibles sont regroupes avant deduction du stock pour ne pas soustraire plusieurs fois le meme stock. Les cases cochees ne modifient aucun aliment. Une erreur de lecture du fichier ne doit pas etre transformee en liste vide puis ecraser les donnees.
+
+Implementation et verification : schema 2 exporte ; test sur une base v1 contenant un produit conserve, puis mesures enregistrees et relues apres fermeture. Migration generee : trois ALTER TABLE ADD COLUMN nullable DEFAULT NULL, sans suppression de table.

@@ -2,11 +2,12 @@ package fr.paris8.frigoflow.data.local
 
 import android.content.Context
 import androidx.room3.Database
+import androidx.room3.AutoMigration
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.AndroidSQLiteDriver
 
-@Database(entities = [FoodEntity::class], version = 1, exportSchema = true)
+@Database(entities = [FoodEntity::class], version = 2, exportSchema = true, autoMigrations = [AutoMigration(from = 1, to = 2)])
 abstract class FrigoFlowDatabase : RoomDatabase() {
     abstract fun foodDao(): FoodDao
 

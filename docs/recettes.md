@@ -4,15 +4,15 @@
 
 Trente preparations redigees pour le projet et embarquees dans res/raw/recipes.json. Ce catalogue local est independant d'Open Food Facts et ne necessite ni compte, ni cle API, ni connexion. Il contient les ingredients, des quantites pour deux personnes, une duree indicative et les etapes. Eau, sel et poivre sont ajustes selon la preparation ; ils ne comptent pas dans le classement.
 
-LocalRecipeRepository charge les recettes hors du thread principal. Aucun schema Room ajoute : l'inventaire reste la source des produits disponibles. La navigation liste/fiche utilise Navigation 3 et un identifiant stable serialisable.
+LocalRecipeRepository charge les recettes hors du thread principal. Les recettes restent hors Room ; les mesures facultatives et associations sont conservees dans foods (schema 2). La navigation liste/fiche utilise Navigation 3 et un identifiant stable serialisable.
 
 ## Correspondances
 
-Comparaison du nom complet normalise avec une liste explicite de synonymes par ingredient : casse, accents, ponctuation, espaces et ligature oe sont normalises. Aucune inference par categorie ou marque, aucune recherche de sous-chaine : chocolat au lait ne vaut pas lait ; pommes de terre ne vaut pas pommes ; pois chiches secs ne vaut pas pois chiches cuits.
+Association explicite choisie par utilisateur en priorite, sinon comparaison du nom complet normalise avec une liste de synonymes par ingredient : casse, accents, ponctuation, espaces et ligature oe sont normalises. Aucune inference par categorie ou marque, aucune recherche de sous-chaine : chocolat au lait ne vaut pas lait ; pommes de terre ne vaut pas pommes ; pois chiches secs ne vaut pas pois chiches cuits.
 
-Cette reconnaissance limitee peut manquer un produit commercial dont le nom n'est pas dans la liste. La fiche l'explique ; l'utilisateur peut preciser le nom dans l'inventaire. Le catalogue reste consultable sans correspondance ou avec un frigo vide.
+La reconnaissance automatique peut manquer un nom commercial ; une association explicite permet de le corriger sans renommer le produit. La fiche l'explique ; l'utilisateur peut preciser le nom dans l'inventaire. Le catalogue reste consultable sans correspondance ou avec un frigo vide.
 
-Seuls les produits de quantite positive et de date aujourd'hui ou future participent. Une presence reconnue ne verifie pas la quantite restante en grammes/ml. L'interface demande de verifier les quantites ; aucune mention « recette realisable » n'est deduite du simple nombre de produits.
+Seuls les produits de quantite positive et de date aujourd'hui ou future participent. Une presence reconnue seule ne garantit pas la quantite restante. Les mesures facultatives compatibles permettent de calculer les manques ; un stock inconnu reste a verifier. L'interface demande de verifier les quantites ; aucune mention « recette realisable » n'est deduite du simple nombre de produits.
 
 ## Classement
 

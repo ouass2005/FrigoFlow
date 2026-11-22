@@ -10,4 +10,7 @@ data class FoodEntity(
     val category: String,
     val quantity: Int,
     val expiryEpochDay: Long,
+    val ingredientId: String? = null,
+    val stockAmount: Double? = null,
+    val stockUnit: String? = null,
 )

@@ -69,7 +69,7 @@ Les bonus viennent apres la stabilite du perimetre principal. Ne pas inventer d'
 
 Commandes de verification : `gradlew.bat assembleDebug`, `gradlew.bat testDebugUnitTest`, `gradlew.bat lintDebug`.
 Derniere execution : assembleDebug, testDebugUnitTest et lintDebug reussis.
-Test sur appareil : `gradlew.bat connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=fr.paris8.frigoflow.FoodPersistenceTest`.
+Tests sur appareil : installer les APK avec adb install -r puis lancer am instrument, afin de conserver les donnees utilisateur ; voir la commande ci-dessous.
 Les tests de persistance utilisent des bases temporaires distinctes et verifient ajout, modification, suppression, tri et dates apres reouverture.
 InventoryEditingTest verifie le parcours Compose, dont l'annulation de suppression avant confirmation.
 InventoryPriorityTest verifie les quatre libelles et les dates relatives. Les seuils et l'actualisation quotidienne sont decrits dans docs/priorites.md et testes separement.
@@ -111,3 +111,13 @@ L'accueil propose des compteurs reels, une recherche nom/categorie et des filtre
 Dans une fiche, les boutons moins/plus choisissent 1 a 12 personnes et recalculent les quantites. Le crayon ajuste un ingredient ; les ajustements suivent ensuite les portions. Reinitialiser retrouve les valeurs de la recette pour les portions choisies. L'etat est conserve lors des recreations d'ecran. Les temps de cuisson restent indicatifs ; les quantites d'inventaire restent des unites de produits et ne garantissent pas la masse ou le volume disponible.
 
 Validation de la refonte : assemblages principal et tests, 34 tests unitaires et lint reussis (0 erreur, 30 avertissements). Les 22 cas instrumentes ont ete valides apres reexecution des groupes corriges ; details des deux attentes de test corrigees dans AI_LOG.md. Captures reelles : store/screenshots/accueil.png, recettes.png, recette-portions.png et accueil-sombre.png. Le lait utilisateur est conserve.
+
+## Stock et projets de courses
+
+Depuis le formulaire produit, associer si besoin un ingrédient et saisir le stock restant total avec son unité. Les anciennes lignes conservent un stock inconnu. Les fiches calculent les manques selon les portions et les mesures compatibles ; les stocks inconnus restent explicitement a verifier.
+
+Les coeurs enregistrent les favoris. Filtres favoris et vegetarien combinables avec recherche et duree. Le bouton de courses d'une fiche enregistre ses portions/quantites ; la liste regroupe les besoins avant de soustraire le stock une seule fois. Ajouter deux fois la meme recette remplace ses portions. Cocher une course ne modifie pas le frigo.
+
+Details : docs/cuisine.md ; migration additive Room 1 vers 2 : docs/donnees.md. Favoris et projets dans un fichier JSON prive AtomicFile, sans backend.
+
+Validation actuelle : assembleDebug, assembleDebugAndroidTest, 43 tests unitaires et lintDebug reussis (0 erreur, 30 avertissements). 29 cas Android distincts valides, dont migration, persistance et trois nouveaux parcours ; un ancien test de chargement a ete adapte au nouveau consommateur de catalogue puis son groupe a ete relance avec succes. Details dans AI_LOG.md.

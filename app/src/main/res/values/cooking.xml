@@ -1,0 +1,36 @@
+<resources>
+    <string name="ingredient_auto">Reconnaissance automatique</string>
+    <string name="ingredient_none">Ne pas associer à une recette</string>
+    <string name="ingredient_for_recipes">Ingrédient pour les recettes</string>
+    <string name="ingredient_load_error">Les correspondances ne sont pas disponibles. Les autres champs restent modifiables.</string>
+    <string name="stock_remaining">Stock restant total (facultatif)</string>
+    <string name="stock_unit">Unité du stock</string>
+    <string name="stock_amount_help">Facultatif : de 0 à 1 000 000, avec une virgule ou un point.</string>
+    <string name="stock_total_hint">Indiquez le total restant pour cette ligne, tous emballages compris. Laissez vide si vous ne le connaissez pas. Le nombre de produits reste séparé.</string>
+    <string name="stock_summary">Stock restant : %s</string>
+    <string name="stock_sufficient">Quantité suffisante d’après le stock renseigné</string>
+    <string name="stock_unknown">Stock à vérifier : quantité inconnue ou unité différente</string>
+    <string name="stock_missing">Il manque %s</string>
+    <string name="stock_verify_shopping">À vérifier avant achat : ce montant suppose que le stock non mesuré est indisponible.</string>
+    <string name="recipe_vegetarian">Végétarien</string>
+    <string name="recipe_vegetarian_hint">Recettes sans viande ni poisson dans le catalogue, avec œufs ou laitages possibles. Pour les fromages, vérifiez le produit utilisé selon votre régime.</string>
+    <string name="recipe_favorites">Mes favoris</string>
+    <string name="favorite_add">Ajouter aux favoris : %s</string>
+    <string name="favorite_remove">Retirer des favoris : %s</string>
+    <string name="cooking_save_error">Enregistrement impossible. Réessayez votre action.</string>
+    <string name="shopping_title">Liste de courses</string>
+    <string name="shopping_headline">Juste ce qu’il vous manque.</string>
+    <string name="shopping_hint">Les besoins des recettes sont regroupés avant de déduire le stock connu et non périmé. Cocher un achat ne modifie pas votre frigo.</string>
+    <string name="shopping_load_error">Impossible de lire la liste de courses. Vos données n’ont pas été effacées.</string>
+    <string name="shopping_empty">Votre liste est vide. Ajoutez une recette avec les portions de votre choix.</string>
+    <string name="shopping_choose_recipe">Choisir une recette</string>
+    <string name="shopping_planned">Recettes prévues</string>
+    <string name="shopping_plan_summary">%1$s · portions : %2$d</string>
+    <string name="shopping_remove_plan">Retirer la recette : %s</string>
+    <string name="shopping_all_present">Aucun achat nécessaire d’après le stock connu. Vérifiez vos produits avant de cuisiner.</string>
+    <string name="shopping_add_recipe">Préparer les courses pour cette recette</string>
+    <string name="shopping_added">Liste de courses mise à jour. Un nouvel ajout de cette recette remplace ses portions.</string>
+    <string name="shopping_clear">Vider la liste</string>
+    <string name="shopping_clear_confirm">Retirer toutes les recettes de la liste de courses ? Vos favoris et les produits du frigo seront conservés.</string>
+    <string name="shopping_check_item">Cocher ou décocher : %s</string>
+</resources>

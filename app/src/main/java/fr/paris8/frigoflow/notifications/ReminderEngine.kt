@@ -27,7 +27,7 @@ interface ReminderNotifier {
 
 fun reminderFoods(foods: List<Food>, today: LocalDate, daysBefore: Int): List<Food> {
     require(daysBefore in 1..7)
-    return foods.filter { daysUntilExpiry(it.expiry, today) in 0L..daysBefore.toLong() }
+    return foods.filter { it.stockAmount != 0.0 && daysUntilExpiry(it.expiry, today) in 0L..daysBefore.toLong() }
         .sortedWith(compareBy<Food> { it.expiry }.thenBy { it.name }.thenBy { it.id })
 }
 

@@ -153,3 +153,22 @@ Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif s
 - Validation finale : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (34 tests) et lintDebug reussis ; lint 0 erreur, 30 avertissements. Les dernieres modifications suivantes ne concernaient que les attentes des tests instrumentes.
 - Campagne instrumentee : 22 cas distincts. Premier passage : 20 succes / 2 echecs ; reexecution des groupes portions et worker : 6 succes / 1 echec (hypothese « gratin » fausse) ; dernier test filtre avec recherche specifique : OK (1 test). Les 22 cas sont ainsi valides apres corrections des tests ; aucune revendication d'une derniere suite complete de 22 sans echec.
 - Mode clair retabli et application remise sur l'accueil. Produits utilisateur preserves. Sources, logo, captures et documentation conserves dans le depot local.
+
+## 2026-11-22 - Stock mesure, correspondances, favoris et courses
+
+- Demande : realiser les cinq ameliorations proposees. Ajout ingredientId/stockAmount/stockUnit nullable aux produits, migration Room 3 automatique additive 1 vers 2 ; dictionnaire de donnees ecrit avant implementation.
+- Correspondance manuelle ou automatique, avec option explicite de ne pas associer. Stock restant total de la ligne en g/kg/ml/l/piece/tranche/gousse/cuillere, sans reinterpretation des anciens nombres d'emballages.
+- Conversion compatible uniquement ; aucune densite inventee pour g/ml/cuilleres. Quantite inconnue ou unite incompatible signalee a verifier, dates passees exclues. Stock nul exclu des rappels et des ingredients comptes comme presents.
+- Fichier cooking.json prive AtomicFile sous mutex pour favoris, projets de courses et cases cochees. Lecture corrompue signalee et jamais remplacee silencieusement par un fichier vide.
+- Projets identifies par recette : l'ajout remplace ses portions. Regroupement des besoins avant soustraction du stock une seule fois. Cases invalidees lorsque le besoin change et aucune insertion dans l'inventaire lors d'une coche.
+- Etiquettes vegetariennes explicites dans les 30 recettes : sans viande ni poisson, avec laitages/oeufs possibles ; precision dans l'UI pour les fromages. Filtres favoris et vegetarien combinables avec la recherche.
+- Premiere compilation des fonctions principales reussie ; 41 tests unitaires passes. Le dernier fichier de tests UI a ete ajoute apres la compilation AndroidTest ; une compilation supplementaire de ces tests sera effectuee.
+- Sauvegarde locale de la base existante (archive tar dans le dossier work, hors depot) apres arret de l'app, avant installation. Aucun effacement de donnees.
+- Reprise apres interruption : 21 des 22 anciens parcours passes ; le test d'erreur ponctuelle de catalogue etait consomme par le nouveau chargement des correspondances dans le formulaire. Fixture adaptee : erreur maintenue jusqu'au clic Reessayer, independante du nombre d'appels.
+- Quatre tests Android de persistance/migration passes, dont base v1 sur fichier, sauvegarde/recreation/concurrence du fichier de cuisine, erreur de fichier corrompu et etiquettes vegetariennes.
+- Autorisation temporaire du cache Gradle renouvelee apres expiration pendant l'interruption. Aucun changement global de configuration Windows.
+- Verification finale CLI : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (43 tests) et lintDebug reussis ; 0 erreur lint, 30 avertissements.
+- Les trois nouveaux parcours UI passent : association manuelle et stock total, favoris/manques/courses selon portions sans modification de l’inventaire, filtres vegetarien et favoris combines a la recherche.
+- Reexecution ciblee : OK (6 tests) pour CookingFeatureTest et RecipeNavigationTest, incluant le test de chargement corrige. Bilan : 43 tests unitaires et 29 cas Android distincts valides (4 persistance/migration + 22 anciens parcours + 3 nouveaux), apres relance du groupe concerne ; pas de revendication d'une nouvelle suite unique de 29.
+- Controle manuel apres migration reelle : lait present, nombre 1 et date du 30 novembre 2026 conserves. Formulaire : association automatique et stock mesure vide, sans reinterpretation en grammes/ml. Consultation annulee sans enregistrement.
+- Acces natif a la liste de courses vide verifie. Captures accueil, liste de courses et formulaire stock examinees/conservees. Aucun projet de demonstration ni favori ajoute dans les donnees utilisateur ; retour a l'accueil.

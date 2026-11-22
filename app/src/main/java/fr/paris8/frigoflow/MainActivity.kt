@@ -14,7 +14,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             FrigoFlowTheme {
                 val app = application as FrigoFlowApplication
-                AppNavigation(app.foodRepository, app.productLookupRepository, app.reminderController, app.recipeRepository)
+                AppNavigation(app.foodRepository, app.productLookupRepository, app.reminderController, app.recipeRepository, app.cookingRepository)
             }
         }
     }

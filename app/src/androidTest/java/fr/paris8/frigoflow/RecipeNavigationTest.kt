@@ -72,16 +72,17 @@ class RecipeNavigationTest {
     }
 
     @Test fun loadingFailureCanBeRetriedWithoutNetwork() {
-        var attempts = 0
+        var fail = true
         val repository = object : RecipeRepository {
             override suspend fun load(): List<Recipe> {
-                if (attempts++ == 0) error("Read failed")
+                if (fail) error("Read failed")
                 return LocalRecipeRepository(context).load()
             }
         }
         start(Foods(), repository)
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Impossible de charger les recettes. Réessayez.").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Impossible de charger les recettes. Réessayez.").assertIsDisplayed()
+        fail = false
         compose.onNodeWithText("Réessayer").performClick()
         compose.waitUntil(15_000) { compose.onAllNodesWithText("30 recettes à découvrir, même hors ligne.").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("recipe_crepes"))

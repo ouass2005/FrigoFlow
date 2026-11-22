@@ -43,13 +43,14 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}, prefillCategory: String? = null, onReminders: (() -> Unit)? = null, onRecipes: (() -> Unit)? = null) {
-    val factory = remember(repository) { viewModelFactory { initializer { InventoryViewModel(repository) } } }
+fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}, prefillCategory: String? = null, onReminders: (() -> Unit)? = null, onRecipes: (() -> Unit)? = null, recipes: fr.paris8.frigoflow.data.recipes.RecipeRepository? = null, onShopping: (() -> Unit)? = null) {
+    val factory = remember(repository, recipes) { viewModelFactory { initializer { InventoryViewModel(repository, recipes = recipes) } } }
     val vm: InventoryViewModel = viewModel(factory = factory)
+    val ingredientOptions by vm.ingredientOptions.collectAsStateWithLifecycle()
     var retry by remember { mutableIntStateOf(0) }
     key(retry) {
         val state by vm.state.collectAsStateWithLifecycle(initialValue = InventoryState.Loading)
-        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed, prefillCategory, onReminders, onRecipes)
+        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed, prefillCategory, onReminders, onRecipes, onShopping, ingredientOptions, if (recipes != null) vm::saveDetailed else null)
     }
 }
 
@@ -67,6 +68,9 @@ fun InventoryScreen(
     prefillCategory: String? = null,
     onReminders: (() -> Unit)? = null,
     onRecipes: (() -> Unit)? = null,
+    onShopping: (() -> Unit)? = null,
+    ingredientOptions: IngredientOptions = IngredientOptions(),
+    onSaveDetailed: (suspend (FoodDraft) -> SaveResult)? = null,
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -126,6 +130,7 @@ fun InventoryScreen(
                     }
                 }
             }
+            if (onShopping != null) item { OutlinedButton(onClick = onShopping, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.shopping_title)) } }
             item { Text(stringResource(R.string.my_fridge), style = MaterialTheme.typography.headlineSmall) }
             if (ready != null && ready.foods.isNotEmpty()) {
                 item { OutlinedTextField(query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
@@ -158,6 +163,7 @@ fun InventoryScreen(
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                     Text(food.name, style = MaterialTheme.typography.titleMedium)
                                     PriorityLabel(food.expiry, state.today)
+                                    if (food.stockAmount != null && food.stockUnit != null) Text(stringResource(R.string.stock_summary, if (food.stockAmount == 0.0) "0 ${food.stockUnit}" else fr.paris8.frigoflow.data.recipes.formatRecipeAmount(food.stockAmount, food.stockUnit)), style = MaterialTheme.typography.bodySmall)
                                     Text(stringResource(R.string.food_summary, food.category, food.quantity), style = MaterialTheme.typography.bodySmall)
                                     Text(stringResource(R.string.expiry_summary, food.expiry.format(DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.FRANCE))), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
@@ -168,10 +174,10 @@ fun InventoryScreen(
             }
         }
     }
-    if (adding) FoodDialog(onDismiss = { adding = false; onPrefillConsumed() }, onSave = onAdd, prefillName = prefillName, prefillCategory = prefillCategory)
+    if (adding) FoodDialog(onDismiss = { adding = false; onPrefillConsumed() }, onSave = onAdd, prefillName = prefillName, prefillCategory = prefillCategory, ingredientOptions = ingredientOptions, onDetailed = onSaveDetailed)
     val selected = ready?.foods?.find { it.id == editingId }
     if (selected != null) key(selected.id) {
-        FoodDialog(initialFood = selected, onDismiss = { editingId = null }, onSave = { name, category, quantity, expiry -> onUpdate(selected.id, name, category, quantity, expiry) }, onDelete = { onDelete(selected.id) })
+        FoodDialog(initialFood = selected, onDismiss = { editingId = null }, onSave = { name, category, quantity, expiry -> onUpdate(selected.id, name, category, quantity, expiry) }, onDelete = { onDelete(selected.id) }, ingredientOptions = ingredientOptions, onDetailed = onSaveDetailed)
     }
 }
 
@@ -218,6 +224,8 @@ private fun FoodDialog(
     onDelete: (suspend () -> SaveResult)? = null,
     prefillName: String? = null,
     prefillCategory: String? = null,
+    ingredientOptions: IngredientOptions = IngredientOptions(),
+    onDetailed: (suspend (FoodDraft) -> SaveResult)? = null,
 ) {
     val suggestedCategory = FoodCategory.entries.find { it.name == prefillCategory }
     val suggestedLabel = suggestedCategory?.let { stringResource(it.labelResource()) }.orEmpty()
@@ -225,6 +233,9 @@ private fun FoodDialog(
     var category by rememberSaveable { mutableStateOf(initialFood?.category ?: suggestedLabel) }
     var quantity by rememberSaveable { mutableStateOf(initialFood?.quantity?.toString() ?: "1") }
     var expiry by rememberSaveable { mutableStateOf((initialFood?.expiry ?: LocalDate.now()).toString()) }
+    var ingredientId by rememberSaveable { mutableStateOf(initialFood?.ingredientId) }
+    var stockAmount by rememberSaveable { mutableStateOf(initialFood?.stockAmount?.toString().orEmpty()) }
+    var stockUnit by rememberSaveable { mutableStateOf(initialFood?.stockUnit ?: "g") }
     var confirmingDelete by rememberSaveable { mutableStateOf(false) }
     var result by remember { mutableStateOf<SaveResult?>(null) }
     var saving by remember { mutableStateOf(false) }
@@ -283,6 +294,13 @@ private fun FoodDialog(
                     }, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.expiry_summary, LocalDate.parse(expiry).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))))
                     }
+                    if (onDetailed != null) {
+                        IngredientPicker(ingredientId, ingredientOptions, !saving) { ingredientId = it }
+                        OutlinedTextField(stockAmount, { stockAmount = it }, label = { Text(stringResource(R.string.stock_remaining)) }, supportingText = { Text(stringResource(R.string.stock_amount_help)) }, singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
+                        SimplePicker(stringResource(R.string.stock_unit), stockUnit, fr.paris8.frigoflow.data.recipes.stockUnits.map { it to it }, !saving) { stockUnit = it }
+                        Text(stringResource(R.string.stock_total_hint), style = MaterialTheme.typography.bodySmall)
+                    }
                     if (result == SaveResult.INVALID) Text(stringResource(R.string.invalid_food), color = MaterialTheme.colorScheme.error)
                     if (result == SaveResult.STORAGE_ERROR) Text(stringResource(R.string.save_error), color = MaterialTheme.colorScheme.error)
                     if (result == SaveResult.NOT_FOUND) Text(stringResource(R.string.food_not_found), color = MaterialTheme.colorScheme.error)
@@ -299,7 +317,7 @@ private fun FoodDialog(
                 saving = true
                 scope.launch {
                     try {
-                        result = onSave(name, category, quantity, expiry)
+                        result = if (onDetailed != null) onDetailed(FoodDraft(initialFood?.id, name, category, quantity, expiry, ingredientId, stockAmount, stockUnit)) else onSave(name, category, quantity, expiry)
                         if (result == SaveResult.SAVED) onDismiss()
                     } finally { saving = false }
                 }

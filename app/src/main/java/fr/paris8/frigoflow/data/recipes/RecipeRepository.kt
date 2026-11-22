@@ -32,7 +32,7 @@ class LocalRecipeRepository(context: Context) : RecipeRepository {
                     val note = entry.optString("note", "")
                     require(quantity.isFinite() && quantity > 0)
                     ingredients.getValue(entry.getString("id")).copy(amount = formatRecipeAmount(quantity, unit, note), quantity = quantity, unit = unit, note = note)
-                }, (0 until steps.length()).map { steps.getString(it) })
+                }, (0 until steps.length()).map { steps.getString(it) }, item.getBoolean("vegetarian"))
                 .also { recipe ->
                     require(recipe.id.isNotBlank() && recipe.title.isNotBlank() && recipe.minutes > 0 && recipe.servings > 0)
                     require(recipe.ingredients.isNotEmpty() && recipe.steps.isNotEmpty())
