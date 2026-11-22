@@ -42,6 +42,8 @@ android {
 room3 { schemaDirectory("$projectDir/schemas") }
 
 dependencies {
+    implementation(libs.androidx.work.runtime)
+    androidTestImplementation(libs.androidx.work.testing)
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.kotlinx.serialization.json)

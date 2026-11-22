@@ -101,3 +101,21 @@ Ajouter une entree factuelle apres chaque seance importante. Le bilan reflexif s
 - Resultats : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (18 tests) et lintDebug reussis ; suite instrumentee complete : OK, 10 tests.
 - Verification reelle : le cache historique Nutella est enrichi depuis l'API et la suggestion Epicerie sucree est affichee puis preselectionnee dans le formulaire.
 - Capture du formulaire et du menu examinee : 15 choix francais, textes lisibles, menu borne et defilable, aucun clavier requis. Inventaire utilisateur conserve ; formulaire de demonstration annule sans ajout.
+
+## 2026-11-21 et 2026-11-22 - Rappels de date limite
+
+- Demande : ajouter activation/desactivation, permission Android contextuelle, notifications avant date limite et fonctionnement sans autorisation. Travail repris le 22 novembre apres interruption.
+- Choix : WorkManager 2.12.0, controle toutes les 12 heures et apres changement d'inventaire, resume quotidien unique, delai 1 a 7 jours. Aucune heure exacte ni alarme exacte promise ; details dans docs/rappels.md.
+- Architecture : moteur de selection et anti-doublon testable, store de preferences privees, notifier Android, scheduler et CoroutineWorker, ecran/ViewModel separes avec Navigation 3.
+- Les dates passees sont exclues des rappels. Le worker lit les donnees actuelles ; pas de liste d'aliments figee dans une tache planifiee.
+- Reglages persistants et date d'envoi protegee par mutex ; l'inventaire et son schema Room restent inchanges. Une erreur de programmation d'un controle ne doit pas transformer une insertion Room reussie en faux echec de sauvegarde.
+- Tests ajoutes : regles de dates et concurrence, refus, echec et nouvel essai, worker injecte et preferences isolees, controles UI.
+- Verification reelle le 22 novembre : permission refusee, interrupteur desactive et message explicite ; nouvelle demande acceptee, notification de test visible dans Android, clic ramenant a l'inventaire. Produit utilisateur conserve.
+- Environnement apres reprise : une JVM neuve utilisait user.home=C:\ et cherchait C:\.android. Relance CLI avec JAVA_TOOL_OPTIONS=-Duser.home=C:\Users\HP et GRADLE_USER_HOME explicite, sans changer les reglages globaux de Windows. Le refus d'ecriture des metriques Android est non bloquant.
+- Les anciens processus Gradle ont ete arretes et la compilation relancee avec un seul worker et un daemon a usage unique pour limiter la memoire.
+- Relecture : un timeout de lecture de base est traite comme un echec temporaire et donne lieu a un nouvel essai ; l'annulation du worker reste propagee. Test instrumente ajoute pour cette distinction.
+- Persistance manuelle : delai regle a 4 jours, arret force puis reouverture ; activation et delai retrouves sur l'ecran.
+- Infrastructure : la signature AndroidTest bloque sur debug.keystore.lock, meme apres autorisation d'ecriture. Utilisation d'une copie du certificat existant et d'un script Gradle d'initialisation local hors depot ; aucun certificat ajoute a Git. Deux essais du hook ont ete corriges (acces au projet, puis moment de configuration) avant nouvelle execution.
+- Verification CLI terminee : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (24 tests, zero echec) et lintDebug reussis avec le hook de signature local. Aucun changement du fichier Gradle du projet pour ce contournement d'environnement.
+- Suite instrumentee complete via adb install -r et am instrument : OK (17 tests), dont les cinq tests worker/preferences et deux tests UI des rappels. Bases et preferences de test isolees ; donnees utilisateur preservees.
+- Lint : zero erreur, 23 avertissements (versions disponibles, ressources du template, label redondant et suggestions KTX). Les commits SharedPreferences sont volontairement verifies pour signaler un echec d'ecriture.

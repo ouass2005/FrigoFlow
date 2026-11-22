@@ -1,6 +1,8 @@
 package fr.paris8.frigoflow.ui.inventory
 
 import android.app.DatePickerDialog
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -36,13 +38,13 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}, prefillCategory: String? = null) {
+fun InventoryRoute(repository: FoodRepository, onScan: (() -> Unit)? = null, prefillName: String? = null, onPrefillConsumed: () -> Unit = {}, prefillCategory: String? = null, onReminders: (() -> Unit)? = null) {
     val factory = remember(repository) { viewModelFactory { initializer { InventoryViewModel(repository) } } }
     val vm: InventoryViewModel = viewModel(factory = factory)
     var retry by remember { mutableIntStateOf(0) }
     key(retry) {
         val state by vm.state.collectAsStateWithLifecycle(initialValue = InventoryState.Loading)
-        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed, prefillCategory)
+        InventoryScreen(state, vm::add, vm::update, vm::delete, onRetry = { retry++ }, onScan, prefillName, onPrefillConsumed, prefillCategory, onReminders)
     }
 }
 
@@ -58,6 +60,7 @@ fun InventoryScreen(
     prefillName: String? = null,
     onPrefillConsumed: () -> Unit = {},
     prefillCategory: String? = null,
+    onReminders: (() -> Unit)? = null,
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(prefillName) { if (prefillName != null) adding = true }
@@ -65,6 +68,7 @@ fun InventoryScreen(
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }, actions = {
             if (onScan != null) TextButton(onClick = onScan) { Text(stringResource(R.string.scan_product)) }
+            if (onReminders != null) IconButton(onClick = onReminders) { Icon(Icons.Default.Notifications, stringResource(R.string.reminders)) }
         }) },
         floatingActionButton = {
             ExtendedFloatingActionButton(onClick = { adding = true }) {

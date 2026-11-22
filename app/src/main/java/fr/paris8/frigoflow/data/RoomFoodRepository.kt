@@ -5,7 +5,7 @@ import fr.paris8.frigoflow.data.local.FoodEntity
 import java.time.LocalDate
 import kotlinx.coroutines.flow.map
 
-class RoomFoodRepository(private val dao: FoodDao) : FoodRepository {
+class RoomFoodRepository(private val dao: FoodDao, private val onChanged: () -> Unit = {}) : FoodRepository {
     override val foods = dao.observeAll().map { rows ->
         rows.map { row ->
             Food(row.id, row.name, row.category, row.quantity, LocalDate.ofEpochDay(row.expiryEpochDay))
@@ -14,10 +14,18 @@ class RoomFoodRepository(private val dao: FoodDao) : FoodRepository {
 
     override suspend fun add(food: Food) {
         dao.insert(FoodEntity(food.id, food.name, food.category, food.quantity, food.expiry.toEpochDay()))
+        onChanged()
     }
 
-    override suspend fun update(food: Food): Boolean =
-        dao.update(FoodEntity(food.id, food.name, food.category, food.quantity, food.expiry.toEpochDay())) == 1
+    override suspend fun update(food: Food): Boolean {
+        val changed = dao.update(FoodEntity(food.id, food.name, food.category, food.quantity, food.expiry.toEpochDay())) == 1
+        if (changed) onChanged()
+        return changed
+    }
 
-    override suspend fun delete(id: String): Boolean = dao.deleteById(id) == 1
+    override suspend fun delete(id: String): Boolean {
+        val changed = dao.deleteById(id) == 1
+        if (changed) onChanged()
+        return changed
+    }
 }

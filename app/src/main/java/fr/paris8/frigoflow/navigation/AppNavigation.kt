@@ -16,12 +16,15 @@ import fr.paris8.frigoflow.ui.inventory.InventoryRoute
 import fr.paris8.frigoflow.ui.scan.ScanRoute
 import fr.paris8.frigoflow.ui.scan.ScanViewModel
 import kotlinx.serialization.Serializable
+import fr.paris8.frigoflow.notifications.ReminderController
+import fr.paris8.frigoflow.ui.reminders.ReminderRoute
 
 @Serializable private data object InventoryDestination : NavKey
 @Serializable private data object ScanDestination : NavKey
+@Serializable private data object ReminderDestination : NavKey
 
 @Composable
-fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository) {
+fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository, reminders: ReminderController? = null) {
     val stack = rememberNavBackStack(InventoryDestination)
     var pendingName by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingCategory by rememberSaveable { mutableStateOf<String?>(null) }
@@ -38,7 +41,8 @@ fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository) {
                         scanner.reset()
                         stack.add(ScanDestination)
                     }
-                }, prefillName = pendingName, onPrefillConsumed = { pendingName = null; pendingCategory = null }, prefillCategory = pendingCategory)
+                }, prefillName = pendingName, onPrefillConsumed = { pendingName = null; pendingCategory = null }, prefillCategory = pendingCategory,
+                    onReminders = if (reminders != null) ({ if (stack.lastOrNull() == InventoryDestination) stack.add(ReminderDestination) }) else null)
             }
             entry<ScanDestination> {
                 ScanRoute(scanner, onBack = back, onUseName = { name, category ->
@@ -46,6 +50,9 @@ fun AppNavigation(foods: FoodRepository, products: ProductLookupRepository) {
                     pendingCategory = category
                     back()
                 })
+            }
+            entry<ReminderDestination> {
+                if (reminders != null) ReminderRoute(reminders, onBack = back)
             }
         },
     )

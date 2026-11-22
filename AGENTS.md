@@ -26,3 +26,9 @@
 - Cache JSON prive via AtomicFile, acces hors du thread principal. Le schema Room de l'inventaire ne change pas pour ce cache reconstructible.
 - Pour les tests sur l'emulateur de l'utilisateur, installer les APK avec adb install -r puis am instrument. Ne pas effacer ses donnees ; les tests utilisent des bases et des caches temporaires distincts.
 - Les categories proposees viennent des tags canoniques Open Food Facts, jamais d'une supposition d'apres le nom ou la marque. Conserver le choix manuel, les anciens libelles et la possibilite de corriger la suggestion.
+
+## Rappels
+
+- Activation volontaire, permission demandee lors de l'activation et inventaire utilisable en cas de refus.
+- WorkManager sans horaire exact promis ; relire l'inventaire a l'execution et limiter le resume a un par date locale.
+- Les tests utilisent des preferences et aliments isoles. Ne jamais modifier les produits utilisateur pour provoquer un rappel.

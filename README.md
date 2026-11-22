@@ -82,3 +82,13 @@ Les details du cache et de la transmission du code sont dans docs/scan.md.
 Attention : une execution Gradle des tests sur appareil peut desinstaller l'application. Pour conserver les donnees de demonstration, installer les deux APK avec `adb install -r` et lancer les tests via `adb shell am instrument -w -e class fr.paris8.frigoflow.FoodPersistenceTest,fr.paris8.frigoflow.InventoryEditingTest fr.paris8.frigoflow.test/androidx.test.runner.AndroidJUnitRunner`.
 
 Room : https://developer.android.com/jetpack/androidx/releases/room3
+
+## Rappels
+
+La cloche de l'inventaire ouvre les rappels. Activation volontaire, delai de 1 a 7 jours (2 par defaut) et bouton de notification de test. Android demande l'autorisation a l'activation ; un refus conserve l'acces a l'inventaire et propose les reglages systeme.
+
+WorkManager controle les dates periodiquement et apres modification des produits. Un resume au maximum par jour, pour les produits dont la date n'est pas encore depassee. Android peut retarder le controle ; aucun horaire exact n'est garanti. Les regles et limites figurent dans docs/rappels.md.
+
+Verification manuelle le 22 novembre : refus puis acceptation de la permission, notification native recue, clic vers l'inventaire et reglages conserves apres relance. Aucun produit utilisateur modifie pour ces essais.
+
+Validation du 22 novembre : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (24 tests) et lintDebug reussis ; suite instrumentee complete via adb : 17 tests reussis. Lint signale 23 avertissements et aucune erreur. Dans l'environnement CLI restreint, la signature des tests a utilise une copie locale du certificat de debug existant, hors depot, sans changer la configuration du projet.
