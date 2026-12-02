@@ -1,0 +1,26 @@
+Moins de gaspillage, plus d’idées repas.
+
+FrigoFlow vous aide à organiser votre frigo, à retrouver les aliments à utiliser en priorité et à choisir votre prochain repas. Un inventaire clair, des dates faciles à consulter et des recettes à portée de main, sans création de compte.
+
+UN FRIGO MIEUX ORGANISÉ
+Ajoutez vos produits, leur catégorie, leur quantité et leur date limite. Retrouvez-les avec la recherche, les filtres et les tris. Les dates proches ou dépassées restent visibles pour mieux suivre ce que vous avez déjà.
+
+UN AJOUT PLUS RAPIDE
+Scannez un code-barres ou saisissez-le pour rechercher les informations du produit dans Open Food Facts. Quand une fiche est disponible, son nom, sa marque et sa catégorie peuvent être proposés. Vérifiez ces informations et complétez la quantité et la date. L’ajout manuel reste disponible.
+
+DES IDÉES POUR CUISINER
+Explorez 30 recettes intégrées à l’application, avec photographies, ingrédients et étapes. Les suggestions tiennent compte des aliments reconnus dans votre frigo et des dates proches. Choisissez de 1 à 12 personnes, adaptez les quantités et gardez vos recettes favorites.
+
+UNE ÉTAPE À LA FOIS
+Le mode cuisine affiche une étape de préparation à la fois et conserve votre progression dans la fiche. L’écran reste allumé pendant ce mode. Les aliments du frigo ne sont pas déduits automatiquement.
+
+DES COURSES À COMPLÉTER
+Préparez une liste à partir de vos recettes. Les besoins sont regroupés et comparés aux stocks renseignés. Les quantités incertaines sont indiquées comme étant à vérifier. Cochez les achats et partagez les éléments restants depuis le sélecteur Android.
+
+DES RAPPELS À VOTRE CHOIX
+Activez les notifications si vous souhaitez être prévenu des dates proches et choisissez un délai de 1 à 7 jours. Leur exécution dépend des autorisations et de la planification d’Android ; l’heure de réception peut varier.
+
+VOTRE INVENTAIRE, EN LOCAL
+L’inventaire et les recettes restent accessibles hors ligne. Une connexion est nécessaire pour rechercher un nouveau code-barres. Exportez volontairement les produits dans un fichier JSON et restaurez-les avec aperçu avant confirmation.
+
+FrigoFlow propose une interface en français, avec un thème clair et un thème sombre. Les informations des produits scannés dépendent du référencement contributif d’Open Food Facts : certains produits peuvent être absents ou incomplets, et les informations restent modifiables.

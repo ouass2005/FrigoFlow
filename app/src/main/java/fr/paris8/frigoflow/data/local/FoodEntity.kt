@@ -13,4 +13,5 @@ data class FoodEntity(
     val ingredientId: String? = null,
     val stockAmount: Double? = null,
     val stockUnit: String? = null,
+    val brand: String? = null,
 )

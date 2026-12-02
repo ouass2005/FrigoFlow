@@ -1,123 +1,183 @@
+<p align="center">
+  <img src="store/icon.png" width="96" height="96" alt="Icône FrigoFlow : un réfrigérateur et une feuille">
+</p>
+
 # FrigoFlow
 
-Application Android pour suivre les aliments, limiter les oublis et proposer des repas simples.
+**Moins de gaspillage, plus d’idées repas.**
 
-## Etat au 22 novembre 2026
+FrigoFlow aide à savoir ce qu’il reste dans le frigo, à repérer les aliments à utiliser en priorité et à trouver quoi cuisiner. L’application s’adresse notamment aux étudiants, aux colocations et aux personnes qui souhaitent mieux organiser leurs achats alimentaires.
 
-Le projet Android initial a ete lance sur l'emulateur par l'utilisateur.
-Le premier inventaire et son formulaire utilisent maintenant Room 3 pour la persistance locale.
-Modification au clic sur un produit ; suppression avec confirmation. Les operations restent enregistrees dans Room.
-Priorites affichees : date depassee, urgent (J0 a J+2), bientot (J+3 a J+5), plus tard (J+6 et plus), avec un repere relatif.
-Scan CameraX/ML Kit, recherche Open Food Facts, cache local et pre-remplissage du formulaire. Navigation 3 separe inventaire et scan ; saisie manuelle en secours.
-Liste de 15 categories en francais, suggestion apres scan quand les tags sont reconnus, correction manuelle et conservation des anciens libelles.
-Rappels facultatifs avec permission contextuelle et notification native verifiee. Trente recettes locales avec ingredients reconnus/manquants, quantites, etapes et classement par date proche et proportion d'ingredients disponibles.
-Les bilans de validation par fonctionnalite sont decrits ci-dessous et dans AI_LOG.md. Camera virtuelle et recherche API reelle verifiees.
-L'utilisateur a valide l'ajout, la rotation et les champs invalides avant le passage a Room.
-L'arret force et la relance de l'inventaire ont ete verifies via adb. Le lait de l'utilisateur est conserve lors des mises a jour.
-Le pitch retrouve dans Downloads doit encore etre confirme comme la version remise.
+**Android 11 et versions suivantes · Kotlin · Jetpack Compose · Room 3**
 
-## Fonctionnalites prevues
+## Aperçu
 
-1. Ajouter, modifier et supprimer un aliment : nom, categorie, quantite et date limite.
-2. Scanner un code-barres et rechercher le produit dans Open Food Facts ; saisie manuelle en cas d'echec.
-3. Trier les aliments par date et urgence, sans presenter un aliment perime comme sur a consommer.
-4. Recevoir des rappels facultatifs avant la date limite.
-5. Consulter des recettes integrees, classees selon les ingredients disponibles et urgents.
+Captures natives de la version actuelle sur Samsung Galaxy A16, sous Android 15. Le frigo est montré dans son état réel, sans ajout de produits pour les captures.
 
-## Installation de l'environnement
+| Accueil | Recettes | Fiche recette |
+| :---: | :---: | :---: |
+| <img src="store/screenshots/01-accueil.png" width="220" alt="Accueil de FrigoFlow et premier ajout"> | <img src="store/screenshots/02-recettes.png" width="220" alt="Catalogue des recettes avec photographies"> | <img src="store/screenshots/03-recette.png" width="220" alt="Fiche du chocolat chaud onctueux"> |
 
-1. Installer Android Studio stable depuis https://developer.android.com/studio.
-2. Lancer le Setup Wizard et installer les composants SDK proposes.
-3. Conserver le JDK fourni avec Android Studio pour Gradle.
-4. Installer Android SDK Platform-Tools et, si necessaire, Android Emulator depuis SDK Manager.
-5. Creer une Empty Activity : FrigoFlow, Kotlin, package fr.paris8.frigoflow.
-6. Utiliser API 30 comme minimum de depart, sous reserve des contraintes des dependances.
-7. Enregistrer le projet Android dans ce dossier, en conservant ces documents.
-8. Lancer le projet de base sur un telephone ou un emulateur avant les ajouts.
+| Mode cuisine | Ajout de produit | Rappels |
+| :---: | :---: | :---: |
+| <img src="store/screenshots/04-mode-cuisine.png" width="220" alt="Préparation guidée, une étape à la fois"> | <img src="store/screenshots/05-formulaire.png" width="220" alt="Formulaire plein écran avec champs défilants"> | <img src="store/screenshots/06-rappels.png" width="220" alt="Activation volontaire des rappels et choix du délai"> |
 
-Git est deja disponible sur le PC. Ne pas installer separement Kotlin ou Gradle : utiliser les outils du projet et son wrapper.
+La fiche de présentation, les descriptions et les fichiers graphiques se trouvent dans [store/](store/README.md).
 
-## Organisation cible
+## Fonctionnalités
 
-- navigation/ : pile et destinations Navigation 3.
-- ui/inventory/, ui/editor/, ui/scan/, ui/recipes/, ui/settings/ : Route, Screen et ViewModel par ecran.
-- data/ : modeles metier et contrats des repositories.
-- data/local/ : Room 3, entites, DAO, conversion et base.
-- data/remote/ : client Open Food Facts et modeles reseau.
-- notifications/ : planification des rappels et notifications Android.
+| Besoin | Réponse de FrigoFlow |
+| --- | --- |
+| Suivre ses aliments | Ajout, modification, suppression et recherche par nom ; catégorie, marque facultative, nombre de produits et date limite. |
+| Repérer les priorités | Dates proches ou dépassées, filtres et tris de l’inventaire. |
+| Réduire la saisie | Scan caméra ou saisie d’un code-barres, puis préremplissage depuis Open Food Facts quand le produit est référencé. |
+| Trouver un repas | 30 recettes embarquées, classées selon les ingrédients reconnus et les dates proches ; recherche, filtres et favoris. |
+| Adapter une recette | Portions de 1 à 12 personnes, ajustement des quantités et suivi des étapes dans un mode cuisine dédié. |
+| Compléter les ingrédients | Liste de courses issue des recettes choisies, besoins regroupés, cases à cocher et partage Android sur action explicite. |
+| Limiter les oublis | Rappels facultatifs, délai réglable de 1 à 7 jours et gestion du refus d’autorisation. |
+| Conserver son frigo | Export JSON volontaire et restauration avec aperçu, sans remplacement des produits déjà enregistrés. |
 
-## Ordre de realisation
+L’interface propose un thème clair et un thème sombre. Les photographies culinaires sont embarquées avec leurs crédits.
 
-1. Projet vide execute, depot Git et premier commit reel.
-2. Navigation, inventaire vide et formulaire avec validation.
-3. Dictionnaire de donnees valide, puis Room et CRUD persistant.
-4. Tri par urgence et tests de dates.
-5. Camera, scan, API et gestion des echecs.
-6. Rappels, permissions et tests sur appareil.
-7. Recettes locales et correspondance des ingredients.
-8. Tests de rotation, relance, reseau coupe et refus des permissions.
-9. Finitions, captures reelles, store listing, presentation et bilan IA.
+## Utilisation
 
-Les bonus viennent apres la stabilite du perimetre principal. Ne pas inventer d'historique Git ni de validations.
+1. **Ajouter un produit** : saisir son nom, sa catégorie, sa quantité et sa date. La marque et le stock mesuré sont facultatifs.
+2. **Scanner**, si souhaité : autoriser la caméra au moment du scan ou saisir le code manuellement. Vérifier les informations proposées, puis compléter la quantité et la date.
+3. Consulter les produits à utiliser en priorité et ouvrir **Idées de repas**.
+4. Choisir une recette, ajuster les portions et lancer **Cuisiner pas à pas**. Les ingrédients manquants peuvent être ajoutés à la liste de courses.
+5. Activer les **Rappels** uniquement si l’on souhaite recevoir des notifications.
 
-## Livrables
+## Fonctionnement local et limites
 
-- Code, README avec installation, architecture et captures reelles.
-- AGENTS.md et AI_LOG.md avec bilan reflexif final.
-- store/ : descriptions, icone 512 x 512, au moins quatre captures reelles et politique de confidentialite.
-- Presentation PDF et video de secours pour la demonstration.
+- L’inventaire, les recettes, les favoris et les projets de courses sont utilisables hors ligne. La recherche d’un nouveau code-barres sur Open Food Facts nécessite une connexion ; les résultats déjà mis en cache peuvent servir de repli.
+- Open Food Facts est une base contributive. Un code peut être absent ou incomplet ; l’ajout manuel et la correction des informations restent disponibles. La quantité et la date limite ne sont pas déduites du code-barres.
+- Le nombre de produits ou d’emballages est distinct d’un stock en grammes, millilitres ou unités. Les quantités inconnues sont signalées ; elles ne donnent pas une fausse garantie qu’une recette est entièrement réalisable.
+- Les correspondances utilisent des noms normalisés, des synonymes et les associations choisies dans le formulaire. Un produit commercial peut nécessiter une association manuelle à un ingrédient.
+- Consulter une recette ou terminer ses étapes ne déduit pas automatiquement les aliments du frigo. Les cases de la liste de courses ne modifient pas non plus l’inventaire.
+- Les rappels utilisent WorkManager : leur exécution dépend d’Android et de ses contraintes de veille. L’application limite le résumé à un envoi par date locale ; elle ne promet pas d’heure exacte.
 
-Commandes de verification : `gradlew.bat assembleDebug`, `gradlew.bat testDebugUnitTest`, `gradlew.bat lintDebug`.
-Derniere execution : assembleDebug, testDebugUnitTest et lintDebug reussis.
-Tests sur appareil : installer les APK avec adb install -r puis lancer am instrument, afin de conserver les donnees utilisateur ; voir la commande ci-dessous.
-Les tests de persistance utilisent des bases temporaires distinctes et verifient ajout, modification, suppression, tri et dates apres reouverture.
-InventoryEditingTest verifie le parcours Compose, dont l'annulation de suppression avant confirmation.
-InventoryPriorityTest verifie les quatre libelles et les dates relatives. Les seuils et l'actualisation quotidienne sont decrits dans docs/priorites.md et testes separement.
-ProductScannerTest verifie le decodeur ML Kit sur un EAN genere et le cache apres recreation. ScanNavigationTest verifie le pre-remplissage sans insertion automatique et le repli manuel en cas d'erreur.
+## Architecture et choix techniques
 
-## Recherche produit
+L’interface Compose reçoit des états et des callbacks. Les ViewModels gèrent les opérations et les états d’écran ; les repositories et contrôleurs isolent la persistance, le réseau et les services Android.
 
-Le bouton Scanner ouvre la camera facultative et la saisie de code. Exemple public verifie : 3017620422003 renvoie Nutella et propose Epicerie sucree. Utiliser ce produit pre-remplit le nom et la categorie connue ; cette derniere reste modifiable. La quantite et la date restent a confirmer. Les regles sont dans docs/categories.md.
-Le scan d'un emballage sur une vraie camera reste a tester sur un appareil physique. Sur l'emulateur, la camera affiche sa scene virtuelle ; la saisie du code permet de tester la recherche.
-Les details du cache et de la transmission du code sont dans docs/scan.md.
-Attention : une execution Gradle des tests sur appareil peut desinstaller l'application. Pour conserver les donnees de demonstration, installer les deux APK avec `adb install -r` et lancer les tests via `adb shell am instrument -w -e class fr.paris8.frigoflow.FoodPersistenceTest,fr.paris8.frigoflow.InventoryEditingTest fr.paris8.frigoflow.test/androidx.test.runner.AndroidJUnitRunner`.
+```mermaid
+flowchart LR
+    UI["Interface Compose"] --> VM["ViewModels"]
+    VM --> R["Repositories"]
+    R --> DB["Room : inventaire"]
+    R --> LOCAL["JSON et fichiers locaux"]
+    R --> API["Open Food Facts"]
+    VM --> C["Contrôleur des rappels"]
+    C --> W["WorkManager et notifications Android"]
+```
 
-Room : https://developer.android.com/jetpack/androidx/releases/room3
+| Élément | Choix et justification |
+| --- | --- |
+| Interface et navigation | Jetpack Compose, Material 3 et Navigation 3 ; une seule Activity. |
+| État et lifecycle | ViewModels et StateFlow, collecte liée au lifecycle, `rememberSaveable` pour les saisies et réglages d’interface en cours. |
+| Inventaire | Room 3, DAO et migrations additives ; schémas exportés dans `app/schemas/`. |
+| Recettes | Catalogue JSON embarqué dans `res/raw/recipes.json` : consultation sans réseau ni serveur. |
+| Cache, favoris et courses | Fichiers privés avec écriture atomique ; leur structure convient à ces petits ensembles de données. |
+| Préférences des rappels | SharedPreferences pour deux valeurs simples : activation et délai. |
+| Scan et recherche produit | CameraX, décodage local ML Kit et client HTTP Open Food Facts, avec cache et repli manuel. |
+| Rappels | WorkManager pour la planification et API de notifications Android pour l’affichage. |
 
-## Rappels
+```text
+app/src/main/java/fr/paris8/frigoflow/
+├── navigation/       Destinations et navigation
+├── ui/               Écrans, composants, Route et ViewModels
+├── data/             Modèles, contrats, repositories et sauvegarde
+│   ├── local/        Room et cache de produits
+│   ├── remote/       Client Open Food Facts
+│   └── recipes/      Catalogue, correspondances, stocks et courses
+└── notifications/    Préférences, moteur, planification et notifications
+```
 
-La cloche de l'inventaire ouvre les rappels. Activation volontaire, delai de 1 a 7 jours (2 par defaut) et bouton de notification de test. Android demande l'autorisation a l'activation ; un refus conserve l'acces a l'inventaire et propose les reglages systeme.
+La rotation et les recréations d’activité sont prises en compte pour les saisies, les portions et les étapes en cours. Les aliments, favoris et projets de courses sont persistés séparément. Les flux de données et les règles de migration sont décrits dans [docs/donnees.md](docs/donnees.md).
 
-WorkManager controle les dates periodiquement et apres modification des produits. Un resume au maximum par jour, pour les produits dont la date n'est pas encore depassee. Android peut retarder le controle ; aucun horaire exact n'est garanti. Les regles et limites figurent dans docs/rappels.md.
+## Données et autorisations
 
-Verification manuelle le 22 novembre : refus puis acceptation de la permission, notification native recue, clic vers l'inventaire et reglages conserves apres relance. Aucun produit utilisateur modifie pour ces essais.
+L’application fonctionne sans compte ni backend à héberger. Le code de FrigoFlow n’envoie pas l’inventaire à Open Food Facts : les recherches portent sur les codes-barres. Les images de la caméra servent au décodage local, pas aux requêtes de recherche produit.
 
-Validation du 22 novembre : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (24 tests) et lintDebug reussis ; suite instrumentee complete via adb : 17 tests reussis. Lint signale 23 avertissements et aucune erreur. Dans l'environnement CLI restreint, la signature des tests a utilise une copie locale du certificat de debug existant, hors depot, sans changer la configuration du projet.
+La caméra est facultative et demandée lors de son utilisation. Sur les versions d’Android concernées, l’autorisation des notifications est demandée lors de leur activation. En cas de refus, l’inventaire et l’ajout manuel restent utilisables.
 
-## Idees de repas
+L’export de sauvegarde passe par le sélecteur de fichiers Android et une action volontaire. Il contient les produits, pas les favoris ni les préférences des rappels. La restauration ajoute les identifiants absents sans écraser les lignes existantes. Les sauvegardes Android automatiques sont désactivées.
 
-Depuis l'inventaire, ouvrir Idees de repas puis choisir une carte. Trente recettes en francais sont integrees et disponibles hors ligne. La fiche donne les ingredients, quantites pour deux personnes et etapes ; la liste indique les ingredients reconnus et ceux a prevoir.
+## Compiler et lancer
 
-Les recettes utilisant des produits a date proche passent en tete, puis celles ayant la plus grande proportion d'ingredients reconnus. Dates passees exclues. La reconnaissance repose sur des noms et synonymes explicites ; un nom commercial inconnu peut ne pas correspondre. Une quantite d'inventaire ne garantit pas la quantite necessaire en grammes ou ml. Consulter une recette ne modifie aucun produit. Regles detaillees : docs/recettes.md.
+### Prérequis
 
-Validation apres cet ajout : assembleDebug, assembleDebugAndroidTest, testDebugUnitTest (30 tests) et lintDebug reussis ; suite instrumentee complete via adb : OK (20 tests). Lint : aucune erreur, 24 avertissements. Liste et fiche verifiees sur l'emulateur avec le lait existant, sans modification des produits utilisateur.
+- Android Studio compatible avec les versions fixées dans `gradle/libs.versions.toml` et le wrapper Gradle du projet.
+- Le JDK fourni avec Android Studio, sélectionné comme **Gradle JDK**.
+- Android SDK Platform 37, Platform-Tools et les composants demandés par la synchronisation Gradle.
+- Un téléphone ou un émulateur sous Android 11 / API 30 au minimum.
+- Une connexion pour télécharger le wrapper, les dépendances et les composants SDK lors de la première configuration.
 
-## Identite visuelle et recettes adaptables
+### Dans Android Studio
 
-Palette vert foret, creme et abricot choisie par l'utilisateur, theme sombre assorti, logo original frigo/feuille et icone Android. Sources et exports dans store/logo.svg et store/icon.png (512 x 512). Guide : docs/design.md.
+1. Ouvrir le dossier du projet contenant `settings.gradle.kts`.
+2. Laisser la synchronisation installer les dépendances et les composants SDK nécessaires.
+3. Sélectionner la configuration **app**, puis un téléphone autorisé pour le débogage USB ou un émulateur.
+4. Lancer l’application avec **Run**.
 
-L'accueil propose des compteurs reels, une recherche nom/categorie et des filtres de dates. Les 30 recettes se recherchent par titre ou ingredient et se filtrent par duree (30 minutes ou moins) ou ingredients reconnus.
+### En ligne de commande
 
-Dans une fiche, les boutons moins/plus choisissent 1 a 12 personnes et recalculent les quantites. Le crayon ajuste un ingredient ; les ajustements suivent ensuite les portions. Reinitialiser retrouve les valeurs de la recette pour les portions choisies. L'etat est conserve lors des recreations d'ecran. Les temps de cuisson restent indicatifs ; les quantites d'inventaire restent des unites de produits et ne garantissent pas la masse ou le volume disponible.
+Depuis la racine du projet, sous PowerShell :
 
-Validation de la refonte : assemblages principal et tests, 34 tests unitaires et lint reussis (0 erreur, 30 avertissements). Les 22 cas instrumentes ont ete valides apres reexecution des groupes corriges ; details des deux attentes de test corrigees dans AI_LOG.md. Captures reelles : store/screenshots/accueil.png, recettes.png, recette-portions.png et accueil-sombre.png. Le lait utilisateur est conserve.
+```powershell
+# Si JAVA_HOME n’est pas déjà défini, utiliser le JDK de son installation Android Studio.
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+.\gradlew.bat assembleDebug
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat lintDebug
+```
 
-## Stock et projets de courses
+Sous macOS ou Linux, utiliser les mêmes tâches avec `./gradlew` et un JDK configuré. L’APK de débogage est produit dans `app/build/outputs/apk/debug/app-debug.apk`.
 
-Depuis le formulaire produit, associer si besoin un ingrédient et saisir le stock restant total avec son unité. Les anciennes lignes conservent un stock inconnu. Les fiches calculent les manques selon les portions et les mesures compatibles ; les stocks inconnus restent explicitement a verifier.
+Les chemins du SDK restent dans `local.properties`, généré localement et exclu du dépôt. Les versions des dépendances sont centralisées dans `gradle/libs.versions.toml` ; le wrapper fourni fixe la version de Gradle.
 
-Les coeurs enregistrent les favoris. Filtres favoris et vegetarien combinables avec recherche et duree. Le bouton de courses d'une fiche enregistre ses portions/quantites ; la liste regroupe les besoins avant de soustraire le stock une seule fois. Ajouter deux fois la meme recette remplace ses portions. Cocher une course ne modifie pas le frigo.
+## Vérifications
 
-Details : docs/cuisine.md ; migration additive Room 1 vers 2 : docs/donnees.md. Favoris et projets dans un fichier JSON prive AtomicFile, sans backend.
+Les tests JVM couvrent notamment les dates, les validations, les correspondances d’ingrédients, les portions, les stocks et les erreurs réseau. Les tests Android couvrent les parcours Compose, Room et ses migrations, les refus d’autorisation, les sauvegardes, les rappels et les recréations d’activité.
 
-Validation actuelle : assembleDebug, assembleDebugAndroidTest, 43 tests unitaires et lintDebug reussis (0 erreur, 30 avertissements). 29 cas Android distincts valides, dont migration, persistance et trois nouveaux parcours ; un ancien test de chargement a ete adapte au nouveau consommateur de catalogue puis son groupe a ete relance avec succes. Details dans AI_LOG.md.
+Dernier bilan exécuté, le **2 décembre 2026**, sur la version du correctif d’ouverture des rappels :
+
+| Contrôle | Résultat |
+| --- | --- |
+| Application et APK de tests | Assemblages réussis |
+| Tests unitaires JVM | 53 tests, aucun échec ni erreur |
+| Tests Android ciblés | 12 tests réussis sur Samsung Galaxy A16, Android 15 |
+| Android Lint | Aucune erreur, 18 avertissements |
+
+Le 1er décembre, la version du formulaire plein écran avait aussi validé 53 scénarios Android en deux campagnes. Cette campagne complète n’a pas été répétée après le correctif limité aux rappels ; les résultats datés et incidents sont conservés dans [AI_LOG.md](AI_LOG.md). Les captures de présentation ont été prises le 2 décembre sans modification du code applicatif.
+
+Pour exécuter un ensemble de tests isolés sur un seul téléphone physique connecté, en conservant ses données :
+
+```powershell
+.\gradlew.bat assembleDebugAndroidTest
+adb -d install -r app/build/outputs/apk/debug/app-debug.apk
+adb -d install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb -d shell am instrument -w -e class fr.paris8.frigoflow.InventoryEditingTest,fr.paris8.frigoflow.RecipeNavigationTest,fr.paris8.frigoflow.ReminderOpeningTest,fr.paris8.frigoflow.UiStabilityTest fr.paris8.frigoflow.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Ces scénarios utilisent des repositories fictifs ou des fichiers et bases distincts de l’inventaire utilisateur.
+
+## Évolution par rapport au pitch
+
+Le cœur du pitch est conservé : inventaire local, scan, suivi des dates, rappels et idées de repas. Le suivi des priorités distingue aussi les dates dépassées. Les portions ajustables, les stocks mesurés facultatifs, le mode cuisine, les favoris, la liste de courses et l’export JSON complètent ce parcours.
+
+Deux choix techniques ont été précisés pendant le développement : Navigation 3 pour la navigation, et des préférences simples pour les rappels plutôt qu’une table Room dédiée. Room reste utilisé pour l’inventaire. Les extensions envisagées au pitch, comme le bilingue, les statistiques et un widget, restent des pistes d’évolution.
+
+## Documentation et crédits
+
+- [Fiche de présentation et captures](store/README.md)
+- [Données, migrations et sauvegarde](docs/donnees.md)
+- [Scan et recherche produit](docs/scan.md)
+- [Recettes et correspondances](docs/recettes.md)
+- [Stocks, favoris et courses](docs/cuisine.md)
+- [Rappels](docs/rappels.md)
+- [Photographies : auteurs, sources et licences](docs/photos.md)
+- [Instructions de l’agent](AGENTS.md)
+- [Journal de développement assisté par IA](AI_LOG.md)
+
+Les informations produits proviennent d’[Open Food Facts](https://world.openfoodfacts.org/). Les photographies des recettes sont des illustrations réelles dont les crédits sont conservés dans l’application et dans la documentation. Les sources du logo se trouvent dans [store/logo.svg](store/logo.svg).

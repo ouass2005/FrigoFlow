@@ -68,7 +68,7 @@ class RecipeNavigationTest {
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Votre frigo est vide. Explorez les recettes, puis ajoutez vos produits pour trouver des idées adaptées."))
         compose.onNodeWithText("Votre frigo est vide. Explorez les recettes, puis ajoutez vos produits pour trouver des idées adaptées.").assertIsDisplayed()
         compose.onNodeWithContentDescription("Retour").performClick()
-        compose.onNodeWithText("Votre frigo est vide").assertIsDisplayed()
+        compose.onNodeWithText("Ajoutez vos premiers aliments pour retrouver leur date et des idées de repas au même endroit.").assertIsDisplayed()
     }
 
     @Test fun loadingFailureCanBeRetriedWithoutNetwork() {

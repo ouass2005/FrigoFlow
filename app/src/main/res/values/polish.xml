@@ -1,0 +1,17 @@
+<resources>
+    <string name="food_brand">Marque (facultatif)</string>
+    <string name="food_show_details">Stock et recettes · compléter</string>
+    <string name="food_hide_details">Stock et recettes · réduire</string>
+    <string name="food_choose_date">Choisir cette date</string>
+    <string name="recipe_sufficient_filter">Stock suffisant</string>
+    <string name="recipe_sufficient_hint">Pour les portions indiquées sur les cartes. Les stocks inconnus sont exclus de ce filtre.</string>
+    <string name="recipe_sufficient_badge">Stock renseigné suffisant</string>
+    <string name="recipe_clear_filters">Réinitialiser les filtres</string>
+    <string name="shopping_share">Partager les achats restants</string>
+    <string name="shopping_share_title">Ma liste de courses FrigoFlow</string>
+    <string name="shopping_share_verify">stock à vérifier</string>
+    <string name="shopping_progress">Achats cochés : %1$d sur %2$d</string>
+    <string name="shopping_hide_checked">Masquer les achats cochés</string>
+    <string name="shopping_done">Tous les achats sont cochés. Vous pouvez les réafficher avec le filtre.</string>
+    <string name="reminder_timing_hint">Au maximum un rappel par jour. Android peut retarder l’envoi selon la veille et la batterie ; aucun horaire précis n’est garanti.</string>
+</resources>

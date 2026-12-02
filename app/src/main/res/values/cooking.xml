@@ -28,7 +28,7 @@
     <string name="shopping_plan_summary">%1$s · portions : %2$d</string>
     <string name="shopping_remove_plan">Retirer la recette : %s</string>
     <string name="shopping_all_present">Aucun achat nécessaire d’après le stock connu. Vérifiez vos produits avant de cuisiner.</string>
-    <string name="shopping_add_recipe">Préparer les courses pour cette recette</string>
+    <string name="shopping_add_recipe">Ajouter les ingrédients manquants aux courses</string>
     <string name="shopping_added">Liste de courses mise à jour. Un nouvel ajout de cette recette remplace ses portions.</string>
     <string name="shopping_clear">Vider la liste</string>
     <string name="shopping_clear_confirm">Retirer toutes les recettes de la liste de courses ? Vos favoris et les produits du frigo seront conservés.</string>

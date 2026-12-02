@@ -1,0 +1,272 @@
+{
+  "omelette": {
+    "author": "Anh Nguyen",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/delicious-breakfast-omelette-with-toast-on-a-plate-29186451/",
+    "original": "https://images.pexels.com/photos/29186451/pexels-photo-29186451.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "delicious-breakfast-omelette-with-toast-on-a-plate-29186451",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_omelette.webp"
+  },
+  "crepes": {
+    "author": "Alexandr Kozlenko",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/close-up-of-crepes-thin-pancakes-10150025/",
+    "original": "https://images.pexels.com/photos/10150025/pexels-photo-10150025.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "close-up-of-crepes-thin-pancakes-10150025",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_crepes.webp"
+  },
+  "pain-perdu": {
+    "author": "Daniela Constantini",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/delicious-breakfast-with-toasts-and-berries-on-table-5591730/",
+    "original": "https://images.pexels.com/photos/5591730/pexels-photo-5591730.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "delicious-breakfast-with-toasts-and-berries-on-table-5591730",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_pain_perdu.webp"
+  },
+  "pates-tomate": {
+    "author": "Amine Kübranur Çakıroğlu",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/elegant-fusilli-pasta-with-tomato-sauce-and-basil-39008912/",
+    "original": "https://images.pexels.com/photos/39008912/pexels-photo-39008912.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "elegant-fusilli-pasta-with-tomato-sauce-and-basil-39008912",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_pates_tomate.webp"
+  },
+  "riz-legumes": {
+    "author": "kabita Darlami",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/bowl-of-rice-16872037/",
+    "original": "https://images.pexels.com/photos/16872037/pexels-photo-16872037.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "bowl-of-rice-16872037",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_riz_legumes.webp"
+  },
+  "salade-pois-chiches": {
+    "title": "File:Colorful healthy Chickpea Salad - 49859083608.jpg",
+    "author": "FitTasteTic",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colorful_healthy_Chickpea_Salad_-_49859083608.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Colorful_healthy_Chickpea_Salad_-_49859083608.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_salade_pois_chiches.webp"
+  },
+  "gratin-courgettes": {
+    "author": "Tom Wielspütz",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/meal-with-vegetables-16824040/",
+    "original": "https://images.pexels.com/photos/16824040/pexels-photo-16824040.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "meal-with-vegetables-16824040",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_gratin_courgettes.webp"
+  },
+  "soupe-carottes": {
+    "author": "Iulian Sandu",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/creamy-carrot-soup-with-fresh-herbs-34429655/",
+    "original": "https://images.pexels.com/photos/34429655/pexels-photo-34429655.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "creamy-carrot-soup-with-fresh-herbs-34429655",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_soupe_carottes.webp"
+  },
+  "tartines-tomate": {
+    "author": "Mathias Reding",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/sandwiches-with-mozzarella-and-cherry-tomatoes-11218687/",
+    "original": "https://images.pexels.com/photos/11218687/pexels-photo-11218687.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "sandwiches-with-mozzarella-and-cherry-tomatoes-11218687",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_tartines_tomate.webp"
+  },
+  "pates-champignons": {
+    "title": "File:Creamy Mushroom Pasta.jpg",
+    "author": "Sharon Chen",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Creamy_Mushroom_Pasta.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Creamy_Mushroom_Pasta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_pates_champignons.webp"
+  },
+  "omelette-epinards": {
+    "title": "File:Spinach omelette (3278835124).jpg",
+    "author": "David Pursehouse from Kawasaki, Japan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinach_omelette_(3278835124).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Spinach_omelette_%283278835124%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_omelette_epinards.webp"
+  },
+  "salade-lentilles": {
+    "title": "File:Lentil salad with black olives, carrot, tomatoand red pepper (7520199672).jpg",
+    "author": "Lablascovegmenu from London",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lentil_salad_with_black_olives,_carrot,_tomatoand_red_pepper_(7520199672).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Lentil_salad_with_black_olives%2C_carrot%2C_tomatoand_red_pepper_%287520199672%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_salade_lentilles.webp"
+  },
+  "concombre-yaourt": {
+    "title": "File:Tzatziki IMGP1376.jpg",
+    "author": "Nikodem Nijaki",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tzatziki_IMGP1376.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/33/Tzatziki_IMGP1376.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_concombre_yaourt.webp"
+  },
+  "porridge-banane": {
+    "author": "Iulian Sandu",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/delicious-oatmeal-with-banana-and-raspberry-topping-33874707/",
+    "original": "https://images.pexels.com/photos/33874707/pexels-photo-33874707.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "delicious-oatmeal-with-banana-and-raspberry-topping-33874707",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_porridge_banane.webp"
+  },
+  "pancakes-banane": {
+    "author": "Polina Tankilevitch",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/photo-of-pancakes-with-banana-on-white-ceramic-plate-4725660/",
+    "original": "https://images.pexels.com/photos/4725660/pexels-photo-4725660.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "photo-of-pancakes-with-banana-on-white-ceramic-plate-4725660",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_pancakes_banane.webp"
+  },
+  "compote-pommes": {
+    "author": "Rachel Loughman",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/yellow-baby-food-in-ceramic-bowl-5440958/",
+    "original": "https://images.pexels.com/photos/5440958/pexels-photo-5440958.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "yellow-baby-food-in-ceramic-bowl-5440958",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_compote_pommes.webp"
+  },
+  "chocolat-chaud": {
+    "author": "Abner Velázquez",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/warm-mexican-hot-chocolate-with-cinnamon-34467122/",
+    "original": "https://images.pexels.com/photos/34467122/pexels-photo-34467122.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "warm-mexican-hot-chocolate-with-cinnamon-34467122",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_chocolat_chaud.webp"
+  },
+  "couscous-legumes": {
+    "title": "File:Liat Portal for Foodie Disorder - Algerian Couscous with Vegetables.jpg",
+    "author": "HaJunkiyada",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Algerian_Couscous_with_Vegetables.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/67/Liat_Portal_for_Foodie_Disorder_-_Algerian_Couscous_with_Vegetables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_couscous_legumes.webp"
+  },
+  "poelee-pommes-terre": {
+    "title": "File:Bratkartoffeln 1024 768.jpg",
+    "author": "Eckhard Polesny ( ? Metzecki at de.wikipedia)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bratkartoffeln_1024_768.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Bratkartoffeln_1024_768.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_poelee_pommes_terre.webp"
+  },
+  "oeufs-tomate": {
+    "title": "File:Shakshuka by Calliopejen1.jpg",
+    "author": "Calliopejen1",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/18/Shakshuka_by_Calliopejen1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_oeufs_tomate.webp"
+  },
+  "salade-grecque": {
+    "title": "File:Greek Salad Choriatiki.jpg",
+    "author": "https://www.flickr.com/photos/zone41/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Greek_Salad_Choriatiki.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Greek_Salad_Choriatiki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_salade_grecque.webp"
+  },
+  "croque-monsieur": {
+    "title": "File:Croque Monsieur and salad at Paris Bakery.jpg",
+    "author": "Ruth Hartnup",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Croque_Monsieur_and_salad_at_Paris_Bakery.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/66/Croque_Monsieur_and_salad_at_Paris_Bakery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_croque_monsieur.webp"
+  },
+  "tarte-tomate": {
+    "title": "File:Préparation d'une tarte à la tomate (07) - résultat (gros plan).jpg",
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pr%C3%A9paration_d%27une_tarte_%C3%A0_la_tomate_(07)_-_r%C3%A9sultat_(gros_plan).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/58/Pr%C3%A9paration_d%27une_tarte_%C3%A0_la_tomate_%2807%29_-_r%C3%A9sultat_%28gros_plan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_tarte_tomate.webp"
+  },
+  "riz-petits-pois": {
+    "author": "Nano Erdozain",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/delicious-egg-fried-rice-in-blue-ceramic-bowl-28503581/",
+    "original": "https://images.pexels.com/photos/28503581/pexels-photo-28503581.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "delicious-egg-fried-rice-in-blue-ceramic-bowl-28503581",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_riz_petits_pois.webp"
+  },
+  "veloute-courgettes": {
+    "author": "Bert Christiaens",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/person-pouring-soup-on-white-ceramic-bowl-5555791/",
+    "original": "https://images.pexels.com/photos/5555791/pexels-photo-5555791.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "person-pouring-soup-on-white-ceramic-bowl-5555791",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_veloute_courgettes.webp"
+  },
+  "champignons-ail": {
+    "title": "File:Mushrooms On Toast - North Laine Café 2025-09-08.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Mushrooms_On_Toast_-_North_Laine_Caf%C3%A9_2025-09-08.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/85/Mushrooms_On_Toast_-_North_Laine_Caf%C3%A9_2025-09-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_champignons_ail.webp"
+  },
+  "salade-semoule": {
+    "author": "Anastasia Belousova",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/three-bowls-of-rice-with-tomatoes-3233284/",
+    "original": "https://images.pexels.com/photos/3233284/pexels-photo-3233284.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "three-bowls-of-rice-with-tomatoes-3233284",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_salade_semoule.webp"
+  },
+  "pommes-poelees": {
+    "title": "File:Pomme caramel 2.jpg",
+    "author": "Jpbrigand2",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomme_caramel_2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/96/Pomme_caramel_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_pommes_poelees.webp"
+  },
+  "salade-riz-thon": {
+    "author": "Loren Castillo",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/heathy-food-served-on-a-plate-9218773/",
+    "original": "https://images.pexels.com/photos/9218773/pexels-photo-9218773.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "title": "heathy-food-served-on-a-plate-9218773",
+    "asset": "app/src/main/res/drawable-nodpi/recipe_salade_riz_thon.webp"
+  },
+  "pates-epinards": {
+    "title": "File:Food-pasta-spinach (24218510092).jpg",
+    "author": "www.Pixel.la Free Stock Photos",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Food-pasta-spinach_(24218510092).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Food-pasta-spinach_%2824218510092%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "asset": "recipe_pates_epinards.webp"
+  }
+}

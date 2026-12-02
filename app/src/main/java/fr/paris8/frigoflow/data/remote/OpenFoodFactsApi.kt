@@ -23,41 +23,61 @@ private data class ProductFields(
     @SerialName("categories_tags") val categoryTags: List<String> = emptyList(),
 )
 
-private val productJson = Json { ignoreUnknownKeys = true; coerceInputValues = true }
+private val productJson = Json {
+    ignoreUnknownKeys = true
+    coerceInputValues = true
+}
 
 internal fun parseProductResponse(barcode: String, body: String): ProductInfo? {
     val response = productJson.decodeFromString<ProductResponse>(body)
     if (response.status != 1) return null
     val fields = response.product ?: return null
-    val name = fields.frenchName?.trim()?.takeIf { it.isNotBlank() }
-        ?: fields.name?.trim()?.takeIf { it.isNotBlank() } ?: return null
-    return ProductInfo(barcode, name.take(300), fields.brands.orEmpty().trim().take(200),
-        (fields.categoryHierarchy + fields.categoryTags).distinct().take(256))
+    val name =
+        fields.frenchName?.trim()?.takeIf { it.isNotBlank() }
+            ?: fields.name?.trim()?.takeIf { it.isNotBlank() }
+            ?: return null
+    return ProductInfo(
+        barcode,
+        name.take(300),
+        fields.brands.orEmpty().trim().take(200),
+        (fields.categoryHierarchy + fields.categoryTags).distinct().take(256),
+    )
 }
 
 class OpenFoodFactsApi : ProductApi {
-    override suspend fun find(barcode: String): ProductInfo? = withContext(Dispatchers.IO) {
-        val connection = URL("https://world.openfoodfacts.org/api/v2/product/$barcode.json?fields=product_name,product_name_fr,brands,categories_hierarchy,categories_tags").openConnection() as HttpURLConnection
-        try {
-            connection.connectTimeout = 6_000
-            connection.readTimeout = 6_000
-            connection.setRequestProperty("User-Agent", "FrigoFlow/1.0 (Android; fr.paris8.frigoflow)")
-            connection.setRequestProperty("Accept", "application/json")
-            val status = connection.responseCode
-            if (status == 404) return@withContext null
-            if (status != 200) throw IOException("Product endpoint returned $status")
-            val body = connection.inputStream.bufferedReader().use { reader ->
-                val buffer = CharArray(262_145)
-                var total = 0
-                while (total < buffer.size) {
-                    val count = reader.read(buffer, total, buffer.size - total)
-                    if (count < 0) break
-                    total += count
-                }
-                if (total == buffer.size) throw IOException("Product response too large")
-                String(buffer, 0, total)
+    override suspend fun find(barcode: String): ProductInfo? =
+        withContext(Dispatchers.IO) {
+            val connection =
+                URL(
+                        "https://world.openfoodfacts.org/api/v2/product/$barcode.json?fields=product_name,product_name_fr,brands,categories_hierarchy,categories_tags",
+                    )
+                    .openConnection() as HttpURLConnection
+            try {
+                connection.connectTimeout = 6_000
+                connection.readTimeout = 6_000
+                connection.setRequestProperty(
+                    "User-Agent",
+                    "FrigoFlow/1.0 (Android; fr.paris8.frigoflow)",
+                )
+                connection.setRequestProperty("Accept", "application/json")
+                val status = connection.responseCode
+                if (status == 404) return@withContext null
+                if (status != 200) throw IOException("Product endpoint returned $status")
+                val body =
+                    connection.inputStream.bufferedReader().use { reader ->
+                        val buffer = CharArray(262_145)
+                        var total = 0
+                        while (total < buffer.size) {
+                            val count = reader.read(buffer, total, buffer.size - total)
+                            if (count < 0) break
+                            total += count
+                        }
+                        if (total == buffer.size) throw IOException("Product response too large")
+                        String(buffer, 0, total)
+                    }
+                parseProductResponse(barcode, body)
+            } finally {
+                connection.disconnect()
             }
-            parseProductResponse(barcode, body)
-        } finally { connection.disconnect() }
-    }
+        }
 }

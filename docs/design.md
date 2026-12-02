@@ -13,3 +13,16 @@ Les commandes conservent leurs libelles accessibles ; les illustrations decorati
 ## Captures reelles
 
 Accueil clair et sombre, catalogue et fiche pour quatre personnes : store/screenshots/. Captures prises sur l'emulateur avec le lait deja present ; aucun aliment de demonstration ajoute a la base utilisateur. Le mode sombre de l'emulateur a ete restaure apres verification.
+
+## 28 novembre — Photographies demandées par l'utilisateur
+
+Les illustrations vectorielles restent décoratives sur l'accueil. Les recettes utilisent désormais des photographies réelles embarquées, avec descriptifs, mention de présentation indicative et crédits accessibles. Sources, auteurs, licences et conversions : photos.md.
+
+### Sélection des photographies
+Préférence utilisateur confirmée pour de vraies photographies. Douze clichés remplacés après examen d'une planche au format des cartes : lumière plus douce, sujet identifiable, présentation soignée. Les images restent des illustrations ; les ingrédients et quantités de la fiche font référence. Les sources et licences individuelles figurent dans photos.md ; photo-sources.json conserve les métadonnées.
+
+### Cuisine guidée et filtres discrets
+Les filtres sont repliés initialement. Le bouton affiche leur nombre actif ; replier conserve la sélection, la recherche et la remise à zéro restent accessibles. Le mode cuisine affiche une seule étape avec grands boutons précédent/validation. Il partage les étapes cochées de la fiche et conserve son état à la recréation ; quitter reprend la fiche sans toucher au stock. L’écran reste allumé pendant ce mode.
+
+### Finitions et compréhension des suggestions
+Les cartes de produits reçoivent un contour discret, des espacements plus généreux et des compteurs à accents de couleur. Champs de formulaire arrondis sur fond doux, champ date dessiné spécifiquement et raccourci recettes illustré. Les cartes de recettes et les fiches explicitent les ingrédients réellement reconnus et les dates proches ; un rappel distingue reconnaissance et suffisance des quantités. L’écran sauvegarde utilise deux panneaux clairs, création et restauration, dans les deux palettes.

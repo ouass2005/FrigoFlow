@@ -1,0 +1,62 @@
+<resources>
+    <string name="recipe_desc_omelette" formatted="false">Une omelette moelleuse au fromage, prête en quelques minutes.</string>
+    <string name="recipe_credit_omelette" formatted="false">Photo : Anh Nguyen · Pexels License</string>
+    <string name="recipe_desc_crepes" formatted="false">Des crêpes fines à préparer avec de la farine, des œufs et du lait.</string>
+    <string name="recipe_credit_crepes" formatted="false">Photo : Alexandr Kozlenko · Pexels License</string>
+    <string name="recipe_desc_pain_perdu" formatted="false">Du pain doré au beurre pour donner une seconde vie aux tranches restantes.</string>
+    <string name="recipe_credit_pain_perdu" formatted="false">Photo : Daniela Constantini · Pexels License</string>
+    <string name="recipe_desc_pates_tomate" formatted="false">Des pâtes enrobées de sauce tomate et d’oignon, pour un repas simple.</string>
+    <string name="recipe_credit_pates_tomate" formatted="false">Photo : Amine Kübranur Çakıroğlu · Pexels License</string>
+    <string name="recipe_desc_riz_legumes" formatted="false">Du riz avec des carottes et des courgettes, réunis dans une poêlée colorée.</string>
+    <string name="recipe_credit_riz_legumes" formatted="false">Photo : kabita Darlami · Pexels License</string>
+    <string name="recipe_desc_salade_pois_chiches" formatted="false">Une salade de pois chiches et de tomates, relevée de citron.</string>
+    <string name="recipe_credit_salade_pois_chiches" formatted="false">Photo : FitTasteTic · CC BY-SA 2.0</string>
+    <string name="recipe_desc_gratin_courgettes" formatted="false">Des courgettes fondantes sous une couche de fromage gratiné.</string>
+    <string name="recipe_credit_gratin_courgettes" formatted="false">Photo : Tom Wielspütz · Pexels License</string>
+    <string name="recipe_desc_soupe_carottes" formatted="false">Une soupe douce de carottes et de pommes de terre.</string>
+    <string name="recipe_credit_soupe_carottes" formatted="false">Photo : Iulian Sandu · Pexels License</string>
+    <string name="recipe_desc_tartines_tomate" formatted="false">Du pain, des tomates et du fromage, passés au four pour des tartines dorées.</string>
+    <string name="recipe_credit_tartines_tomate" formatted="false">Photo : Mathias Reding · Pexels License</string>
+    <string name="recipe_desc_pommes_poelees" formatted="false">Des morceaux de pommes dorés au beurre et légèrement caramélisés.</string>
+    <string name="recipe_credit_pommes_poelees" formatted="false">Photo : Jpbrigand2 · CC BY-SA 4.0</string>
+    <string name="recipe_desc_pates_champignons" formatted="false">Des pâtes aux champignons dans une sauce crémeuse.</string>
+    <string name="recipe_credit_pates_champignons" formatted="false">Photo : Sharon Chen · CC BY 3.0</string>
+    <string name="recipe_desc_omelette_epinards" formatted="false">Des œufs, des épinards et du fromage pour une omelette généreuse.</string>
+    <string name="recipe_credit_omelette_epinards" formatted="false">Photo : David Pursehouse from Kawasaki, Japan · CC BY 2.0</string>
+    <string name="recipe_desc_salade_riz_thon" formatted="false">Une salade de riz au thon et aux tomates, assaisonnée au citron.</string>
+    <string name="recipe_credit_salade_riz_thon" formatted="false">Photo : Loren Castillo · Pexels License</string>
+    <string name="recipe_desc_salade_lentilles" formatted="false">Des lentilles et des carottes avec une vinaigrette citronnée.</string>
+    <string name="recipe_credit_salade_lentilles" formatted="false">Photo : Lablascovegmenu from London · CC BY 2.0</string>
+    <string name="recipe_desc_concombre_yaourt" formatted="false">Des morceaux de concombre dans une sauce au yaourt et au citron.</string>
+    <string name="recipe_credit_concombre_yaourt" formatted="false">Photo : Nikodem Nijaki · CC BY-SA 3.0</string>
+    <string name="recipe_desc_porridge_banane" formatted="false">Des flocons d’avoine au lait avec de la banane, pour un bol réconfortant.</string>
+    <string name="recipe_credit_porridge_banane" formatted="false">Photo : Iulian Sandu · Pexels License</string>
+    <string name="recipe_desc_pancakes_banane" formatted="false">Des pancakes moelleux à la banane, à cuire doucement à la poêle.</string>
+    <string name="recipe_credit_pancakes_banane" formatted="false">Photo : Polina Tankilevitch · Pexels License</string>
+    <string name="recipe_desc_compote_pommes" formatted="false">Des pommes doucement cuites, à écraser selon la texture souhaitée.</string>
+    <string name="recipe_credit_compote_pommes" formatted="false">Photo : Rachel Loughman · Pexels License</string>
+    <string name="recipe_desc_chocolat_chaud" formatted="false">Du chocolat fondu dans du lait chaud, pour une boisson onctueuse.</string>
+    <string name="recipe_credit_chocolat_chaud" formatted="false">Photo : Abner Velázquez · Pexels License</string>
+    <string name="recipe_desc_couscous_legumes" formatted="false">De la semoule avec des courgettes, des carottes et des pois chiches.</string>
+    <string name="recipe_credit_couscous_legumes" formatted="false">Photo : HaJunkiyada · CC BY-SA 4.0</string>
+    <string name="recipe_desc_poelee_pommes_terre" formatted="false">Des pommes de terre dorées à la poêle avec de l’oignon.</string>
+    <string name="recipe_credit_poelee_pommes_terre" formatted="false">Photo : Eckhard Polesny ( ? Metzecki at de.wikipedia) · Public domain</string>
+    <string name="recipe_desc_oeufs_tomate" formatted="false">Des œufs cuits dans une sauce tomate à l’oignon.</string>
+    <string name="recipe_credit_oeufs_tomate" formatted="false">Photo : Calliopejen1 · CC BY-SA 3.0</string>
+    <string name="recipe_desc_salade_grecque" formatted="false">Des tomates, du concombre et de la feta pour une salade fraîche.</string>
+    <string name="recipe_credit_salade_grecque" formatted="false">Photo : https://www.flickr.com/photos/zone41/ · CC BY 2.0</string>
+    <string name="recipe_desc_croque_monsieur" formatted="false">Du pain garni de jambon et de fromage, doré pour un repas rapide.</string>
+    <string name="recipe_credit_croque_monsieur" formatted="false">Photo : Ruth Hartnup · CC BY 2.0</string>
+    <string name="recipe_desc_tarte_tomate" formatted="false">Une pâte feuilletée croustillante garnie de tomates et de fromage.</string>
+    <string name="recipe_credit_tarte_tomate" formatted="false">Photo : Benoît Prieur · CC0</string>
+    <string name="recipe_desc_riz_petits_pois" formatted="false">Du riz sauté avec des petits pois et des œufs.</string>
+    <string name="recipe_credit_riz_petits_pois" formatted="false">Photo : Nano Erdozain · Pexels License</string>
+    <string name="recipe_desc_veloute_courgettes" formatted="false">Un velouté de courgettes et de pommes de terre, adouci de crème.</string>
+    <string name="recipe_credit_veloute_courgettes" formatted="false">Photo : Bert Christiaens · Pexels License</string>
+    <string name="recipe_desc_champignons_ail" formatted="false">Des champignons sautés à l’ail sur des tranches de pain grillé.</string>
+    <string name="recipe_credit_champignons_ail" formatted="false">Photo : Andy Li · CC0</string>
+    <string name="recipe_desc_pates_epinards" formatted="false">Des pâtes avec des épinards et de la feta émiettée.</string>
+    <string name="recipe_credit_pates_epinards" formatted="false">Photo : www.Pixel.la Free Stock Photos · CC0</string>
+    <string name="recipe_desc_salade_semoule" formatted="false">Une salade de semoule, tomate et concombre, assaisonnée au citron.</string>
+    <string name="recipe_credit_salade_semoule" formatted="false">Photo : Anastasia Belousova · Pexels License</string>
+</resources>

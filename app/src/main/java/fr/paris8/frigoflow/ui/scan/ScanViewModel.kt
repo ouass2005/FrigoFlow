@@ -12,13 +12,18 @@ import kotlinx.coroutines.launch
 
 data class ScanState(val loading: Boolean = false, val result: LookupResult? = null)
 
-class ScanViewModel(private val repository: ProductLookupRepository, private val saved: SavedStateHandle) : ViewModel() {
+class ScanViewModel(
+    private val repository: ProductLookupRepository,
+    private val saved: SavedStateHandle,
+) : ViewModel() {
     val code = saved.getStateFlow("barcode", "")
     private val mutableState = MutableStateFlow(ScanState())
     val state = mutableState.asStateFlow()
     private var request: Job? = null
 
-    init { if (saved.get<Boolean>("submitted") == true) lookup(code.value) }
+    init {
+        if (saved.get<Boolean>("submitted") == true) lookup(code.value)
+    }
 
     fun editCode(value: String) {
         request?.cancel()
@@ -32,8 +37,12 @@ class ScanViewModel(private val repository: ProductLookupRepository, private val
         saved["barcode"] = value.trim()
         saved["submitted"] = true
         mutableState.value = ScanState(loading = true)
-        request = viewModelScope.launch { mutableState.value = ScanState(result = repository.lookup(code.value)) }
+        request = viewModelScope.launch {
+            mutableState.value = ScanState(result = repository.lookup(code.value))
+        }
     }
 
-    fun reset() { editCode("") }
+    fun reset() {
+        editCode("")
+    }
 }

@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
 import fr.paris8.frigoflow.data.Food
 import fr.paris8.frigoflow.data.FoodCategory
@@ -29,9 +30,9 @@ class InventoryCategoryTest {
                     prefillName = "Produit", prefillCategory = FoodCategory.SWEET_GROCERY.name)
             }
         }
-        compose.onNodeWithText("Épicerie sucrée").assertIsDisplayed()
+        compose.onNodeWithText("Épicerie sucrée").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("category_picker").performClick()
-        compose.onNodeWithText("Produits laitiers").performClick()
+        compose.onNodeWithText("Produits laitiers").performScrollTo().performClick()
         compose.onNodeWithText("Enregistrer").performClick()
         compose.runOnIdle { assertEquals("Produits laitiers", stored) }
     }
@@ -47,7 +48,7 @@ class InventoryCategoryTest {
             }
         }
         compose.onNodeWithText("Produit ancien").performClick()
-        compose.onNodeWithText("Ma catégorie").assertIsDisplayed()
+        compose.onNodeWithText("Ma catégorie").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Enregistrer").performClick()
         compose.runOnIdle { assertEquals("Ma catégorie", stored) }
     }

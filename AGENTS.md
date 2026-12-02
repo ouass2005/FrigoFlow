@@ -1,9 +1,13 @@
 # Instructions FrigoFlow
 
+Ce fichier définit les règles à suivre par Codex lorsqu’il intervient comme outil d’assistance au développement de FrigoFlow. Cette assistance porte sur l’implémentation, la recherche de solutions techniques et la correction des bugs, en tenant compte des fonctionnalités demandées, des choix visuels et des retours d’essais. Les étapes représentatives, les décisions et les vérifications sont présentées dans AI_LOG.md.
+
 - Kotlin et Jetpack Compose avec Material 3 ; une seule Activity.
 - Suivre Navigation 3 et Room 3 comme presentes dans les cours fournis.
 - Verifier les versions compatibles avant de modifier Gradle ; centraliser les versions dans libs.versions.toml.
 - Separer navigation, UI, ViewModel et repositories. Aucun acces DAO ou reseau dans les composables.
+- Placer chaque ViewModel dans son fichier *ViewModel.kt ; les Route relient les dependances aux ecrans, les composants UI recoivent des valeurs et callbacks.
+- Formater le Kotlin avec des retraits de 4 espaces et des appels multilignes lisibles ; preferer les arguments nommes dans les longues listes de callbacks.
 - Exposer des StateFlow en lecture seule ; collecter avec collectAsStateWithLifecycle.
 - Conserver les saisies utiles lors des recreations avec SavedStateHandle ou rememberSaveable selon leur portee.
 - Entites et DAO dans data/local ; les ecrans recoivent des modeles metier.
@@ -43,7 +47,7 @@
 ## Identite et portions
 
 - Palette FrigoFlow fixe vert foret/creme/abricot, avec variante sombre ; ne pas laisser les couleurs dynamiques Android remplacer cette identite.
-- Garder les sources du logo vectoriel et l'icone Android coherentes. Les illustrations sont decoratives, pas des photos de plats.
+- Garder les sources du logo vectoriel et l'icone Android coherentes. Les illustrations d'accueil sont decoratives ; les recettes utilisent les vraies photographies demandees par l'utilisateur, avec credits et licences dans docs/photos.md.
 - Quantites des recettes numeriques avec unites distinctes. Ne pas arrondir les ingredients comptes a l'entier ; ne pas multiplier les temps de cuisson par le nombre de personnes.
 - Portions 1 a 12 ; ajustements manuels sauvegardes dans l'etat de la fiche, sans modification de l'inventaire. Refuser les valeurs invalides et tester la restauration d'etat.
 
@@ -55,3 +59,13 @@
 - Agreger les besoins de plusieurs recettes avant soustraction du stock. Remplacer un projet de meme recette, ne pas le doubler. Les coches ne modifient pas le frigo.
 - Favoris et courses : AtomicFile, acces IO et mutex ; une lecture corrompue doit signaler une erreur et preserver le fichier.
 - Les etiquettes vegetariennes sont explicites et verifiees selon les ingredients du catalogue ; ne pas les deviner d'apres le titre.
+
+## Sauvegarde volontaire
+
+- Les copies de produits passent par l'export JSON explicite et la restauration confirmee ; ne jamais ecraser un produit existant a l'import.
+- Les sauvegardes automatiques Android et les transferts automatiques sont exclus explicitement dans le manifeste et les deux fichiers de regles. Ne pas modifier ce choix sans mettre a jour docs/donnees.md et les tests associes.
+
+## Journal et bilan personnel
+
+- Conserver le bilan réflexif personnel en dernière section de AI_LOG.md ; insérer les nouvelles entrées de développement avant ce bilan.
+- Fonder le bilan sur les réponses de l'utilisateur et les événements vérifiés. Ne pas lui attribuer une maîtrise du code, des choix ou des apprentissages qu'il n'a pas confirmés.

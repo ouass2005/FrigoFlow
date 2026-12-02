@@ -25,11 +25,10 @@
     <string name="reminder_save_error">Impossible de mettre à jour les rappels. Réessayez.</string>
     <string name="my_fridge">Mon frigo</string>
     <string name="add_food">Ajouter un produit</string>
-    <string name="empty_title">Votre frigo est vide</string>
-    <string name="empty_body">Aucun produit enregistré pour le moment.</string>
+
     <string name="food_name">Nom du produit</string>
     <string name="category">Catégorie</string>
-    <string name="choose_category">Choisir une catégorie</string>
+
     <string name="category_suggestion">Catégorie suggérée : %1$s</string>
     <string name="category_produce">Fruits et légumes</string>
     <string name="category_dairy">Produits laitiers</string>

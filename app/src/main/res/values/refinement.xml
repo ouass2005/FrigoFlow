@@ -1,0 +1,13 @@
+<resources>
+    <string name="home_compact_headline">Votre frigo, bien pensé.</string>
+    <string name="inventory_sort_date">Date la plus proche</string>
+    <string name="inventory_sort_name">Nom de A à Z</string>
+    <string name="inventory_categories">Toutes les catégories</string>
+    <string name="inventory_reset">Effacer les filtres</string>
+    <string name="inventory_clear_search">Effacer la recherche</string>
+
+    <string name="recipe_steps_progress">Préparation : %1$d sur %2$d étapes</string>
+    <string name="recipe_step_toggle">Étape %1$d : %2$s</string>
+    <string name="recipe_steps_reset">Recommencer la préparation</string>
+    <string name="recipe_steps_done">Tout est prêt. Bon appétit !</string>
+</resources>

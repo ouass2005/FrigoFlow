@@ -37,13 +37,16 @@ class CookingFeatureTest {
         compose.setContent { FrigoFlowTheme { RecipeScreen(state, null, {}, {}, {}, onFavorite = {}) } }
         compose.onNodeWithText("Une recette, un ingrédient…").performTextReplacement("croque")
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("recipe_croque-monsieur"))
+        compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("recipe_filters_toggle"))
+        compose.onNodeWithTag("recipe_filters_toggle").performClick()
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Végétarien"))
         compose.onNodeWithText("Végétarien").performClick()
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Aucune recette ne correspond. Essayez un autre mot ou retirez un filtre."))
         compose.onNodeWithText("Aucune recette ne correspond. Essayez un autre mot ou retirez un filtre.").assertIsDisplayed()
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Végétarien"))
         compose.onNodeWithText("Végétarien").performClick()
-        compose.onNodeWithText("Mes favoris").performScrollTo().performClick()
+        compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Mes favoris"))
+        compose.onNodeWithText("Mes favoris").performClick()
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Une recette, un ingrédient…"))
         compose.onNodeWithText("Une recette, un ingrédient…").performTextReplacement("crepes")
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("recipe_crepes"))
@@ -57,6 +60,7 @@ class CookingFeatureTest {
         compose.setContent { FrigoFlowTheme { InventoryRoute(foods, recipes = recipes) } }
         compose.onNodeWithTag("inventory_list").performScrollToNode(hasText("Marque test"))
         compose.onNodeWithText("Marque test").performClick()
+        compose.onNodeWithText("Stock et recettes · compléter").performScrollTo().performClick()
         compose.onNodeWithText("Ingrédient pour les recettes").performScrollTo().performClick()
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Lait").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Lait").performScrollTo().performClick()
@@ -79,16 +83,18 @@ class CookingFeatureTest {
         compose.onNodeWithText("Idées de repas").performClick()
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Une recette, un ingrédient…").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Une recette, un ingrédient…").performTextReplacement("crêpes")
+        compose.onNodeWithText("Une recette, un ingrédient…").performImeAction()
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("recipe_crepes"))
         compose.onNodeWithContentDescription("Ajouter aux favoris : Crêpes maison").performClick()
         compose.waitUntil(15_000) { "crepes" in cooking.state.value.favorites }
+        compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("recipe_crepes"))
         compose.onNodeWithTag("recipe_crepes").performClick()
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Il manque 150 ml"))
         compose.onNodeWithText("Il manque 150 ml").assertIsDisplayed()
         compose.onNodeWithTag("recipes_list").performScrollToNode(hasTestTag("servings_increase"))
         compose.onNodeWithTag("servings_increase").performClick().performClick()
-        compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Préparer les courses pour cette recette"))
-        compose.onNodeWithText("Préparer les courses pour cette recette").performClick()
+        compose.onNodeWithTag("recipes_list").performScrollToNode(hasText("Ajouter les ingrédients manquants aux courses"))
+        compose.onNodeWithText("Ajouter les ingrédients manquants aux courses").performClick()
         compose.waitUntil(15_000) { cooking.state.value.plans.singleOrNull()?.servings == 4 }
         compose.onNodeWithContentDescription("Liste de courses").performClick()
         compose.waitUntil(15_000) { compose.onAllNodesWithTag("shopping_list").fetchSemanticsNodes().isNotEmpty() }

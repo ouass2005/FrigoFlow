@@ -9,8 +9,11 @@ class ReminderScheduler(context: Context) {
 
     fun reconcile(enabled: Boolean) {
         if (enabled) {
-            work.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP,
-                PeriodicWorkRequestBuilder<ExpiryReminderWorker>(12, TimeUnit.HOURS).build())
+            work.enqueueUniquePeriodicWork(
+                PERIODIC,
+                ExistingPeriodicWorkPolicy.KEEP,
+                PeriodicWorkRequestBuilder<ExpiryReminderWorker>(12, TimeUnit.HOURS).build(),
+            )
             checkSoon()
         } else {
             work.cancelUniqueWork(PERIODIC)
@@ -19,7 +22,11 @@ class ReminderScheduler(context: Context) {
     }
 
     fun checkSoon() {
-        work.enqueueUniqueWork(CHECK, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<ExpiryReminderWorker>().build())
+        work.enqueueUniqueWork(
+            CHECK,
+            ExistingWorkPolicy.KEEP,
+            OneTimeWorkRequestBuilder<ExpiryReminderWorker>().build(),
+        )
     }
 
     companion object {

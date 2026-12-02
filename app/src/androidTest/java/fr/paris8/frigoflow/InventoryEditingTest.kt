@@ -3,6 +3,7 @@ package fr.paris8.frigoflow
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import fr.paris8.frigoflow.data.Food
@@ -39,16 +40,16 @@ class InventoryEditingTest {
         compose.setContent { FrigoFlowTheme { InventoryRoute(repository) } }
         compose.onNodeWithText("Lait").performClick()
         compose.onNodeWithText("Quantité (1 à 999)").performTextReplacement("3")
-        compose.onNodeWithText("Supprimer le produit").performClick()
+        compose.onNodeWithText("Supprimer le produit").performScrollTo().performClick()
         compose.onNodeWithText("Annuler").performClick()
         assertEquals(1, repository.foods.value.single().quantity)
         compose.onNodeWithText("Enregistrer").performClick()
         compose.onNodeWithText("Frais · Quantité : 3").assertIsDisplayed()
         assertEquals("milk", repository.foods.value.single().id)
         compose.onNodeWithText("Lait").performClick()
-        compose.onNodeWithText("Supprimer le produit").performClick()
+        compose.onNodeWithText("Supprimer le produit").performScrollTo().performClick()
         compose.onNodeWithText("Supprimer").performClick()
-        compose.onNodeWithText("Votre frigo est vide").assertIsDisplayed()
+        compose.onNodeWithText("Ajoutez vos premiers aliments pour retrouver leur date et des idées de repas au même endroit.").assertIsDisplayed()
         compose.onNodeWithText("Lait").assertDoesNotExist()
     }
 }

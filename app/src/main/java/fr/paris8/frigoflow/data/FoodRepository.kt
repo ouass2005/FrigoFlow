@@ -13,11 +13,18 @@ data class Food(
     val ingredientId: String? = null,
     val stockAmount: Double? = null,
     val stockUnit: String? = null,
+    val brand: String? = null,
 )
 
 interface FoodRepository {
     val foods: Flow<List<Food>>
+
     suspend fun add(food: Food)
+
     suspend fun update(food: Food): Boolean
+
     suspend fun delete(id: String): Boolean
+
+    suspend fun importBackup(foods: List<Food>): Int =
+        throw UnsupportedOperationException("Backup import unavailable")
 }

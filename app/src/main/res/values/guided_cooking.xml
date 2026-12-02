@@ -1,0 +1,17 @@
+<resources>
+    <string name="recipe_filters">Filtres</string>
+    <string name="recipe_filters_active">Filtres · %1$d</string>
+    <string name="recipe_filters_show">Afficher les filtres</string>
+    <string name="recipe_filters_hide">Replier les filtres</string>
+    <string name="cooking_mode_start">Cuisiner pas à pas</string>
+    <string name="cooking_mode_title">En cuisine</string>
+    <string name="cooking_mode_close">Revenir à la fiche</string>
+    <string name="cooking_mode_step">Étape %1$d sur %2$d</string>
+    <string name="cooking_mode_previous">Précédente</string>
+    <string name="cooking_mode_next">Valider et continuer</string>
+    <string name="cooking_mode_finish">Terminer la recette</string>
+    <string name="cooking_mode_done">À table !</string>
+    <string name="cooking_mode_done_message">Toutes les étapes sont validées. Bon appétit !</string>
+    <string name="cooking_mode_saved">Votre avancement est conservé dans la fiche.</string>
+    <string name="cooking_mode_light">L’écran reste allumé pendant ce mode.</string>
+</resources>

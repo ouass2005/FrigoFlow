@@ -1,0 +1,19 @@
+<resources>
+    <string name="form_eyebrow">MON FRIGO · NOUVEAU PRODUIT</string>
+    <string name="form_intro">Les informations essentielles, puis le stock si vous le connaissez.</string>
+    <string name="form_identity">01 · Le produit</string>
+    <string name="form_storage">02 · Quantité et date</string>
+    <string name="form_details">03 · Pour vos recettes</string>
+    <string name="form_next">Enregistrer et ajouter un autre</string>
+    <string name="form_saved">Produit enregistré. Vous pouvez ajouter le suivant.</string>
+    <string name="consume_food">Marquer comme consommé : %s</string>
+    <string name="consume_label">Consommé</string>
+    <string name="consume_done">%s a été retiré du frigo.</string>
+    <string name="undo_action">Annuler</string>
+    <string name="select_hint">Choisissez une option</string>
+    <string name="recipe_compact_title">À cuisiner aujourd’hui.</string>
+    <plurals name="inventory_results">
+        <item quantity="one">%1$d sur %2$d produit</item>
+        <item quantity="other">%1$d sur %2$d produits</item>
+    </plurals>
+</resources>

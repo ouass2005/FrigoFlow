@@ -1,14 +1,13 @@
 <resources>
     <string name="recipes_title">Idées de repas</string>
     <string name="recipe_detail_title">La recette</string>
-    <string name="recipes_intro">Des recettes simples, intégrées à FrigoFlow et disponibles hors ligne.</string>
+
     <string name="recipes_empty_fridge">Votre frigo est vide. Explorez les recettes, puis ajoutez vos produits pour trouver des idées adaptées.</string>
     <string name="recipes_no_match">Aucun ingrédient reconnu pour le moment. Vous pouvez quand même explorer toutes les recettes.</string>
     <string name="recipes_ranking">En tête : les dates proches, puis la proportion d’ingrédients reconnus.</string>
     <string name="recipes_error">Impossible de charger les recettes. Réessayez.</string>
     <string name="recipe_available_count">Avec votre frigo : %1$d / %2$d</string>
-    <string name="recipe_all_present">Tous les ingrédients sont reconnus. Vérifiez les quantités.</string>
-    <string name="recipe_missing_preview">À prévoir : %1$s</string>
+
     <string name="recipe_not_found">Cette recette est introuvable. Revenez à la liste.</string>
     <string name="recipe_quantities_note">Les manques sont calculés avec le stock restant renseigné. Les quantités inconnues restent à vérifier. Pour une fraction d’œuf, battez-le puis prélevez la part nécessaire. Ajuster la recette ne modifie pas votre stock.</string>
     <string name="recipe_ingredients">Ingrédients</string>
@@ -17,7 +16,7 @@
     <string name="recipe_missing">À prévoir · aucun stock disponible reconnu</string>
     <string name="recipe_seasoning">Eau, sel et poivre à ajuster selon la préparation et vos goûts.</string>
     <string name="recipe_steps">Préparation</string>
-    <string name="recipe_step">%1$d. %2$s</string>
+
     <string name="recipe_inventory_note">La reconnaissance utilise des noms courants ou vos correspondances explicites. Vous pouvez la corriger dans le formulaire du produit. Les produits à date dépassée sont exclus. Consulter cette recette ne modifie pas votre inventaire.</string>
     <plurals name="recipe_urgent_count">
         <item quantity="one">%d ingrédient à date proche (aujourd’hui à J+2)</item>

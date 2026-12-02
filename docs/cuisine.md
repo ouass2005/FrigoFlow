@@ -19,3 +19,14 @@ Le bouton d'une fiche enregistre les portions et les quantites ajustees. Chaque 
 Les besoins a stock incertain sont marques a verifier avant achat. Les cases ne changent pas l'inventaire ; il faut renseigner les produits achetes dans le frigo. Les nouvelles quantites de besoin ont de nouvelles cles de coche pour ne pas conserver une validation obsolete. Modifier un projet retire les coches existantes. Retirer une recette recalcule les besoins ; Vider la liste demande confirmation et preserve les favoris et aliments.
 
 Stockage : cooking.json prive versionne, AtomicFile sous mutex et publication Flow apres ecriture reussie. Les erreurs ne sont pas transformees en liste vide. Pas de serveur ni transmission des stocks, favoris ou courses a Open Food Facts.
+
+## Finitions des parcours
+
+Les filtres de recettes reviennent à la ligne sur petit écran. « À utiliser vite » conserve les recettes utilisant un produit à date proche. « Stock suffisant » exige des quantités connues et suffisantes pour tous les ingrédients, pour les portions affichées sur les cartes. Réinitialiser efface tous les filtres et la recherche.
+
+Les courses affichent la progression et peuvent masquer les achats cochés. Le partage Android contient uniquement les achats restants, avec la mention de stock incertain si nécessaire ; il ouvre le sélecteur Android sur action explicite, sans envoi automatique.
+
+## Mode cuisine
+Depuis une fiche, « Cuisiner pas à pas » ouvre une préparation guidée. Chaque validation coche l’étape correspondante ; « Précédente » permet de la relire sans la décocher. Le retour à la fiche conserve l’avancement ; rouvrir reprend à la première étape non cochée. Une préparation déjà terminée affiche sa confirmation ; « Recommencer la préparation » dans la fiche remet les cases à zéro. Les portions choisies restent affichées et aucun aliment n’est déduit automatiquement. Le mode et l’étape résistent à une recréation d’activité. Le maintien de l’écran allumé est limité au mode guidé visible.
+
+Dans la liste, « Filtres » ouvre ou replie les critères. Un compteur indique les filtres actifs lorsqu’ils sont cachés. La recherche reste visible et la remise à zéro efface recherche et critères.

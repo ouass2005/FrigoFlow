@@ -1,0 +1,26 @@
+<resources>
+    <string name="backup_title">Sauvegarde du frigo</string>
+    <string name="backup_headline">Votre frigo vous suit.</string>
+    <string name="backup_intro">Gardez une copie de vos produits pour les retrouver sur un autre téléphone.</string>
+    <string name="backup_export_title">Créer une copie</string>
+    <string name="backup_export_hint">Choisissez où enregistrer votre fichier de sauvegarde.</string>
+    <string name="backup_export">Enregistrer mon frigo</string>
+    <string name="backup_restore_title">Retrouver mes produits</string>
+    <string name="backup_restore_hint">Ouvrez une sauvegarde FrigoFlow. Vos produits actuels seront conservés.</string>
+    <string name="backup_restore">Choisir une sauvegarde</string>
+    <string name="backup_exported">Votre sauvegarde est enregistrée.</string>
+    <string name="backup_imported">Nouveaux produits : %1$d · Déjà présents : %2$d.</string>
+    <string name="backup_error">Impossible de terminer. Vérifiez le fichier et son emplacement, puis réessayez.</string>
+    <string name="backup_scope">La copie contient les produits, marques, dates, quantités et stocks renseignés. Les favoris, projets de courses et réglages des rappels ne sont pas inclus. Limite : 2 000 produits.</string>
+    <string name="backup_confirm_title">Restaurer ces produits ?</string>
+    <string name="backup_confirm">Produits dans la sauvegarde : %1$d. Les produits déjà présents restent inchangés, même si leurs informations diffèrent dans le fichier.</string>
+    <string name="backup_import">Ajouter les produits absents</string>
+    <string name="food_added_confirmation">Produit ajouté : %1$s.</string>
+    <string name="food_correct_now">Modifier</string>
+    <string name="suggestion_why">Pourquoi cette idée ?</string>
+    <string name="suggestion_ingredients">Dans votre frigo : %1$s.</string>
+    <string name="suggestion_none">Ajoutez vos produits pour découvrir les correspondances.</string>
+    <string name="suggestion_urgent">À utiliser en priorité : %1$s.</string>
+    <string name="suggestion_stock_note">Correspondance par ingrédient ; les quantités restent à vérifier dans la fiche.</string>
+    <string name="date_field_hint">Choisir ou modifier la date</string>
+</resources>

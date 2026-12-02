@@ -3,6 +3,7 @@ package fr.paris8.frigoflow
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import fr.paris8.frigoflow.data.*
@@ -44,8 +45,8 @@ class ScanNavigationTest {
         compose.onNodeWithText("Nom du produit").assertIsDisplayed()
         compose.onNodeWithText("Épicerie sucrée").assertIsDisplayed()
         compose.onNodeWithText("Produit test").assertIsDisplayed()
-        compose.onNodeWithText("Annuler").performClick()
-        compose.onNodeWithText("Votre frigo est vide").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Annuler").performClick()
+        compose.onNodeWithText("Ajoutez vos premiers aliments pour retrouver leur date et des idées de repas au même endroit.").assertIsDisplayed()
     }
 
     @Test fun unknownProductAndNetworkFailureAllowManualEntry() {

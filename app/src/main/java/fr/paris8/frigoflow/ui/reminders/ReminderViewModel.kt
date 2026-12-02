@@ -8,16 +8,28 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-data class ReminderUiState(val settings: ReminderSettings? = null, val busy: Boolean = false, val failed: Boolean = false, val testSent: Boolean? = null)
+data class ReminderUiState(
+    val settings: ReminderSettings? = null,
+    val busy: Boolean = false,
+    val failed: Boolean = false,
+    val testSent: Boolean? = null,
+)
 
 class ReminderViewModel(private val controller: ReminderController) : ViewModel() {
     private val mutableState = MutableStateFlow(ReminderUiState())
     val state = mutableState.asStateFlow()
     private var operation: Job? = null
 
-    init { reload() }
+    init {
+        reload()
+    }
+
+    suspend fun awaitInitialRead() {
+        state.first { !it.busy && (it.settings != null || it.failed) }
+    }
 
     fun reload() {
         if (!mutableState.value.busy) perform { ReminderUiState(settings = controller.read()) }
@@ -32,10 +44,11 @@ class ReminderViewModel(private val controller: ReminderController) : ViewModel(
     }
 
     fun sendTest() {
-        if (!mutableState.value.busy) perform {
-            val sent = controller.sendTest()
-            ReminderUiState(settings = controller.read(), testSent = sent)
-        }
+        if (!mutableState.value.busy)
+            perform {
+                val sent = controller.sendTest()
+                ReminderUiState(settings = controller.read(), testSent = sent)
+            }
     }
 
     private fun perform(action: suspend () -> ReminderUiState) {
