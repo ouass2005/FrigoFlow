@@ -30,6 +30,10 @@ Les liens, les textes et les captures ont été vérifiés. Pour le bilan, j’a
 
 J’ai ensuite demandé un support de présentation limité à trois diapositives, accompagné de notes pour l’oral. Les premières propositions visuelles ne me convenaient pas : j’ai demandé une présentation produit avec de grandes captures, une typographie affirmée et des transitions sobres. La version PowerPoint modifiable et le PDF utilisent les captures existantes. La deuxième slide annonce le parcours de démonstration ; la troisième accompagne le retour aux explications techniques. Le déroulé vise 9 min 30. La répétition chronométrée, le partage d’écran et la vidéo de secours restent à préparer.
 
+## 5. Le 8 décembre — Support de remise sans présentation orale
+
+À la suite du message du professeur, j’ai demandé d’adapter les trois diapositives pour qu’elles répondent aux cinq questions sans dépendre d’un oral. J’ai précisé ma motivation : aider les étudiants qui ont déjà un budget serré à éviter la perte de produits oubliés dans leur frigo. Avec l’aide de Codex, le support présente désormais l’application et son origine, les technologies avec leur rôle, les difficultés rencontrées et les améliorations envisagées. L’annonce de démonstration a été remplacée par ces explications. Le PDF et le PowerPoint ont été relus après rendu, sans modification du code applicatif. Leur ajout au dépôt reste à effectuer après validation du support.
+
 ## Bilan réflexif personnel - 2 décembre 2026
 
 L’utilisation de Codex comme outil d’assistance m’a surtout fait gagner du temps sur l’implémentation et la correction des bugs. À partir de mes demandes, j’ai pu explorer des solutions techniques puis évaluer leur résultat dans l’application.
